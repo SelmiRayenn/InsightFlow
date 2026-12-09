@@ -42,6 +42,9 @@ def auth(method, path, body=None, token=None):
             "otp_expired": "The verification code is incorrect or expired.",
             "user_already_exists": "This email is already registered.",
             "email_exists": "This email is already registered.",
+            "invalid_api_key": "Supabase rejected the app key. Copy the current Publishable key from Supabase Project Settings → API Keys into the server .env file.",
+            "unexpected_failure": "Supabase could not send the verification email. Check Authentication → SMTP Settings and the Auth logs in Supabase.",
+            "email_provider_disabled": "Email sign-in is disabled in Supabase. Enable Email under Authentication → Sign In / Providers.",
         }
         message = messages.get(code, "Authentication request failed. Check your details and try again.")
         raise HTTPException(429 if response.status_code == 429 else 400, message)
@@ -299,6 +302,12 @@ import psycopg
 async def database_error(request,error):
     return JSONResponse({"detail":"Database temporarily unavailable. Try again shortly."},status_code=503)
 
+@app.exception_handler(psycopg.errors.UndefinedTable)
+async def missing_database_tables(request, error):
+    return JSONResponse({"detail": "The database setup is incomplete. Run setup_workbench.py on the server, then retry."}, status_code=503)
+
 app.include_router(project_router(signed_in))
+from workbench import workbench_router
+app.include_router(workbench_router(signed_in))
 build=Path(__file__).parent/"web"/"dist"
 if build.is_dir(): app.mount("/",StaticFiles(directory=build,html=True),name="web")

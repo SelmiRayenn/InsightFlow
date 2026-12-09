@@ -3,5 +3,11 @@ uvicorn>=0.34,<1
 psycopg[binary]>=3.2,<4
 email-validator>=2.2,<3
 argon2-cffi>=23.1,<26
+mailtrap>=2,<4
 
 httpx==0.28.1
+pandas==2.2.3
+numpy>=2,<3
+scikit-learn>=1.6,<2
+python-dateutil==2.9.0.post0
+reportlab>=4,<6

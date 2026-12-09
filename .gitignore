@@ -6,3 +6,10 @@ __pycache__/
 node_modules/
 dist/
 .env
+
+# Local runtime output and private configuration
+*.log
+.private/
+.env.*
+!.env.example
+

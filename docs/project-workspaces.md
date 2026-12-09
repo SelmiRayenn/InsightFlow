@@ -21,7 +21,7 @@ Dataset operations, model execution, shared results, and review decisions are st
 2. Project settings shows its members and your role. Owners and Moderators can invite an email address with a permitted role.
 3. The recipient signs in with the matching verified email and opens Invitations. Acceptance grants membership; pending status grants no access.
 4. Invitations expire after seven days. They can be declined or revoked and are single use. Invitations for an unregistered address appear after the recipient registers and verifies that same address.
-5. Email notification delivery is not configured. Invitations are delivered through the in-app inbox. Share the app address with the intended collaborator separately.
+5. Invitations appear in the in-app inbox. Email notifications are also sent when the SMTP sender and public app URL are configured; the form shows whether email delivery is available.
 6. Owners can transfer to an existing member and become Moderator. Owners cannot leave or remove themselves without transferring first. Project deletion requires typing its name.
 
 Role changes, removal, and ownership transfer revoke outstanding invitations created by the affected member. Existing accepted memberships persist. Account deletion is blocked while projects are owned, to avoid orphaning collaborative work. New project creation does not promote a platform account.
@@ -51,3 +51,34 @@ IF-1's proposed total rises from 16 to 37 points. These are estimates for team p
 ## Validation
 
 Tests run with a disposable PostgreSQL database. Supabase authentication is mocked at its HTTP boundary; project tests use test-only authenticated identities. Coverage includes personal workspace creation, nonmember and platform-admin isolation, differing roles across projects, email-bound single-use invitations, expiry/decline/revocation, moderator limitations, removal, ownership transfer, deletion confirmation, and legacy route retirement. No production users are created or invited during tests.
+
+
+## Invitation email setup
+
+Project invitations can notify recipients through Mailtrap's Email Sending API or SMTP. Set one provider's private server variables in `.env` and restart the application:
+
+### Mailtrap Email Sending API
+
+- `MAILTRAP_TOKEN` (the API token)
+- `MAILTRAP_FROM_EMAIL` (a verified Mailtrap sender address)
+- `MAILTRAP_FROM_NAME` (optional; defaults to `InsightFlow`)
+- `APP_PUBLIC_URL` (the reachable HTTPS URL of the application)
+
+Install the client with `python -m pip install -r requirements.txt`. The token is server-only: never add it to Vue files or commit it. A configured Mailtrap API sender is used before SMTP.
+
+### SMTP
+
+- `SMTP_HOST`, `SMTP_PORT` (587 for STARTTLS or 465 for TLS)
+- `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` (a sender authorized by your provider)
+- `APP_PUBLIC_URL` (the reachable HTTPS URL of the application)
+
+Do not commit these values. Localhost URLs cannot be used by invited colleagues and are rejected for email delivery. Supabase's built-in authentication sender is not a general project-notification mail service.
+
+Without configuration, invitations are stored and can be accepted inside InsightFlow; the form explicitly states that no email will be sent. With configuration, the server saves the invitation before sending. A delivery failure keeps the in-app invitation and reports that the email failed. `sent` means the SMTP server accepted the message, not proof of inbox delivery. No automatic resend is performed. Revoke an invitation before creating a replacement. All existing membership, role, expiration, recipient, and acceptance checks still apply. The invitation link opens the inbox, and the recipient must authenticate with the invited address.
+
+
+### Brevo
+
+The local `.env` has Brevo host `smtp-relay.brevo.com` and port `587` prepared. Fill `SMTP_USER` with the SMTP login from Brevo, `SMTP_PASSWORD` with its SMTP key, `SMTP_FROM` with your verified sender address, and `APP_PUBLIC_URL` with the reachable HTTPS application URL. Use the SMTP key, not the account password or API key. Restart the app after saving.
+
+Official setup: https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP

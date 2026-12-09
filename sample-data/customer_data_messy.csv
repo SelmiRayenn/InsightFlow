@@ -1,0 +1,10 @@
+customer_id,full_name,email,age,city,monthly_spend
+1001,  Amira Ben Ali  ,amira@example.com,28,Tunis,120.50
+1002,Youssef Trabelsi,youssef@example.com,34,Sousse,85.00
+1003,Salma Gharbi,,29,Tunis,140.00
+1004,Mehdi Jaziri,mehdi@example.com,,Sfax,95.25
+1005,  Lina Mansour,lina@example.com,31,  Nabeul  ,110.00
+1002,Youssef Trabelsi,youssef@example.com,34,Sousse,85.00
+1006,Karim Haddad,karim@example.com,42,,200.00
+1007,Nour Cherif,nour@example.com,26,Tunis,
+1008, Walid Ben Salem ,walid@example.com,38,Monastir,75.00
