@@ -52,6 +52,30 @@ def upload(client, pid):
     return response.json()['id'], text
 
 
+def test_chat_provider_and_invalid_responses(workspace, monkeypatch):
+    import httpx
+    client, pid = workspace
+    did, _ = upload(client, pid)
+    url = f'/api/projects/{pid}/data/{did}/assistant'
+    monkeypatch.setenv('INSIGHTFLOW_LOCAL_TOKEN', 'temporary-test-token')
+    replies = iter([(200, {'choices':[{'message':{'content':'Compare the two inputs.'}}]}),
+                    (200, {'choices':[]}), (401, {'error':'denied'})])
+
+    def reply(self, endpoint, **kwargs):
+        assert endpoint.startswith('http://127.0.0.1:18084/')
+        content = kwargs['json']['messages'][-1]['content']
+        assert 'correlations' in content and 'preview' not in content and 'csv_text' not in content
+        status, body = next(replies)
+        return httpx.Response(status, json=body, request=httpx.Request('POST', endpoint))
+
+    monkeypatch.setattr(httpx.Client, 'post', reply)
+    def ask():
+        return client.request('POST', url, json={'question':'What is correlated?'}).json()
+    assert ask()['mode'] == 'llm'
+    assert ask()['mode'] == 'local'
+    assert 'access denied' in ask()['notice']
+
+
 def test_full_cleaning_review_report_flow(workspace):
     client, pid = workspace
     did, original = upload(client, pid)

@@ -25,7 +25,19 @@ const bars = computed(() => distribution.value?.histogram || distribution.value?
 const maxBar = computed(() => Math.max(1, ...bars.value.map(bar => bar.count)))
 const numericNames = computed(() => Object.keys(current.value?.profile.correlations || {}))
 const currentRows = computed(() => filteredRows.value?.rows || current.value?.profile.preview || [])
-const eligible = computed(() => columns.value.filter(column => column.type === 'numeric' && column.missing && current.value.profile.rows-column.missing >= 30))
+function identifier(name) {
+  return /(?:^|[_ .-])(id|uuid|guid|index|record|identifier|email|phone|zip|postcode)(?:$|[_ .-])/i.test(name.replace(/([a-z])([A-Z])/g, '$1_$2'))
+}
+function suggestInputs() {
+  predictors.value = columns.value.filter(c => c.name !== target.value && !identifier(c.name)
+    && c.unique > 1 && c.missing < current.value.profile.rows / 2
+    && (c.type === 'numeric' || c.unique <= Math.min(30,current.value.profile.rows / 2)))
+    .slice(0,10).map(c => c.name)
+  notice.value = predictors.value.length
+    ? 'Review the suggested inputs. Remove outcomes or data that would be unavailable at prediction time.'
+    : 'No suitable inputs found automatically. Review the columns manually.'
+}
+const eligible = computed(() => columns.value.filter(column => !identifier(column.name) && column.type === 'numeric' && column.missing && current.value.profile.rows-column.missing >= 30))
 
 async function run(action) {
   if (busy.value) return
@@ -157,7 +169,8 @@ async function chatAction(action, message) {
   if (action.type === 'navigate') {
     setTab(action.tab)
     if (action.column) {
-      target.value = action.column; operationColumn.value = action.column; chartColumn.value = action.column; changeTarget()
+      predictors.value = []
+      target.value = action.tab === 'Clean' && !eligible.value.some(c => c.name === action.column) ? '' : action.column; operationColumn.value = action.column; chartColumn.value = action.column; changeTarget()
     }
   } else if (action.type === 'report') await report()
   else if (action.type === 'transform') {

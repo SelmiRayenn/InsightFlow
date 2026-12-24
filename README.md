@@ -2,6 +2,8 @@
 
 InsightFlow is a Vue and FastAPI data-science workspace with Supabase authentication and PostgreSQL persistence. It supports CSV versions, cleaning experiments, EDA, classifier comparison, version reviews, PDF reports and a contextual assistant. See [workspace setup and limits](docs/FULL_WORKSPACE.md) and [account setup](docs/accounts.md).
 
+[Start locally on Windows](docs/FULL_WORKSPACE.md#start-on-windows) or use the Supabase configuration. The launcher starts the experiment worker automatically. Use [experiment.csv](sample-data/experiment.csv) for a complete cleaning and classification example.
+
 ## Workspace workflow
 
 1. Import and validate a CSV dataset while preserving the original.

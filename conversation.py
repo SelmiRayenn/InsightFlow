@@ -11,6 +11,8 @@ class Turn(BaseModel):
 
 def action_choices(question, summary):
     text = question.lower()
+    # Match separate terms so 'model' never triggers mode imputation.
+    terms = set(re.findall(r'\w+', text))
     columns = summary['columns']
     named = [column for column in columns if re.search(r'(?<!\w)' + re.escape(column['name'].lower()) + r'(?!\w)', text)]
     candidates = named or [column for column in columns if column['missing']][:3]
@@ -20,15 +22,19 @@ def action_choices(question, summary):
     if 'duplicate' in text and not re.search(r"(?:don't|do not|keep|preserve).{0,25}duplicate", text):
         add('Preview duplicate removal', type='transform', operation='remove_duplicates', column=None)
     for column in candidates[:5]:
-        if any(word in text for word in ('mean', 'median', 'mode', 'fill', 'missing', 'clean')):
+        if terms.intersection({'mean', 'median', 'mode', 'fill', 'missing', 'clean', 'impute', 'imputation'}):
+            if re.search(r'(?:^|[_ .-])(id|uuid|guid|index|record|identifier|email|phone|zip|postcode)(?:$|[_ .-])', re.sub(r'([a-z])([A-Z])', r'\1_\2', column['name']).lower()):
+                continue
             if 'median' in text and column['type'] == 'numeric':
                 add(f"Preview median filling · {column['name']}", type='transform', operation='median', column=column['name'])
             elif 'mean' in text and column['type'] == 'numeric':
                 add(f"Preview mean filling · {column['name']}", type='transform', operation='mean', column=column['name'])
-            elif 'mode' in text or column['type'] == 'text':
+            elif 'mode' in terms or column['type'] == 'text':
                 add(f"Preview most-frequent filling · {column['name']}", type='transform', operation='mode', column=column['name'])
-            else:
+            elif summary.get('rows', 0) - column['missing'] >= 30 and column['missing']:
                 add(f"Compare filling methods · {column['name']}", type='navigate', tab='Clean', column=column['name'])
+            elif column['missing']:
+                add(f"Review missing cells · {column['name']}", type='navigate', tab='Clean', column=column['name'])
         if any(word in text for word in ('trim', 'space')):
             add(f"Preview trimming · {column['name']}", type='transform', operation='trim_text', column=column['name'])
     destinations = [('Explore', ('chart', 'plot', 'correl', 'distribution', 'explore'), 'Explore charts and relationships'),

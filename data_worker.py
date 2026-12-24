@@ -1,5 +1,6 @@
 """Run with the Vue API to process persisted cleaning and classification jobs."""
 import argparse
+import os
 import logging
 import time
 import psycopg
@@ -35,7 +36,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--once', action='store_true')
     options = parser.parse_args()
-    load_settings()
+    if os.getenv('INSIGHTFLOW_LOCAL_DB') != '1':
+        load_settings()
     while True:
         try:
             process_one()

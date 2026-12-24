@@ -1,5 +1,9 @@
 """Start the local app using the private DATABASE_URL saved in .env."""
 import os
+import subprocess
+import sys
+import secrets
+import threading
 from pathlib import Path
 import uvicorn
 
@@ -14,6 +18,41 @@ def load_settings():
         raise SystemExit("Set DATABASE_URL in .env before starting the app.")
 
 if __name__ == "__main__":
-    load_settings()
+    local = '--local' in sys.argv
+    if local:
+        from local_workspace import prepare
+        prepare()
+    else:
+        load_settings()
     os.environ["INSIGHTFLOW_LOCAL_HTTP"] = "1"
-    uvicorn.run("accounts:app", host="127.0.0.1", port=8018)
+    root = Path(__file__).resolve().parent
+    directory = root / '.private' / 'llm'
+    server = directory / 'runtime' / 'llama-server.exe'
+    weights = directory / 'model.gguf'
+    children = []
+    shutdown = threading.Event()
+
+    def local_model():
+        if os.getenv('INSIGHTFLOW_REMOTE_ONLY') == '1':
+            return
+        while not (server.is_file() and weights.is_file()):
+            if shutdown.wait(5):
+                return
+        token = secrets.token_urlsafe(32)
+        process = subprocess.Popen([str(server), '-m', str(weights), '--host', '127.0.0.1',
+            '--port', '18084', '-c', '4096', '-np', '1', '--alias', 'insightflow',
+            '--api-key', token, '--no-webui'], stdout=subprocess.DEVNULL)
+        children.append(process)
+        os.environ['INSIGHTFLOW_LOCAL_TOKEN'] = token
+
+    watcher = threading.Thread(target=local_model, daemon=True)
+    watcher.start()
+    try:
+        children.append(subprocess.Popen([sys.executable, str(root / 'data_worker.py')]))
+        uvicorn.run("local_workspace:app" if local else "accounts:app", host="127.0.0.1", port=8018)
+    finally:
+        shutdown.set()
+        watcher.join()
+        for child in children:
+            child.terminate()
+            child.wait()

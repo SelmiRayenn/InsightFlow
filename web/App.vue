@@ -20,6 +20,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncPage))
 onMounted(() => window.addEventListener('focus', refreshAccess))
 onUnmounted(() => window.removeEventListener('focus', refreshAccess))
 const labels = { data_scientist: 'Member', reviewer: 'Member', administrator: 'Platform administrator' }
+const localMode = ref(false)
 const user = ref(null), rows = ref([]), message = ref(''), busy = ref(false)
 const signupPending = ref(false), signupCode = ref('')
 const deleteConfirmation = ref('')
@@ -82,8 +83,15 @@ async function submit() {
   await run(async () => {
     const credentials = { email: email.value, password: password.value }
     if (registering.value) {
-      await api('/accounts', 'POST', { ...credentials, confirm_password: confirmation.value })
+      const signup = await api('/accounts', 'POST', { ...credentials, confirm_password: confirmation.value })
       confirmation.value = ''
+      if (signup.local) {
+        await api('/session','POST',credentials)
+        password.value = ''; registering.value = false
+        await load()
+        window.location.hash = '/workspace'
+        return
+      }
       signupPending.value = true
       message.value = 'Check your email and follow the verification link. If your email contains a code, enter it below.'
     } else {
@@ -149,7 +157,8 @@ onMounted(async () => {
   if (token || error) history.replaceState(null, '', window.location.pathname + '#/workspace')
   if (error) { message.value = 'Verification link is invalid or expired. Request another email.'; return }
   try {
-    if (token) {
+    localMode.value = (await api('/runtime')).local
+    if (token && !localMode.value) {
       await api('/session/link', 'POST', {access_token: token})
       message.value = 'Email verified. Welcome to InsightFlow.'
     }
@@ -162,6 +171,7 @@ onMounted(async () => {
     <aside class="auth-story"><Brand/><div class="auth-story-copy"><span class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</span><h2>Your data.<br>Your questions.<br><em>Your next insight.</em></h2><p>A thoughtful space to understand, prepare, and explore your data.</p><div class="abstract-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>From possibility to perspective</span></div></div><small>INSIGHTFLOW / DATA, WITH DIRECTION.</small></aside>
     <main class="auth-main"><div class="mobile-brand"><Brand/></div><section class="auth-card"><span class="eyebrow">LET'S GET STARTED</span>
     <h1>{{ signupPending ? 'Verify your email' : registering ? 'Create account' : 'Sign in' }}</h1>
+    <p v-if="localMode">Local workspace on this computer. Create a separate local account. Email addresses are unverified and cloud accounts are separate.</p>
     <form v-if="!signupPending" @submit.prevent="submit">
       <label>Email<input v-model="email" type="email" autocomplete="email" required></label>
       <label>Password<input v-model="password" type="password" :minlength="registering ? 12 : 1" maxlength="128" :autocomplete="registering ? 'new-password' : 'current-password'" required></label>
@@ -183,7 +193,7 @@ onMounted(async () => {
     <p class="notice" v-if="message" role="status" aria-live="polite">{{ message }}</p></section><span class="auth-footnote">A clearer view starts here.</span></main>
   </div>
   <AppShell v-else :user="user" :page="page" :busy="busy" @signout="signOut">
-    <main class="app-main"><ProjectSpace v-show="page === 'workspace'" :api="api" :user="user" :active="page === 'workspace'"/><UserManagement v-if="page === 'team' && user.role === 'administrator'" :rows="rows" :user="user" :busy="busy" @save="updateRole" @refresh="run(load)"/><section v-else-if="page === 'team'" class="settings-content"><h1>Administrator access required</h1><p class="page-intro">Your account cannot manage other users.</p><a class="link" href="#/workspace">Return to your workspace</a></section><section v-show="page === 'settings'" class="settings-page"><header class="page-header"><div><span class="eyebrow">YOUR ACCOUNT</span><h1>Account settings</h1></div><span class="status-pill">{{ labels[user.role] }}</span></header><div class="settings-content"><p class="page-intro">Manage your details and keep your account secure.</p><div class="profile-card"><span class="avatar large">{{ user.email.charAt(0).toUpperCase() }}</span><div><h2>{{ labels[user.role] }}</h2><p>{{ user.email }}</p></div><span class="profile-badge">Signed in</span></div><div class="settings-sections">
+    <main class="app-main"><ProjectSpace v-show="page === 'workspace'" :api="api" :user="user" :active="page === 'workspace'"/><UserManagement v-if="page === 'team' && user.role === 'administrator'" :rows="rows" :user="user" :busy="busy" @save="updateRole" @refresh="run(load)"/><section v-else-if="page === 'team'" class="settings-content"><h1>Administrator access required</h1><p class="page-intro">Your account cannot manage other users.</p><a class="link" href="#/workspace">Return to your workspace</a></section><section v-show="page === 'settings'" class="settings-page"><header class="page-header"><div><span class="eyebrow">YOUR ACCOUNT</span><h1>Account settings</h1></div><span class="status-pill">{{ labels[user.role] }}</span></header><div class="settings-content"><p class="page-intro">Manage your details and keep your account secure.</p><div class="profile-card"><span class="avatar large">{{ user.email.charAt(0).toUpperCase() }}</span><div><h2>{{ labels[user.role] }}</h2><p>{{ user.email }}</p></div><span class="profile-badge">Signed in</span></div><p v-if="user.local">Local account on this computer. Email verification and account security changes require the hosted service.</p><div v-else class="settings-sections">
       <section v-for="section in securitySections" :key="section.id" class="settings-section" :class="{ 'danger-zone': section.id === 'delete' }" :aria-labelledby="'heading-' + section.id">
         <h2 :id="'heading-' + section.id">{{ section.title }}</h2>
         <div class="settings-section-body">

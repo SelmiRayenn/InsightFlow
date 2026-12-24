@@ -18,35 +18,27 @@ The workspace opens in Conversation. Attach or select a CSV, describe a change, 
 - Export a PDF including profile, recipe, experiment scores and review history. Inspect project audit events.
 - Ask the contextual assistant. With a configured LLM provider, it receives the question and measured summaries. Otherwise a local guide explains available facts and workflows. It cannot execute arbitrary code or mutate datasets.
 
-## Start locally
+## Start on Windows
 
-From InsightFlow-work in PowerShell:
+Use Python 3.13, Node.js and PostgreSQL 17. From the repository root run:
 
 ```powershell
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe setup_workbench.py
-cd web
-npm.cmd install
-npm.cmd run build
-cd ..
-.\.venv\Scripts\python.exe start_app.py
+npm.cmd --prefix web ci
+npm.cmd --prefix web run build
+.\.venv\Scripts\python.exe start_app.py --local
 ```
 
-In another terminal from InsightFlow-work:
+Visit http://127.0.0.1:8018/ and create a separate local account. The launcher starts a worker and a private PostgreSQL cluster under %LOCALAPPDATA%\InsightFlow\local-v1 on loopback port 55441. PostgreSQL remains available after the web server exits. The local service uses Argon2 passwords and eight-hour sessions. Local email addresses are unverified. Use synthetic identities and datasets for demonstrations. Local accounts, projects and files do not sync with Supabase. Cloud email verification and security settings require hosted mode.
 
-```powershell
-.\.venv\Scripts\python.exe data_worker.py
-```
+Try [the sample walkthrough](../sample-data/README.md). Suggested inputs use column names, cardinality and missingness. Review them for future outcomes and other data leakage before training.
 
-Open http://127.0.0.1:8018/. For Vite development, run `npm.cmd run dev` from web; its API proxy targets 8018. Queue state is persisted in PostgreSQL, so starting the worker processes queued jobs. Worker claims use row locks with SKIP LOCKED. Failed jobs expose an error; stale running jobs become failed after 15 minutes when a worker checks them.
+## Model and hosted services
 
-The existing .env supplies DATABASE_URL, SUPABASE_URL, and SUPABASE_PUBLISHABLE_KEY. Keep it private. `setup_workbench.py` creates additive tables in the existing insightflow schema. Existing auth/project tables must already be installed. RLS and PUBLIC revocation protect these tables from direct unauthenticated API access. FastAPI checks project membership on every route through the server database connection.
+For optional local chat on Windows x64, run `.venv\Scripts\python.exe install_local_model.py`. It downloads a pinned llama.cpp CPU server and Qwen2.5-1.5B-Instruct Q4_K_M (about 1.15 GB total). Re-run to resume an interrupted download. Files are verified by SHA-256 and kept under .private/llm. The launcher detects the installed model and starts its authenticated loopback API on port 18084. Chat uses limited conversation context and measured summaries. Verify generated interpretations against the tables. Without a model, a local data guide can still explain statistics and experiment scores.
 
-## Service setup still required on this machine
-
-The Supabase connection recovered and the workbench tables were installed on 6 December 2026. The Vue server and experiment worker were restarted after setup. Automated integration tests use a separate local PostgreSQL database with synthetic identities. They do not establish email delivery.
-
-SMTP host and user exist locally, but SMTP_PASSWORD is absent. Invitation emails require a complete mail-provider configuration. In-app invitations retain their existing workflow. LLM settings are present; live provider availability and billing were not exercised in the automated tests.
+For Supabase, follow [account setup](accounts.md), apply database/projects.sql and run `.venv\Scripts\python.exe setup_workbench.py`. Start with `.venv\Scripts\python.exe start_app.py` without --local. Hosted mode reads DATABASE_URL, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY from .env. Configure LLM_API_URL (complete OpenAI-compatible chat completions URL), LLM_API_KEY and LLM_MODEL for remote chat. Set $env:INSIGHTFLOW_REMOTE_ONLY='1' in PowerShell before launch to prefer the configured remote provider over an installed model. A remote request includes recent chat, column summaries, correlations and experiment metrics. Never put credentials into chat. Invitation email needs a public HTTPS APP_PUBLIC_URL and either SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD and SMTP_FROM or MAILTRAP_TOKEN and MAILTRAP_FROM_EMAIL. Supabase verification emails are configured separately.
 
 ## Files
 

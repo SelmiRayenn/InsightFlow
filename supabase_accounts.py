@@ -31,7 +31,12 @@ def auth(method, path, body=None, token=None):
         response = httpx.request(method, url + "/auth/v1/" + path, json=body, headers=headers, timeout=15)
     except httpx.HTTPError:
         raise HTTPException(503, "Authentication service is unavailable. Try again shortly") from None
-    data = response.json() if response.content else {}
+    try:
+        data = response.json() if response.content else {}
+        if not isinstance(data, dict):
+            raise ValueError
+    except ValueError:
+        raise HTTPException(503, "Authentication returned an invalid response. Retry shortly.") from None
     if not response.is_success:
         code = data.get("error_code", data.get("code", ""))
         messages = {
@@ -143,6 +148,11 @@ class SignupVerification(EmailRequest):
 
 class LinkSession(BaseModel):
     access_token: str = Field(min_length=20, max_length=8192)
+
+
+@app.get("/api/runtime")
+def runtime():
+    return {"local": False}
 
 
 @app.post("/api/accounts", status_code=202)
