@@ -218,6 +218,24 @@ def workbench_router(signed_in):
         for item in context['experiments']:
             item['scores'] = [{k:v for k,v in score.items() if k not in ('parameters','confusion_matrix')}
                               for score in item['scores']]
+        question = data.question.casefold()
+        ranking = next((item for item in context['experiments']
+                        if item['kind'] == 'classification' and item['scores']), None)
+        if (ranking and any(word in question for word in ('accuracy', 'f1', 'classifier', 'classification model'))
+                and any(word in question for word in ('best', 'highest', 'winner', 'won', 'top classifier'))):
+            metrics = ['accuracy'] if 'accuracy' in question and 'f1' not in question else ['macro_f1']
+            if 'accuracy' in question and 'f1' in question:
+                metrics.append('accuracy')
+            lines = []
+            for metric in metrics:
+                value = max(score[metric] for score in ranking['scores'])
+                names = [score['method'].replace('_', ' ') for score in ranking['scores']
+                         if abs(score[metric] - value) < 1e-12]
+                verb = ' tied for' if len(names) > 1 else ' achieved'
+                lines.append(f"{' and '.join(names)}{verb} the highest {metric.replace('_', ' ')} "
+                             f"({value:.4f}) on the latest held-out split for {ranking['target']}.")
+            return {'mode':'local', 'answer':' '.join(lines), 'actions':choices,
+                    'notice':'Calculated directly from saved scores.'}
         notice = 'Local data guide. No model is configured.'
         if url and key and model:
             notice = 'The model is unavailable. Showing measured results instead.'
