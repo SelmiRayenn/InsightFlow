@@ -8,7 +8,7 @@ def load_settings():
     if settings.exists():
         for line in settings.read_text(encoding="utf-8-sig").splitlines():
             key, separator, value = line.partition("=")
-            if separator and key.strip() in {"DATABASE_URL", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"}:
+            if separator and key.strip() in {"DATABASE_URL", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM", "MAILTRAP_TOKEN", "MAILTRAP_FROM_EMAIL", "MAILTRAP_FROM_NAME", "APP_PUBLIC_URL", "LLM_API_URL", "LLM_API_KEY", "LLM_MODEL"}:
                 os.environ[key.strip()] = value.strip().strip("\"").strip("'")
     if not os.environ.get("DATABASE_URL"):
         raise SystemExit("Set DATABASE_URL in .env before starting the app.")

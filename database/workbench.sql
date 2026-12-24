@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS insightflow.datasets (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ project_id uuid NOT NULL REFERENCES insightflow.projects(id) ON DELETE CASCADE,
+ parent_id uuid REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
+ name text NOT NULL, csv_text text NOT NULL, request_id uuid,
+ recipe jsonb NOT NULL DEFAULT '{}'::jsonb,
+ created_by uuid REFERENCES insightflow.auth_profiles(id) ON DELETE SET NULL,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS datasets_request ON insightflow.datasets(project_id,request_id);
+CREATE INDEX IF NOT EXISTS datasets_project ON insightflow.datasets(project_id,created_at);
+CREATE TABLE IF NOT EXISTS insightflow.experiments (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ project_id uuid NOT NULL REFERENCES insightflow.projects(id) ON DELETE CASCADE,
+ dataset_id uuid NOT NULL REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
+ kind text NOT NULL CHECK(kind IN ('cleaning','classification')),
+ config jsonb NOT NULL,
+ status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','ready','failed')),
+ result jsonb NOT NULL DEFAULT '{}'::jsonb,
+ error text NOT NULL DEFAULT '',
+ output_id uuid REFERENCES insightflow.datasets(id) ON DELETE SET NULL,
+ created_by uuid REFERENCES insightflow.auth_profiles(id) ON DELETE SET NULL,
+ created_at timestamptz NOT NULL DEFAULT now(), started_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS experiments_queue ON insightflow.experiments(status,created_at);
+CREATE TABLE IF NOT EXISTS insightflow.reviews (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), dataset_id uuid NOT NULL REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
+ author_id uuid REFERENCES insightflow.auth_profiles(id) ON DELETE SET NULL,
+ decision text NOT NULL CHECK(decision IN ('comment','approved','rejected')),
+ message text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS insightflow.audit_events (
+ id bigserial PRIMARY KEY, project_id uuid NOT NULL REFERENCES insightflow.projects(id) ON DELETE CASCADE,
+ actor_id uuid REFERENCES insightflow.auth_profiles(id) ON DELETE SET NULL,
+ action text NOT NULL, details jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE insightflow.datasets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE insightflow.experiments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE insightflow.reviews ENABLE ROW LEVEL SECURITY;
+ALTER TABLE insightflow.audit_events ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON insightflow.datasets, insightflow.experiments, insightflow.reviews, insightflow.audit_events FROM PUBLIC;

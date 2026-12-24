@@ -11,6 +11,7 @@ from projects import ensure_personal_project
 @pytest.fixture
 def env(monkeypatch):
     monkeypatch.setenv('DATABASE_URL',os.environ['INSIGHTFLOW_TEST_DATABASE_URL'])
+    monkeypatch.setattr('projects.send_invitation_email',lambda *args:'not_configured')
     users={}
     with api.connect() as db:
         db.execute('CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.users(id uuid PRIMARY KEY)')
@@ -109,3 +110,31 @@ def test_duplicate_and_invalid_invites(env):
     assert c.post(f'/api/projects/{pid}/invitations',json={'email':u['other']['email'],'role':'reviewer'}).status_code==409
     assert c.post(f'/api/projects/{pid}/invitations',json={'email':u['third']['email'],'role':'owner'}).status_code==422
     assert c.post(f'/api/projects/{pid}/invitations',json={'email':u['owner']['email'],'role':'reviewer'}).status_code==409
+
+
+def test_overview_is_scoped_to_membership_and_recipient(env):
+    c,u,as_user=env
+    pid=owned(c)
+    iid=invite(c,pid,u['other']['email'])
+    owner=c.get('/api/projects/overview')
+    assert owner.status_code==200
+    assert [p['id'] for p in owner.json()['projects']]==[pid]
+    assert owner.json()['invitations']==[]
+    as_user('other')
+    result=c.get('/api/projects/overview').json()
+    assert pid not in [p['id'] for p in result['projects']]
+    assert [i['id'] for i in result['invitations']]==[iid]
+    as_user('admin')
+    result=c.get('/api/projects/overview').json()
+    assert pid not in [p['id'] for p in result['projects']]
+    assert result['invitations']==[]
+
+
+def test_invitation_remains_usable_when_email_fails(env,monkeypatch):
+    c,u,as_user=env;pid=owned(c)
+    monkeypatch.setattr('projects.send_invitation_email',lambda *args:'failed')
+    result=c.post(f'/api/projects/{pid}/invitations',json={'email':u['other']['email'],'role':'reviewer'})
+    assert result.status_code==201
+    assert result.json()['email_status']=='failed'
+    as_user('other')
+    assert c.post('/api/invitations/'+result.json()['id']+'/accept').status_code==200

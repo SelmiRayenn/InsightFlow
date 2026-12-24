@@ -1,14 +1,18 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import Brand from './components/Brand.vue'
+import AppShell from './components/AppShell.vue'
 import ProjectSpace from './components/ProjectSpace.vue'
 import ThemeToggle from './components/ThemeToggle.vue'
 import UserManagement from './components/UserManagement.vue'
 function currentPage() { return { '#/settings': 'settings', '#/team': 'team' }[window.location.hash] || 'workspace' }
 const page = ref(currentPage())
+let accessRefresh = null, lastAccessRefresh = 0
 async function refreshAccess() {
-  if (!user.value || busy.value) return
-  try { await load() } catch (error) { message.value = error.message }
+  if (!user.value || busy.value || page.value === 'workspace') return
+  if(accessRefresh || (Date.now()-lastAccessRefresh<30000 && page.value!=='team'))return
+  accessRefresh=load()
+  try { await accessRefresh;lastAccessRefresh=Date.now() } catch (error) { message.value = error.message } finally {accessRefresh=null}
 }
 function syncPage() { page.value = currentPage(); message.value = ''; refreshAccess() }
 onMounted(() => window.addEventListener('hashchange', syncPage))
@@ -45,18 +49,27 @@ async function api(path, method = 'GET', body) {
     throw new Error(error.name === 'TimeoutError' ? 'The server took too long to respond. Please try again.' : 'Cannot reach the server. Please try again.')
   }
   if (response.status === 204) return
-  const data = await response.json()
+  const text = await response.text()
+  let data
+  try {
+    data = text ? JSON.parse(text) : {}
+  } catch {
+    throw new Error('The server returned an unreadable response. Check that the API is running and try again.')
+  }
   if (!response.ok) {
     if (response.status === 401) user.value = null
-    throw new Error(typeof data.detail === 'string' ? data.detail : 'Check your email and password.')
+    const detail = typeof data.detail === 'string' ? data.detail : Array.isArray(data.detail) ? data.detail.map(item => item.msg).join('; ') : 'The request could not be completed. Please try again.'
+    const error = new Error(detail)
+    error.status = response.status
+    throw error
   }
   return data
 }
 async function load() {
-  rows.value = []
   workspace.value = ''
   user.value = await api('/me')
-  if (user.value.role === 'administrator') rows.value = await api('/admin/accounts')
+  if(user.value.role!=='administrator')rows.value=[]
+  else if(page.value === 'team')rows.value = await api('/admin/accounts')
 
 }
 async function run(action) {
@@ -76,7 +89,7 @@ async function submit() {
     } else {
       await api('/session', 'POST', credentials)
       await load()
-      window.location.hash = '/workspace'
+      if(window.location.hash!=='#/invitations')window.location.hash = '/workspace'
     }
     password.value = ''
   })
@@ -146,7 +159,6 @@ onMounted(async () => {
 </script>
 <template>
   <div v-if="!user" class="auth-layout">
-    <ThemeToggle class="auth-theme-toggle"/>
     <aside class="auth-story"><Brand/><div class="auth-story-copy"><span class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</span><h2>Your data.<br>Your questions.<br><em>Your next insight.</em></h2><p>A thoughtful space to understand, prepare, and explore your data.</p><div class="abstract-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>From possibility to perspective</span></div></div><small>INSIGHTFLOW / DATA, WITH DIRECTION.</small></aside>
     <main class="auth-main"><div class="mobile-brand"><Brand/></div><section class="auth-card"><span class="eyebrow">LET'S GET STARTED</span>
     <h1>{{ signupPending ? 'Verify your email' : registering ? 'Create account' : 'Sign in' }}</h1>
@@ -170,9 +182,8 @@ onMounted(async () => {
 
     <p class="notice" v-if="message" role="status" aria-live="polite">{{ message }}</p></section><span class="auth-footnote">A clearer view starts here.</span></main>
   </div>
-  <div v-else class="app-shell">
-    <aside class="sidebar"><a class="brand-link" href="#/workspace" aria-label="InsightFlow home"><Brand/></a><div class="sidebar-nav"><span class="nav-label">WORKSPACE</span><a href="#/workspace" :class="{ active: page === 'workspace' }" :aria-current="page === 'workspace' ? 'page' : undefined"><span class="nav-icon">&#9707;</span> My projects</a><a v-if="user.role === 'administrator'" href="#/team" :class="{ active: page === 'team' }" :aria-current="page === 'team' ? 'page' : undefined"><span class="nav-icon">&#9783;</span> Platform accounts</a></div><div class="sidebar-note"><span class="little-spark">&#10022;</span><strong>Every insight starts<br>with a question.</strong><p>Make room for discovery.</p></div><div class="account-nav"><div class="user-card"><span class="avatar">{{ user.email.charAt(0).toUpperCase() }}</span><div><strong>{{ labels[user.role] }}</strong><span :title="user.email">{{ user.email }}</span></div></div><a href="#/settings" :class="{ active: page === 'settings' }" :aria-current="page === 'settings' ? 'page' : undefined"><span class="nav-icon">&#9881;</span> Account settings</a><ThemeToggle/><button class="signout" :disabled="busy" @click="signOut"><span class="nav-icon">&#8599;</span> Sign out</button></div></aside>
-    <main class="app-main"><ProjectSpace v-show="page === 'workspace'" :api="api" :user="user"/><UserManagement v-if="page === 'team' && user.role === 'administrator'" :rows="rows" :user="user" :busy="busy" @save="updateRole" @refresh="run(load)"/><section v-else-if="page === 'team'" class="settings-content"><h1>Administrator access required</h1><p class="page-intro">Your account cannot manage other users.</p><a class="link" href="#/workspace">Return to your workspace</a></section><section v-show="page === 'settings'" class="settings-page"><header class="page-header"><div><span class="eyebrow">YOUR ACCOUNT</span><h1>Account settings</h1></div><span class="status-pill">{{ labels[user.role] }}</span></header><div class="settings-content"><p class="page-intro">Manage your details and keep your account secure.</p><div class="profile-card"><span class="avatar large">{{ user.email.charAt(0).toUpperCase() }}</span><div><h2>{{ labels[user.role] }}</h2><p>{{ user.email }}</p></div><span class="profile-badge">Signed in</span></div><div class="settings-sections">
+  <AppShell v-else :user="user" :page="page" :busy="busy" @signout="signOut">
+    <main class="app-main"><ProjectSpace v-show="page === 'workspace'" :api="api" :user="user" :active="page === 'workspace'"/><UserManagement v-if="page === 'team' && user.role === 'administrator'" :rows="rows" :user="user" :busy="busy" @save="updateRole" @refresh="run(load)"/><section v-else-if="page === 'team'" class="settings-content"><h1>Administrator access required</h1><p class="page-intro">Your account cannot manage other users.</p><a class="link" href="#/workspace">Return to your workspace</a></section><section v-show="page === 'settings'" class="settings-page"><header class="page-header"><div><span class="eyebrow">YOUR ACCOUNT</span><h1>Account settings</h1></div><span class="status-pill">{{ labels[user.role] }}</span></header><div class="settings-content"><p class="page-intro">Manage your details and keep your account secure.</p><div class="profile-card"><span class="avatar large">{{ user.email.charAt(0).toUpperCase() }}</span><div><h2>{{ labels[user.role] }}</h2><p>{{ user.email }}</p></div><span class="profile-badge">Signed in</span></div><div class="settings-sections">
       <section v-for="section in securitySections" :key="section.id" class="settings-section" :class="{ 'danger-zone': section.id === 'delete' }" :aria-labelledby="'heading-' + section.id">
         <h2 :id="'heading-' + section.id">{{ section.title }}</h2>
         <div class="settings-section-body">
@@ -205,5 +216,6 @@ onMounted(async () => {
         </div>
       </section>
     </div></div></section><p v-if="message && !(page === 'settings' && setting)" class="notice app-notice" role="status" aria-live="polite">{{ message }}</p></main>
-  </div>
+  </AppShell>
+  <ThemeToggle/>
 </template>

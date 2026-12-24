@@ -4,6 +4,8 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from account_models import database
+from invitation_email import email_delivery_available, send_invitation_email
+from cleaning_model import CleaningAnalysisRequest, CleaningApplyRequest, CleaningIntentRequest, analyze_csv, apply_cleaning, translate_intent
 
 ProjectRole = Literal['moderator', 'data_scientist', 'reviewer']
 
@@ -37,6 +39,9 @@ def create_project(db, uid, name):
     return {**project, 'role':'owner'}
 
 def ensure_personal_project(db, uid):
+    row=db.execute('SELECT workspace_initialized FROM insightflow.auth_profiles WHERE id=%s',(uid,)).fetchone()
+    if row and row['workspace_initialized']:
+        return
     row=db.execute('SELECT workspace_initialized FROM insightflow.auth_profiles WHERE id=%s FOR UPDATE',(uid,)).fetchone()
     if row and not row['workspace_initialized']:
         create_project(db,uid,'My workspace')
@@ -69,6 +74,11 @@ def project_router(signed_in):
             FROM insightflow.projects p JOIN insightflow.project_members m ON p.id=m.project_id
             WHERE m.profile_id=%s ORDER BY p.created_at,p.id""",(user['id'],)).fetchall()
 
+    @router.get('/projects/overview')
+    def overview(user=Depends(signed_in),db=Depends(database)):
+        # One authenticated request for the workspace; settings are loaded on demand.
+        return {'projects':list_projects(user,db),'invitations':inbox(user,db),'email_delivery_available':email_delivery_available()}
+
     @router.post('/projects',status_code=201)
     def new_project(data:ProjectName,user=Depends(signed_in),db=Depends(database)):
         return create_project(db,user['id'],data.name)
@@ -84,6 +94,33 @@ def project_router(signed_in):
         if workspace not in allowed: raise HTTPException(404,'Workspace not found')
         if project['role'] not in allowed[workspace]: raise HTTPException(403,'Your project role does not allow this action')
         return {'project_id':pid,'role':project['role'],'workspace':workspace}
+
+    @router.post('/projects/{pid}/cleaning/analyze')
+    def analyze_dataset(pid: UUID, data: CleaningAnalysisRequest, user=Depends(signed_in), db=Depends(database)):
+        project = membership(db, pid, user['id'])
+        if project['role'] not in ('owner', 'moderator', 'data_scientist'):
+            raise HTTPException(403, 'Your project role does not allow data preparation')
+        try:
+            return analyze_csv(data.csv_text)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
+
+    @router.post('/projects/{pid}/cleaning/translate')
+    def translate_cleaning_request(pid: UUID, data: CleaningIntentRequest, user=Depends(signed_in), db=Depends(database)):
+        project = membership(db, pid, user['id'])
+        if project['role'] not in ('owner', 'moderator', 'data_scientist'):
+            raise HTTPException(403, 'Your project role does not allow data preparation')
+        return translate_intent(data.prompt, data.profile)
+
+    @router.post('/projects/{pid}/cleaning/apply')
+    def apply_cleaning_plan(pid: UUID, data: CleaningApplyRequest, user=Depends(signed_in), db=Depends(database)):
+        project = membership(db, pid, user['id'])
+        if project['role'] not in ('owner', 'moderator', 'data_scientist'):
+            raise HTTPException(403, 'Your project role does not allow data preparation')
+        try:
+            return apply_cleaning(data.csv_text, data.actions)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
 
     @router.get('/projects/{pid}/members')
     def members(pid:UUID,user=Depends(signed_in),db=Depends(database)):
@@ -141,7 +178,10 @@ def project_router(signed_in):
         db.execute("UPDATE insightflow.project_invitations SET status='revoked' WHERE project_id=%s AND email=%s AND status='pending' AND expires_at<=now()",(pid,email))
         if db.execute("SELECT 1 FROM insightflow.project_invitations WHERE project_id=%s AND email=%s AND status='pending'",(pid,email)).fetchone():
             raise HTTPException(409,'A pending invitation already exists for this email')
-        return db.execute('INSERT INTO insightflow.project_invitations(project_id,email,role,invited_by) VALUES (%s,%s,%s,%s) RETURNING id,email,role,expires_at',(pid,email,data.role,user['id'])).fetchone()
+        invitation=db.execute('INSERT INTO insightflow.project_invitations(project_id,email,role,invited_by) VALUES (%s,%s,%s,%s) RETURNING id,email,role,expires_at',(pid,email,data.role,user['id'])).fetchone()
+        # Persist the invite before attempting email; a mail outage must not lose it.
+        db.commit()
+        return {**invitation,'email_status':send_invitation_email(invitation,project['name'])}
 
     @router.get('/projects/{pid}/invitations')
     def sent(pid:UUID,user=Depends(signed_in),db=Depends(database)):

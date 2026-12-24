@@ -1,8 +1,8 @@
 # InsightFlow
 
-InsightFlow is a planned data science workspace for cleaning, versioning and evaluating CSV datasets. The first implementation covers registration and role-based access with FastAPI, Vue and Supabase Auth and PostgreSQL. See [account setup and tests](docs/accounts.md) to run it.
+InsightFlow is a Vue and FastAPI data-science workspace with Supabase authentication and PostgreSQL persistence. It supports CSV versions, cleaning experiments, EDA, classifier comparison, version reviews, PDF reports and a contextual assistant. See [workspace setup and limits](docs/FULL_WORKSPACE.md) and [account setup](docs/accounts.md).
 
-## Planned workflow
+## Workspace workflow
 
 1. Import and validate a CSV dataset while preserving the original.
 2. Profile missing values, duplicates, column types, and basic statistics.
@@ -11,7 +11,9 @@ InsightFlow is a planned data science workspace for cleaning, versioning and eva
 5. Train and compare baseline classification models using consistent metrics.
 6. Add comments, review decisions, and export a report.
 
-An AI assistant for explaining statistics and results is optional and will be confirmed during scope review.
+The workspace preserves each source version and saves approved transformations as new versions. Background experiments are handled by `data_worker.py`. The older cleaning prototype endpoints remain available to existing callers.
+
+The assistant uses a configured LLM provider for conversational explanations and falls back to a local measured-data guide when the provider is unavailable.
 
 ## Team
 
