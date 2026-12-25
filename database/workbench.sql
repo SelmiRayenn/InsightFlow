@@ -23,6 +23,18 @@ CREATE TABLE IF NOT EXISTS insightflow.experiments (
  created_at timestamptz NOT NULL DEFAULT now(), started_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS experiments_queue ON insightflow.experiments(status,created_at);
+CREATE TABLE IF NOT EXISTS insightflow.agent_runs (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ dataset_id uuid NOT NULL REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
+ actor_id uuid NOT NULL REFERENCES insightflow.auth_profiles(id) ON DELETE CASCADE,
+ goal text NOT NULL, status text NOT NULL DEFAULT 'queued', stage text DEFAULT 'Waiting for worker',
+ plan jsonb NOT NULL DEFAULT '{}', output_id uuid REFERENCES insightflow.datasets(id) ON DELETE SET NULL,
+ created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_plan ON insightflow.agent_runs(dataset_id,actor_id)
+ WHERE status IN ('queued','running','review');
+ALTER TABLE insightflow.agent_runs ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON insightflow.agent_runs FROM PUBLIC;
 CREATE TABLE IF NOT EXISTS insightflow.reviews (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), dataset_id uuid NOT NULL REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
  author_id uuid REFERENCES insightflow.auth_profiles(id) ON DELETE SET NULL,

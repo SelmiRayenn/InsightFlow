@@ -31,6 +31,9 @@ if __name__ == "__main__":
     weights = directory / 'model.gguf'
     children = []
     shutdown = threading.Event()
+    token = secrets.token_urlsafe(32)
+    if server.is_file() and weights.is_file() and os.getenv('INSIGHTFLOW_REMOTE_ONLY') != '1':
+        os.environ['INSIGHTFLOW_LOCAL_TOKEN'] = token
 
     def local_model():
         if os.getenv('INSIGHTFLOW_REMOTE_ONLY') == '1':
@@ -38,7 +41,6 @@ if __name__ == "__main__":
         while not (server.is_file() and weights.is_file()):
             if shutdown.wait(5):
                 return
-        token = secrets.token_urlsafe(32)
         process = subprocess.Popen([str(server), '-m', str(weights), '--host', '127.0.0.1',
             '--port', '18084', '-c', '4096', '-np', '1', '--alias', 'insightflow',
             '--api-key', token, '--no-webui'], stdout=subprocess.DEVNULL)

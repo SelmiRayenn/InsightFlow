@@ -11,3 +11,5 @@ numpy>=2,<3
 scikit-learn>=1.6,<2
 python-dateutil==2.9.0.post0
 reportlab>=4,<6
+mcp>=1.12,<2
+langgraph>=1,<2

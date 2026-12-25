@@ -118,7 +118,8 @@ def cleaning_experiment(text, config):
                   'knn': KNeighborsRegressor(n_neighbors=5, weights='distance'),
                   'random_forest': RandomForestRegressor(n_estimators=40, min_samples_leaf=3, random_state=42, n_jobs=1)}
     scores, fitted = [], {}
-    for name, estimator in candidates.items():
+    for name in config.get('order', candidates):
+        estimator = candidates[name]
         pipeline = make_pipeline(preprocessor(features), estimator)
         pipeline.fit(features.iloc[train], y.iloc[train])
         prediction = pipeline.predict(features.iloc[test])

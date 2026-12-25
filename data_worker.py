@@ -40,6 +40,9 @@ if __name__ == '__main__':
         load_settings()
     while True:
         try:
+            if not options.once:
+                from agent_flow import process_plan
+                process_plan()
             process_one()
         except psycopg.Error:
             logging.error('Database unavailable. Retrying in five seconds.')

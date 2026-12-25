@@ -76,6 +76,8 @@ def create_version(db, pid, uid, name, text, parent, recipe, request_id):
 
 def workbench_router(signed_in):
     router = APIRouter(prefix='/api/projects/{pid}/data')
+    from agent_api import register
+    register(router, signed_in)
 
     @router.get('')
     def listing(pid: UUID, user=Depends(signed_in), db=Depends(database)):

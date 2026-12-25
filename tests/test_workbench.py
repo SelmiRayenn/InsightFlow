@@ -150,3 +150,35 @@ def test_invalid_csv_and_leakage_inputs(workspace):
         assert client.post(base, json={'name':'bad.csv','csv_text':text,'request_id':str(uuid4())}).status_code == 422
     did, _ = upload(client,pid)
     assert client.post(base+f'/{did}/experiments', json={'target':'measurement','predictors':['measurement']}).status_code == 422
+
+def test_agent_approval_and_public_tools(workspace):
+    from agent_flow import process_plan
+    client,pid = workspace
+    base = f'/api/projects/{pid}/data'
+    assert client.post(base+'/public/iris/import').status_code == 200
+    did, original = upload(client,pid)
+    path = base+'/'+did
+    goal = {'goal':'Prepare the dataset and predict label'}
+    response = client.post(path+'/agent',json=goal)
+    assert response.status_code == 202
+    rid = response.json()['id']
+    assert process_plan()
+    run = client.get(path+'/agent').json()['run']
+    assert run['status']=='review'
+    step = run['plan']['steps'][0]
+    assert len(step['ranking'])==4 and 'fills' not in step
+    assert run['plan']['model']['predictors']==['input']
+    decision = dict(choices=['experiment'],train=True)
+    url = path+'/agent/'+rid
+    client.headers['X-Test-User']='reviewer'
+    assert client.post(url,json=decision).status_code==403
+    assert client.get(path+'/agent').json()['run'] is None
+    client.headers['X-Test-User']='owner'
+    assert client.post(url,json=dict(choices=['drop_missing'])).status_code==422
+    output = client.post(url,json=decision).json()['id']
+    assert output!=did and client.post(url,json=decision).json()['id']==output
+    assert client.get(path+'/download').json()['csv_text']==original
+    assert process_one()
+    version = client.get(base+'/'+output).json()
+    assert version['profile']['columns'][1]['missing']==0
+    assert version['experiments'][0]['status']=='ready'

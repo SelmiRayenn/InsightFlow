@@ -1,6 +1,24 @@
 <script setup>
 import { computed, onMounted, onUnmounted, onActivated, onDeactivated, ref } from 'vue'
 import './workbench.css'
+import AgentPlan from './AgentPlan.vue'
+const agent = ref(null), source = ref('iris')
+async function importPublic() {
+  await run(async()=>{
+    const result=await props.api(base.value+'/public/'+source.value+'/import','POST',{})
+    await refreshList(); await select(result.id); tab.value='Conversation'
+  })
+}
+async function agentSaved(id,train) {
+  await run(async()=>{
+    await refreshList(); await select(id); tab.value=train?'Models':'Overview'
+    notice.value=train?'Approved. Classification queued.':'Approved changes saved as a new version.'
+  })
+}
+async function planGoal(){
+  if(!agent.value)return
+  if(await agent.value.start(prompt.value.trim() || 'Prepare this dataset for analysis')) prompt.value=''
+}
 
 const props = defineProps({ project: Object, api: Function })
 const datasets = ref([]), current = ref(null), selectedId = ref(''), tab = ref('Conversation')
@@ -150,6 +168,10 @@ async function ask() {
   if (!question) return
   if (!current.value) { error.value = 'Attach or select a dataset first so I can answer using your data.'; return }
   const id = selectedId.value, token = generation
+  if (agent.value && /^(?:agent[: ,]|auto[- ]?clean|prepare (?:this|my|the) (?:data|csv)|create (?:a )?cleaning plan)/i.test(question)) {
+    await planGoal()
+    return
+  }
   const history = messages.value.slice(-12).map(message => ({role: message.role === 'You' ? 'user' : 'assistant', content: message.text.slice(0,4000)}))
   await run(async () => {
     const thread = messages.value
@@ -216,6 +238,7 @@ onUnmounted(() => { generation++; clearInterval(interval) })
   <section class="data-studio">
     <header class="data-heading"><div><span class="eyebrow">INSIGHTFLOW</span><h1>What would you like to do with your data?</h1></div><button v-if="editable" :disabled="busy" @click="picker.click()">＋ Upload CSV</button><input ref="picker" type="file" accept=".csv" hidden @change="upload($event.target.files[0]); $event.target.value=''" /></header>
     <p v-if="error" class="notice error" role="alert">{{ error }}</p><p v-if="notice" class="notice" role="status">{{ notice }}</p>
+    <div v-if="editable && !current && !loading" class="dataset-toolbar"><label>Public datasets<select v-model="source"><option value="iris">Iris (bundled)</option><option value="wine">Wine (bundled)</option><option value="uci-wine-red">Red wine quality (UCI online)</option></select></label><button :disabled="busy" @click="importPublic">Import dataset</button></div>
     <div class="dataset-toolbar"><label>Dataset version<select :value="selectedId" :disabled="busy || loading" @change="select($event.target.value)"><option value="">Select a dataset</option><option v-for="(item,index) in datasets" :key="item.id" :value="item.id">{{ item.name }} · {{ item.parent_id ? 'Version' : 'Original' }} {{ item.id.slice(0,8) }} {{ item.review_status ? '· '+item.review_status : '' }}</option></select></label><button v-if="current" :disabled="busy" @click="download">Download CSV</button><button v-if="current" :disabled="busy" @click="report">Export PDF</button></div>
     <p v-if="loading" role="status">Loading dataset…</p>
     <div v-if="!current && !loading" class="data-empty"><span class="studio-mark">IF</span><h2>Start with a dataset</h2><p>Upload a CSV to inspect, clean, explore and review it with your project team.</p><p>UTF-8 CSV · up to 1 MB · 5,000 rows · 50 columns</p></div>
@@ -243,14 +266,15 @@ onUnmounted(() => { generation++; clearInterval(interval) })
 
       <section v-if="tab==='History'" class="data-panel"><h2>Dataset versions</h2><p>Open an earlier version to undo a transformation. Further changes create a new branch from that version.</p><article v-for="item in datasets" :key="item.id" class="version-row"><div><strong>{{ item.name }} · {{ item.id.slice(0,8) }}</strong><small>{{ item.recipe.operation }} · {{ new Date(item.created_at).toLocaleString() }}<template v-if="item.parent_id"> · parent {{ item.parent_id.slice(0,8) }}</template></small></div><button :disabled="busy" @click="select(item.id)">Open</button></article><h2>Project audit log</h2><article v-for="event in events" :key="event.id" class="review-item"><strong>{{ event.action.replaceAll('_',' ') }}</strong><small>{{ event.email }} · {{ new Date(event.created_at).toLocaleString() }}</small><p>{{ JSON.stringify(event.details) }}</p></article></section>
 
+      <AgentPlan v-if="editable" v-show="tab==='Conversation'" :key="selectedId" ref="agent" :api="api" :path="path" @saved="agentSaved"/>
       <section v-if="tab==='Conversation'" class="conversation-workspace">
-        <div v-if="!messages.length" class="conversation-welcome"><span class="studio-mark">IF</span><h2>Let’s work through your dataset</h2><p>{{ current.name }} is ready. Ask a question, describe a change, or tell me what you want to predict.</p><div class="conversation-starters"><button v-for="item in starters" :key="item" :disabled="busy" @click="prompt=item; ask()">{{ item }} ↗</button></div></div>
+        <div v-if="!messages.length" class="conversation-welcome"><span class="studio-mark">IF</span><h2>Let’s work through your dataset</h2><p>{{ current.name }} is ready. Try “Prepare this dataset and predict renewed” with experiment.csv, or use Plan with agent for any cleaning request. Ask a question, describe a change, or tell me what you want to predict.</p><div class="conversation-starters"><button v-for="item in starters" :key="item" :disabled="busy" @click="prompt=item; ask()">{{ item }} ↗</button></div></div>
         <div class="conversation-thread" aria-live="polite"><article v-for="(message,index) in messages" :key="index" class="conversation-message" :class="{'from-user':message.role==='You'}"><strong>{{ message.role }}</strong><p>{{ message.text }}</p><small v-if="message.notice">{{ message.notice }}</small>
           <div class="conversation-actions"><button v-for="action in message.actions" :key="action.id" :disabled="busy || message.datasetId!==selectedId || (action.type==='transform' && !editable)" @click="chatAction(action,message)">{{ action.label }}</button></div>
           <div v-if="message.preview" class="conversation-preview"><h3>{{ message.proposal.label }}</h3><p>{{ message.preview.rows_before }} rows → {{ message.preview.rows_after }} rows. Preview of up to 10 rows.</p><div class="table-scroll"><table><thead><tr><th v-for="name in message.previewHeaders" :key="name">{{ name }}</th></tr></thead><tbody><tr v-for="(row,i) in message.preview.preview" :key="i"><td v-for="(cell,j) in row" :key="j">{{ cell || '—' }}</td></tr></tbody></table></div><p v-if="message.applied">Saved as a new version.</p><div v-else class="conversation-actions"><button :disabled="busy || !editable || message.datasetId!==selectedId" @click="applyChatProposal(message)">Approve and save version</button><button :disabled="busy || message.datasetId!==selectedId" @click="editProposal(message)">Edit this change</button><button :disabled="busy" @click="message.preview=null;message.proposal=null">Dismiss</button></div></div>
         </article></div>
         <p v-if="busy" role="status">Working on your request…</p>
-        <form class="conversation-composer" @submit.prevent="ask"><label class="sr-only" for="conversation-prompt">Message InsightFlow</label><textarea id="conversation-prompt" aria-label="Question" v-model="prompt" @keydown.enter="onEnter" rows="3" maxlength="2000" placeholder="Ask a question or describe a change, e.g. fill missing age values with the median…" /><div><button v-if="editable" type="button" :disabled="busy" @click="picker.click()">＋ Attach CSV</button><span>{{ current.name }}</span><button :disabled="busy || !prompt.trim()">Send</button></div></form>
+        <form class="conversation-composer" @submit.prevent="ask"><label class="sr-only" for="conversation-prompt">Message InsightFlow</label><textarea id="conversation-prompt" aria-label="Question" v-model="prompt" @keydown.enter="onEnter" rows="3" maxlength="2000" placeholder="Ask a question or describe a change, e.g. fill missing age values with the median…" /><div><button v-if="editable" type="button" :disabled="busy" @click="picker.click()">＋ Attach CSV</button><button type="button" v-if="editable" :disabled="busy" @click="planGoal">Plan with agent</button><button :disabled="busy || !prompt.trim()">Send</button></div></form>
         <p class="conversation-footnote">Review suggested changes before saving. An enabled LLM receives your question, recent conversation and dataset summaries.</p>
       </section>
 
