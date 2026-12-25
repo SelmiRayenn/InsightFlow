@@ -9,8 +9,8 @@ import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
 
-import supabase_accounts as api
-from data_worker import process_one
+import backend.supabase_accounts as api
+from backend.worker import process_one
 
 
 @pytest.fixture
@@ -152,7 +152,7 @@ def test_invalid_csv_and_leakage_inputs(workspace):
     assert client.post(base+f'/{did}/experiments', json={'target':'measurement','predictors':['measurement']}).status_code == 422
 
 def test_agent_approval_and_public_tools(workspace):
-    from agent_flow import process_plan
+    from agent.orchestrator import process_plan
     client,pid = workspace
     base = f'/api/projects/{pid}/data'
     assert client.post(base+'/public/iris/import').status_code == 200
@@ -182,3 +182,38 @@ def test_agent_approval_and_public_tools(workspace):
     version = client.get(base+'/'+output).json()
     assert version['profile']['columns'][1]['missing']==0
     assert version['experiments'][0]['status']=='ready'
+
+def test_learning_and_private_history(workspace):
+    from agent.orchestrator import process_plan
+    client,pid=workspace
+    did,_=upload(client,pid)
+    base=f'/api/projects/{pid}/data'
+    path=base+'/'+did
+    prefs=base+'/preferences/me'
+
+    def ask():
+        response=client.post(path+'/assistant',json={'question':'Clean this dataset'})
+        assert response.json()['mode']=='plan'
+        assert process_plan()
+        return client.get(path+'/agent').json()['run']
+
+    for _ in range(2):
+        run=ask()
+        assert run['plan']['steps'][0]['default']=='experiment'
+        url=path+'/agent/'+run['id']
+        decision={'choices':['median']}
+        assert client.post(url,json=decision).is_success
+        assert client.post(url,json=decision).is_success
+    assert list(client.get(prefs).json()['counts'].values())==[{'median':2}]
+    run=ask()
+    assert run['plan']['steps'][0]['default']=='median'
+    assert len(client.get(path+'/thread').json())==3
+    client.headers['X-Test-User']='scientist'
+    assert client.get(path+'/thread').json()==[]
+    assert client.get(prefs).json()['counts']=={}
+    client.headers['X-Test-User']='owner'
+    assert client.put(prefs+'?enabled=false&reset=true').json()=={'enabled':False,'counts':{}}
+    client.post(path+'/agent/'+run['id'],json={'reject':True,'choices':[]})
+    assert client.get(prefs).json()['counts']=={}
+    assert client.delete(path+'/thread').is_success
+    assert not client.get(path+'/thread').json()

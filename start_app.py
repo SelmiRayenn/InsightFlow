@@ -20,7 +20,7 @@ def load_settings():
 if __name__ == "__main__":
     local = '--local' in sys.argv
     if local:
-        from local_workspace import prepare
+        from backend.local_workspace import prepare
         prepare()
     else:
         load_settings()
@@ -50,8 +50,8 @@ if __name__ == "__main__":
     watcher = threading.Thread(target=local_model, daemon=True)
     watcher.start()
     try:
-        children.append(subprocess.Popen([sys.executable, str(root / 'data_worker.py')]))
-        uvicorn.run("local_workspace:app" if local else "accounts:app", host="127.0.0.1", port=8018)
+        children.append(subprocess.Popen([sys.executable, '-m', 'backend.worker']))
+        uvicorn.run("backend.local_workspace:app" if local else "accounts:app", host="127.0.0.1", port=8018)
     finally:
         shutdown.set()
         watcher.join()

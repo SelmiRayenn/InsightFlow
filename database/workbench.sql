@@ -51,3 +51,19 @@ ALTER TABLE insightflow.experiments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE insightflow.reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE insightflow.audit_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON insightflow.datasets, insightflow.experiments, insightflow.reviews, insightflow.audit_events FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS insightflow.preferences (
+ project_id uuid REFERENCES insightflow.projects(id) ON DELETE CASCADE,
+ actor_id uuid REFERENCES insightflow.auth_profiles(id) ON DELETE CASCADE,
+ enabled boolean NOT NULL DEFAULT true, counts jsonb NOT NULL DEFAULT '{}',
+ PRIMARY KEY(project_id,actor_id)
+);
+CREATE TABLE IF NOT EXISTS insightflow.turns (
+ id bigserial PRIMARY KEY, dataset_id uuid NOT NULL REFERENCES insightflow.datasets(id) ON DELETE CASCADE,
+ actor_id uuid NOT NULL REFERENCES insightflow.auth_profiles(id) ON DELETE CASCADE,
+ question text NOT NULL, answer text NOT NULL, created_at timestamptz DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS turn_history ON insightflow.turns(dataset_id,actor_id,id);
+ALTER TABLE insightflow.preferences ENABLE ROW LEVEL SECURITY;
+ALTER TABLE insightflow.turns ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON insightflow.preferences, insightflow.turns FROM PUBLIC;

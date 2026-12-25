@@ -1,7 +1,7 @@
 """Initialize application tables or promote an already verified account."""
 import argparse
 from pathlib import Path
-from account_models import connect
+from backend.account_models import connect
 from start_app import load_settings
 
 if __name__ == "__main__":

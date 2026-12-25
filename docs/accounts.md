@@ -18,8 +18,8 @@ The built-in email sender is limited to organization team addresses and a low em
 
     python -m pip install -r requirements.txt
     python manage_accounts.py init
-    npm --prefix web ci
-    npm --prefix web run build
+    npm --prefix frontend ci
+    npm --prefix frontend run build
     python start_app.py
 
 Visit http://127.0.0.1:8018. Register, open the confirmation email, and follow its link. Alternatively enter the code if configured in the email template. No application profile or session is created before email verification. To bootstrap an administrator after registration and verification:

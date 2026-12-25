@@ -1,10 +1,10 @@
 # Vue data-science workspace
 
-This version lives in InsightFlow-work. Vue is under web; FastAPI, PostgreSQL access, and processing are at the project root.
+This version lives in InsightFlow-work. Vue is under frontend; FastAPI, PostgreSQL access, and processing are at the project root.
 
 ## Features
 
-The workspace opens in Conversation. Attach or select a CSV, describe a change, and use the response buttons to preview it, edit its settings, or open a detailed tool. Approval saves a new version. The assistant receives up to 12 recent turns for follow-up questions. Conversation text stays in component memory for the current browser session and is reset on a full refresh; datasets, recipes, reviews and experiments remain stored in PostgreSQL.
+The workspace opens in Conversation. Attach or select a CSV, describe a change, and use the response buttons to preview it, edit its settings, or open a detailed tool. Approval saves a new version. The assistant receives up to 12 recent turns for follow-up questions. Chat is stored per user and version in PostgreSQL. The last 30 exchanges are displayed; datasets, recipes, reviews and experiments remain stored in PostgreSQL.
 
 - Existing Supabase registration, verification, login, account security settings and project membership remain the entry points.
 - Upload UTF-8 comma-separated CSVs and preserve originals in private project storage in PostgreSQL.
@@ -25,8 +25,8 @@ Use Python 3.13, Node.js and PostgreSQL 17. From the repository root run:
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-npm.cmd --prefix web ci
-npm.cmd --prefix web run build
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe start_app.py --local
 ```
 
@@ -44,11 +44,11 @@ For Supabase, follow [account setup](accounts.md), apply database/projects.sql a
 
 | File | Purpose |
 |---|---|
-| web/components/Workspace.vue | Dataset selection, tools, approval, results, reviews, exports and chat |
-| web/components/workbench.css | Responsive styling matching the current dark/light theme |
-| data_engine.py | CSV validation, profiling, transformation, EDA and ML experiments |
-| workbench.py | Project-scoped API routes and PDF generation |
-| data_worker.py | Persistent background job processing |
+| frontend/components/Workspace.vue | Dataset selection, tools, approval, results, reviews, exports and chat |
+| frontend/components/workbench.css | Responsive styling matching the current dark/light theme |
+| data_science/engine.py | CSV validation, profiling, transformation, EDA and ML experiments |
+| backend/workbench.py | Project-scoped API routes and PDF generation |
+| backend/worker.py | Persistent background job processing |
 | database/workbench.sql | Dataset, experiment, review and audit tables |
 | setup_workbench.py | Additive database setup |
 | tests/test_workbench.py | End-to-end API tests with isolated PostgreSQL |
@@ -70,7 +70,7 @@ Set INSIGHTFLOW_TEST_DATABASE_URL to a disposable PostgreSQL database and run:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 node --test tests/*.test.mjs
-cd web
+cd frontend
 npm.cmd run build
 ```
 

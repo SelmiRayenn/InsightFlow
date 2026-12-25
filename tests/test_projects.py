@@ -5,13 +5,13 @@ from uuid import uuid4
 import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
-import supabase_accounts as api
-from projects import ensure_personal_project
+import backend.supabase_accounts as api
+from backend.projects import ensure_personal_project
 
 @pytest.fixture
 def env(monkeypatch):
     monkeypatch.setenv('DATABASE_URL',os.environ['INSIGHTFLOW_TEST_DATABASE_URL'])
-    monkeypatch.setattr('projects.send_invitation_email',lambda *args:'not_configured')
+    monkeypatch.setattr('backend.projects.send_invitation_email',lambda *args:'not_configured')
     users={}
     with api.connect() as db:
         db.execute('CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.users(id uuid PRIMARY KEY)')
@@ -132,7 +132,7 @@ def test_overview_is_scoped_to_membership_and_recipient(env):
 
 def test_invitation_remains_usable_when_email_fails(env,monkeypatch):
     c,u,as_user=env;pid=owned(c)
-    monkeypatch.setattr('projects.send_invitation_email',lambda *args:'failed')
+    monkeypatch.setattr('backend.projects.send_invitation_email',lambda *args:'failed')
     result=c.post(f'/api/projects/{pid}/invitations',json={'email':u['other']['email'],'role':'reviewer'})
     assert result.status_code==201
     assert result.json()['email_status']=='failed'

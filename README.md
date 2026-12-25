@@ -1,37 +1,42 @@
 # InsightFlow
 
-InsightFlow is a Vue and FastAPI data-science workspace with Supabase authentication and PostgreSQL persistence. It supports CSV versions, cleaning experiments, EDA, classifier comparison, version reviews, PDF reports and a contextual assistant. See [workspace setup and limits](docs/FULL_WORKSPACE.md) and [account setup](docs/accounts.md).
+A conversation-first workspace for cleaning and evaluating tabular data. Ask a question to inspect a dataset or request a plan to change it. Review the proposed operations before saving a new version.
 
-[Start locally on Windows](docs/FULL_WORKSPACE.md#start-on-windows) or use the Supabase configuration. The launcher starts the experiment worker automatically. Use [experiment.csv](sample-data/experiment.csv) for a complete cleaning and classification example.
+## Run on Windows
 
-## Workspace workflow
+Use Python 3.13, Node.js and PostgreSQL 17. In PowerShell from this directory:
 
-1. Import and validate a CSV dataset while preserving the original.
-2. Profile missing values, duplicates, column types, and basic statistics.
-3. Preview a cleaning operation, confirm it, and save a new dataset version.
-4. Explore distributions and relationships with charts and filters.
-5. Train and compare baseline classification models using consistent metrics.
-6. Add comments, review decisions, and export a report.
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe start_app.py --local
+```
 
-The workspace preserves each source version and saves approved transformations as new versions. Background experiments are handled by `data_worker.py`. The older cleaning prototype endpoints remain available to existing callers.
+Open http://127.0.0.1:8018/. Local accounts are separate from Supabase. On a fresh installation, run `python install_local_model.py` with the virtual environment active for optional local Qwen chat. Hosted installations must apply the updated database/workbench.sql before starting the server. See [configuration and limits](docs/FULL_WORKSPACE.md).
 
-The assistant uses a configured LLM provider for conversational explanations and falls back to a local measured-data guide when the provider is unavailable.
+## Try the workflow
 
-## Team
+Upload [experiment.csv](sample-data/experiment.csv). Send "Prepare this dataset and predict renewed". Review the missing values, compare the errors and approve selected steps. A new version preserves the original. Asking "How should I clean this dataset?" only requests advice.
 
-- Rayen Selmi: data processing, AI and machine learning; Scrum Master.
-- Aziz Labidi: backend, database, authentication and access control.
-- Koussai Khelifi: frontend, user experience and charts.
-- Shared responsibility: testing, integration, documentation and code review.
+## Architecture
 
-## Sprint 1: authentication and profiles
+| Folder | Responsibility |
+| --- | --- |
+| frontend | Vue application, one composer, review and memory controls |
+| backend | FastAPI, project permissions, accounts, approvals, reports and worker |
+| agent | Intent routing, LangGraph orchestration, constraints and online preference estimation |
+| mcp_servers | In-process MCP client and separate science and public dataset servers |
+| data_science | CSV validation, statistics, experiments, classification and transformations |
+| meta_learning | Offline ranking model trained on public experiments |
+| llm | Structured goal interpretation |
+| database | PostgreSQL schemas for project data, chat, preferences and jobs |
 
-The initial Jira backlog contains five stories (16 Fibonacci story points): account registration, login, logout, profile editing, and role-based permissions. See the [Sprint 1 backlog](https://selmirayen369963.atlassian.net/jira/software/projects/IF/boards/3/backlog). Story points represent relative effort and uncertainty, not elapsed time. Sprint dates and duration should be reviewed with the team.
+## Personalization
 
-## Proposed technology
+Choose **Personalization** in Conversation to pause learning, forget all preferences in this project or clear the chat for this version. Learning is enabled initially. The behavior model uses counts of confirmed decisions grouped by member, project, column name and operation family. It never uses another member's decisions or sends the preference table to an LLM.
 
-Vue 3 and Vite for the interface; FastAPI for the API; PostgreSQL for application metadata; Pandas, NumPy and scikit-learn for data processing and model evaluation. These are proposed choices and may change during design.
+Choosing median twice for a column can preselect median during the next similar review. A smoothed majority must reach 67% with at least two observations. Choosing the experimental winner records a preference for the current experiment winner, irrespective of which algorithm wins. Dismissing a completed review counts as skipping its steps. Canceling unfinished work does not count. An explicit mean or median instruction overrides the learned default. Scores are independent of preferences.
 
-## Collaboration
-
-Use Jira for stories and sprint tracking. Work in small branches, open pull requests for review, and link them to the relevant Jira story. Keep secrets and real datasets out of the repository.
+Preferences influence new proposals only. Resetting them leaves saved datasets, plans, conversations and audit records intact. A matching column name in a different CSV in the same project can have a different meaning, so always inspect the preview. The planner supports a bounded set of operations. Read [the agent guide](docs/AGENT.md) for examples and evaluation limits.

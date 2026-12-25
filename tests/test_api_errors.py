@@ -1,7 +1,7 @@
 import psycopg
 from fastapi.testclient import TestClient
-import account_models
-from supabase_accounts import app
+from backend import account_models
+from backend.supabase_accounts import app
 
 
 def test_missing_tables_return_readable_json(monkeypatch):

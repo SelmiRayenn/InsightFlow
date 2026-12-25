@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-import invitation_email as mail
+import backend.invitation_email as mail
 
 
 def configure(monkeypatch):

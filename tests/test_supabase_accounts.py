@@ -5,7 +5,7 @@ from uuid import uuid4
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
-import supabase_accounts as api
+import backend.supabase_accounts as api
 
 @pytest.fixture
 def setup(monkeypatch):

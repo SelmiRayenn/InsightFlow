@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
-const source=readFileSync(new URL('../web/components/ProjectSpace.vue',import.meta.url),'utf8').split('<script setup>')[1].split('</script>')[0].replace(/^import .*$/gm,'')
+const source=readFileSync(new URL('../frontend/components/ProjectSpace.vue',import.meta.url),'utf8').split('<script setup>')[1].split('</script>')[0].replace(/^import .*$/gm,'')
 function setup(api){
   const ctx={defineEmits:()=>()=>{},defineProps:()=>({api,user:{id:'u'},active:true}),ref:value=>({value}),computed:fn=>({get value(){return fn()}}),onMounted:()=>{},onUnmounted:()=>{},watch:()=>{},window:{location:{hash:""}},Date}
   vm.createContext(ctx)

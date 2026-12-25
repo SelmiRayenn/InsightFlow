@@ -2,7 +2,7 @@
 import httpx
 import pytest
 from fastapi import HTTPException
-import supabase_accounts as api
+import backend.supabase_accounts as api
 
 
 def test_email_restriction_is_explained(monkeypatch):
