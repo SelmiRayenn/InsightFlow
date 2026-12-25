@@ -1,0 +1,1615 @@
+{
+  "airfare": {
+    "columns": [
+      "year",
+      "id",
+      "dist",
+      "passen",
+      "fare",
+      "bmktshr"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/airfare.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/airfare.csv",
+    "rows": 4596,
+    "sha256": "ee131eac6fb2b1e22fd2fba912a55db56fa0c8bbf128b9c10b4ae2f30b474156",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/airfare.csv"
+  },
+  "airports": {
+    "columns": [
+      "lat",
+      "lon",
+      "alt",
+      "tz",
+      "dst"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/nycflights13/airports.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/airports.csv",
+    "rows": 1458,
+    "sha256": "3b3e578cccb19f927b133229be87b396906bed777b33296cfbd25a90681077a4",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/airports.csv"
+  },
+  "airquality": {
+    "columns": [
+      "Ozone",
+      "Solar.R",
+      "Wind",
+      "Temp",
+      "Month",
+      "Day"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv",
+    "domain": "Environment",
+    "file": "sample-data/benchmark/sources/airquality.csv",
+    "rows": 111,
+    "sha256": "6cf861753998bbbfd8055963921ea3c17955513cbf20070f3117f2d22449f2a5",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv"
+  },
+  "apple": {
+    "columns": [
+      "regprc",
+      "ecoprc",
+      "inseason",
+      "hhsize",
+      "faminc",
+      "reglbs",
+      "ecolbs"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/apple.html",
+    "domain": "Retail",
+    "file": "sample-data/domains/sources/apple.csv",
+    "rows": 660,
+    "sha256": "210c057d151a0cec6134a1e4dafdeb53b00c4ced85398d94e698f8fbf24387a8",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/apple.csv"
+  },
+  "attend": {
+    "columns": [
+      "attend",
+      "priGPA",
+      "ACT",
+      "final",
+      "hwrte"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/attend.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/attend.csv",
+    "rows": 680,
+    "sha256": "0576eff2a2154f5772ecb8e4113ec84fa1ca67d839e7f9c223dbe11ec0273ca0",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/attend.csv"
+  },
+  "attenu": {
+    "columns": [
+      "event",
+      "mag",
+      "dist",
+      "accel"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/attenu.html",
+    "domain": "Geology",
+    "file": "sample-data/domains/sources/attenu.csv",
+    "rows": 182,
+    "sha256": "2a37a1b29943b008066648b3eef3f6ca00e8454cbf9f5d095a7ec57c6c1a202b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/attenu.csv"
+  },
+  "biomass": {
+    "columns": [
+      "carbon",
+      "hydrogen",
+      "oxygen",
+      "nitrogen",
+      "sulfur",
+      "HHV"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/biomass.csv",
+    "domain": "Energy",
+    "file": "sample-data/benchmark/sources/biomass.csv",
+    "rows": 450,
+    "sha256": "9f08bbdf53558c3d1e8cb979c042b04d3f63e6c7eee5036b15b911d9b40887c8",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/biomass.csv"
+  },
+  "bluejays": {
+    "columns": [
+      "BillDepth",
+      "BillWidth",
+      "BillLength",
+      "Head",
+      "Mass",
+      "Skull"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/BlueJays.html",
+    "domain": "Zoology",
+    "file": "sample-data/domains/sources/bluejays.csv",
+    "rows": 123,
+    "sha256": "256922494e3aceef3d092940776a9c73e9a729ff78b06996d80f9fc93ccaa724",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/BlueJays.csv"
+  },
+  "budgetuk": {
+    "columns": [
+      "wfood",
+      "wfuel",
+      "totexp",
+      "income",
+      "age",
+      "children"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/BudgetUK.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/budgetuk.csv",
+    "rows": 1519,
+    "sha256": "4f961095abe73a53b83c0f9ac1752c6ea7dd36896073d4de2f87436982893c39",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/BudgetUK.csv"
+  },
+  "cars04": {
+    "columns": [
+      "msrp",
+      "dealer_cost",
+      "eng_size",
+      "ncyl",
+      "horsepwr",
+      "city_mpg",
+      "hwy_mpg",
+      "weight",
+      "wheel_base",
+      "length",
+      "width"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/cars04.csv",
+    "domain": "Automotive",
+    "file": "sample-data/benchmark/sources/cars04.csv",
+    "rows": 387,
+    "sha256": "9badc17db3184c2890c7ca43aa56289cfa39be18527701e13069f45b6bdad0e6",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/cars04.csv"
+  },
+  "carseats": {
+    "columns": [
+      "Sales",
+      "CompPrice",
+      "Income",
+      "Advertising",
+      "Population",
+      "Price",
+      "Age",
+      "Education"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Carseats.csv",
+    "domain": "Retail",
+    "file": "sample-data/benchmark/sources/carseats.csv",
+    "rows": 400,
+    "sha256": "5bc79bc4129b4ce2f94430addbaf5855333d1cd8421ab432d0189104880104dd",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Carseats.csv"
+  },
+  "caschools": {
+    "columns": [
+      "students",
+      "teachers",
+      "calworks",
+      "lunch",
+      "computer",
+      "expenditure",
+      "income",
+      "english",
+      "read",
+      "math"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CASchools.csv",
+    "domain": "Education",
+    "file": "sample-data/benchmark/sources/caschools.csv",
+    "rows": 420,
+    "sha256": "0939835b0f47162e85d1fbc1d4f0a732cfd851f72b8cf7027f6e1bf024968246",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CASchools.csv"
+  },
+  "caterpillars": {
+    "columns": [
+      "Instar",
+      "ActiveFeeding",
+      "Mass",
+      "Intake",
+      "DryFrass"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Caterpillars.html",
+    "domain": "Ecology",
+    "file": "sample-data/domains/sources/caterpillars.csv",
+    "rows": 267,
+    "sha256": "296ffc460334e302564950756a168d1e3c2ecd535e41a28f445d3c0b3751f7a6",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Caterpillars.csv"
+  },
+  "ceosal1": {
+    "columns": [
+      "salary",
+      "pcsalary",
+      "sales",
+      "roe",
+      "pcroe",
+      "finance"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/ceosal1.html",
+    "domain": "Employment",
+    "file": "sample-data/domains/sources/ceosal1.csv",
+    "rows": 209,
+    "sha256": "a50cdd6add4185525c3c8952d73ec0b04e43fce4d9b4ab3648b9329e7517831e",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/ceosal1.csv"
+  },
+  "charity": {
+    "columns": [
+      "respond",
+      "gift",
+      "weekslast",
+      "propresp",
+      "mailsyear",
+      "giftlast"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/charity.html",
+    "domain": "Philanthropy",
+    "file": "sample-data/domains/sources/charity.csv",
+    "rows": 4268,
+    "sha256": "326a55d6c32c9f697306967d1d9d6bef50990d8ae941fee78e0d7ffe2b72051d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/charity.csv"
+  },
+  "climate70": {
+    "columns": [
+      "latitude",
+      "longitude",
+      "dx70_1948",
+      "dx70_2018",
+      "dx90_1948",
+      "dx90_2018"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/climate70.html",
+    "domain": "Environment",
+    "file": "sample-data/domains/sources/climate70.csv",
+    "rows": 197,
+    "sha256": "86ee6c6f561542a0675891355dfe6bb533e00a7b8ef22bd2e588765316c39b20",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/climate70.csv"
+  },
+  "clothing": {
+    "columns": [
+      "tsales",
+      "margin",
+      "nfull",
+      "npart",
+      "hoursw",
+      "hourspw",
+      "ssize"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Clothing.html",
+    "domain": "Retail",
+    "file": "sample-data/domains/sources/clothing.csv",
+    "rows": 400,
+    "sha256": "07bdd0c498b75e673f5cfe7f642d44be64f0d2ddb7eb608dc5525d76919a008f",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Clothing.csv"
+  },
+  "co2hawaii": {
+    "columns": [
+      "Year",
+      "Month",
+      "CO2"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/CO2Hawaii.html",
+    "domain": "Environment",
+    "file": "sample-data/domains/sources/co2hawaii.csv",
+    "rows": 360,
+    "sha256": "58428c014696c1f23420f4514241a67d89987001e985f8d9efd06b3cccd75039",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/CO2Hawaii.csv"
+  },
+  "college": {
+    "columns": [
+      "Apps",
+      "Accept",
+      "Enroll",
+      "Top10perc",
+      "Top25perc",
+      "F.Undergrad",
+      "P.Undergrad",
+      "Outstate",
+      "Room.Board",
+      "Books",
+      "Personal"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/College.csv",
+    "domain": "Education",
+    "file": "sample-data/benchmark/sources/college.csv",
+    "rows": 450,
+    "sha256": "a965061769e1db3484e2394c3cc88c940afd0efe4930d3d1a0b1d30a7bbd0c9d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/College.csv"
+  },
+  "collegedistance": {
+    "columns": [
+      "urban",
+      "distance",
+      "tuition",
+      "education",
+      "income"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CollegeDistance.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/collegedistance.csv",
+    "rows": 4739,
+    "sha256": "89db10482545c0d4c64a476c4786d1726926073c668a51b919d463b47193df57",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CollegeDistance.csv"
+  },
+  "computers": {
+    "columns": [
+      "price",
+      "speed",
+      "hd",
+      "ram",
+      "screen",
+      "ads",
+      "trend"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Computers.csv",
+    "domain": "Retail",
+    "file": "sample-data/benchmark/sources/computers.csv",
+    "rows": 450,
+    "sha256": "5bf804d1343d6afc21977a678df76d9b41e72ba796def4f6650e8feb5e32b1fa",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Computers.csv"
+  },
+  "concrete_strength": {
+    "columns": [
+      "Cement",
+      "Blast Furnace Slag",
+      "Fly Ash",
+      "Water",
+      "Superplasticizer",
+      "Coarse Aggregate",
+      "Fine Aggregate",
+      "Age"
+    ],
+    "documentation": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "domain": "Materials",
+    "file": "sample-data/benchmark/sources/concrete_strength.csv",
+    "rows": 450,
+    "sha256": "da0ec1d4b87e7eeb958df8b2f4b1d684292ac6af4cc86d08a1ea8122e4b47d20",
+    "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength"
+  },
+  "cps1985": {
+    "columns": [
+      "wage",
+      "education",
+      "experience",
+      "region",
+      "occupation",
+      "sector",
+      "union"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1985.html",
+    "domain": "Employment",
+    "file": "sample-data/domains/sources/cps1985.csv",
+    "rows": 534,
+    "sha256": "054ad7b7ea13ba44dfdf76313109ffb1313e197b6f844d2b36c701bcdc9d843c",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CPS1985.csv"
+  },
+  "cpus": {
+    "columns": [
+      "syct",
+      "mmin",
+      "mmax",
+      "cach",
+      "chmin",
+      "chmax",
+      "perf"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/cpus.csv",
+    "domain": "Computing",
+    "file": "sample-data/benchmark/sources/cpus.csv",
+    "rows": 209,
+    "sha256": "33e189ab7d701183949c5177e64a32f922d66cd5d69b3eefc8be652918bd7c59",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/cpus.csv"
+  },
+  "crabs": {
+    "columns": [
+      "FL",
+      "RW",
+      "CL",
+      "CW",
+      "BD"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/crabs.csv",
+    "domain": "Zoology",
+    "file": "sample-data/benchmark/sources/crabs.csv",
+    "rows": 200,
+    "sha256": "51f0d5f2e79e266a7e2e8144358a94be0c73442366391fcea8c4d85894c463f7",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/crabs.csv"
+  },
+  "creditcard": {
+    "columns": [
+      "card",
+      "reports",
+      "age",
+      "income",
+      "expenditure",
+      "owner",
+      "dependents"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CreditCard.html",
+    "domain": "Finance",
+    "file": "sample-data/domains/sources/creditcard.csv",
+    "rows": 1319,
+    "sha256": "8dc6ccb01a4f336d782c55b0f6c44b3362881833d2e8aafbdaa8dfffc5c8e720",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CreditCard.csv"
+  },
+  "cuckoos": {
+    "columns": [
+      "length",
+      "breadth",
+      "species"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/cuckoos.html",
+    "domain": "Zoology",
+    "file": "sample-data/domains/sources/cuckoos.csv",
+    "rows": 120,
+    "sha256": "b33d6374e9d082100daf4d68b2e6080170035f05a0a385beafc17cf095161f76",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/cuckoos.csv"
+  },
+  "diabetes": {
+    "columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "documentation": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html",
+    "domain": "Health",
+    "file": "sample-data/benchmark/sources/diabetes.csv",
+    "rows": 442,
+    "sha256": "57e9e1d64df9a0ab73ce961f0d21b77110f2036cd997db0a03aa155e8d4cc3d0",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html"
+  },
+  "diamonds": {
+    "columns": [
+      "carat",
+      "depth",
+      "table",
+      "price",
+      "x",
+      "y",
+      "z"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/diamonds.csv",
+    "domain": "Retail",
+    "file": "sample-data/benchmark/sources/diamonds.csv",
+    "rows": 450,
+    "sha256": "4a0c4992d1180809c5bfdc7a38bed5a165eb44c9c77b47c4cc689748231bdc45",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/diamonds.csv"
+  },
+  "digits": {
+    "columns": [
+      "pixel_0_1",
+      "pixel_0_2",
+      "pixel_0_3",
+      "pixel_0_4",
+      "pixel_0_5",
+      "pixel_0_6",
+      "pixel_0_7",
+      "pixel_1_0",
+      "pixel_1_1",
+      "pixel_1_2",
+      "pixel_1_3"
+    ],
+    "documentation": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "domain": "Imaging",
+    "file": "sample-data/benchmark/sources/digits.csv",
+    "rows": 450,
+    "sha256": "06618a71a4c1e8ecc508addc436611eb0834e219544d5be9e467479e3284bce4",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+  },
+  "dots": {
+    "columns": [
+      "time",
+      "coherence",
+      "firing_rate"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/dots.csv",
+    "domain": "Neuroscience",
+    "file": "sample-data/benchmark/sources/dots.csv",
+    "rows": 450,
+    "sha256": "671238af7962285a2135aaea6a7d54ca9028d198fc0bf90d39d3356771882d37",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/dots.csv"
+  },
+  "economics": {
+    "columns": [
+      "pce",
+      "pop",
+      "psavert",
+      "uempmed",
+      "unemploy"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/economics.csv",
+    "domain": "Economics",
+    "file": "sample-data/benchmark/sources/economics.csv",
+    "rows": 450,
+    "sha256": "3901e1d8df93397872a3a7fd31108e094967e859bfbc2060595d64c5b082a640",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/economics.csv"
+  },
+  "electricity1955": {
+    "columns": [
+      "cost",
+      "output",
+      "labor",
+      "laborshare",
+      "capital",
+      "capitalshare",
+      "fuel",
+      "fuelshare"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Electricity1955.csv",
+    "domain": "Energy",
+    "file": "sample-data/benchmark/sources/electricity1955.csv",
+    "rows": 159,
+    "sha256": "44da8970340a76fd320c419a020b0f16bbfead26d9044be9cfd6479dcbf2a99e",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Electricity1955.csv"
+  },
+  "empluk": {
+    "columns": [
+      "firm",
+      "year",
+      "sector",
+      "emp",
+      "wage",
+      "capital",
+      "output"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/plm/EmplUK.html",
+    "domain": "Employment",
+    "file": "sample-data/domains/sources/empluk.csv",
+    "rows": 1031,
+    "sha256": "c367fc3236f92af73427ebf266ca678f0f99d376df64cf78fee113a76121d9c5",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/plm/EmplUK.csv"
+  },
+  "energy_efficiency": {
+    "columns": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8"
+    ],
+    "documentation": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+    "domain": "Buildings",
+    "file": "sample-data/benchmark/sources/energy_efficiency.csv",
+    "rows": 450,
+    "sha256": "d8b20410fb712315614ffe55219025989db8b5e053b6fd8dc82db634e6f6127f",
+    "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency"
+  },
+  "exam_grades": {
+    "columns": [
+      "exam1",
+      "exam2",
+      "exam3"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/exam_grades.csv",
+    "domain": "Education",
+    "file": "sample-data/benchmark/sources/exam_grades.csv",
+    "rows": 232,
+    "sha256": "8dc224d27ae4f8149ff52de18478486c9572834dc2e2259a4169562a7606c194",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/exam_grades.csv"
+  },
+  "fastfood": {
+    "columns": [
+      "restaurant",
+      "calories",
+      "total_fat",
+      "sodium",
+      "total_carb",
+      "protein"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/fastfood.html",
+    "domain": "Nutrition",
+    "file": "sample-data/domains/sources/fastfood.csv",
+    "rows": 515,
+    "sha256": "01024b75c05fd810e22b2a367534d09ec338b4ec36525ae86d79dc6ab9d679e6",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/fastfood.csv"
+  },
+  "fgl": {
+    "columns": [
+      "RI",
+      "Na",
+      "Mg",
+      "Al",
+      "Si",
+      "K",
+      "Ca",
+      "Ba",
+      "Fe"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/fgl.csv",
+    "domain": "Materials",
+    "file": "sample-data/benchmark/sources/fgl.csv",
+    "rows": 213,
+    "sha256": "7d35a7a9262cd9f0bf32cadc2d54c2c92def13401221e90a1a0efbbcbbe24e60",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/fgl.csv"
+  },
+  "film": {
+    "columns": [
+      "Year",
+      "Time",
+      "Cast",
+      "Rating",
+      "Origin"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Film.html",
+    "domain": "Film",
+    "file": "sample-data/domains/sources/film.csv",
+    "rows": 100,
+    "sha256": "953be41e2e917289aa5c23c394ec97446351ac394ad9c09195c4f9b1e629b0a8",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Film.csv"
+  },
+  "firstyeargpa": {
+    "columns": [
+      "GPA",
+      "HSGPA",
+      "SATV",
+      "SATM",
+      "FirstGen"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/FirstYearGPA.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/firstyeargpa.csv",
+    "rows": 219,
+    "sha256": "7b990ed5f21e811b713a11c77f8b99da68d92323f90874cb2463d4a2ed49ab0f",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/FirstYearGPA.csv"
+  },
+  "fishing": {
+    "columns": [
+      "mode",
+      "pbeach",
+      "ppier",
+      "pboat",
+      "pcharter",
+      "ccharter",
+      "income"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Fishing.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/fishing.csv",
+    "rows": 1182,
+    "sha256": "9f85dbfdb9e23399cf93b7e98d271efe14d041051074df14c201de80e1f3d99a",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Fishing.csv"
+  },
+  "forbes2000": {
+    "columns": [
+      "country",
+      "category",
+      "sales",
+      "profits",
+      "assets",
+      "marketvalue"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/HSAUR/Forbes2000.html",
+    "domain": "Finance",
+    "file": "sample-data/domains/sources/forbes2000.csv",
+    "rows": 2000,
+    "sha256": "736cc7b3377d50af0a8a6dec8b8cf8669863fd4e6ea63772c25b55f091e11cda",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/HSAUR/Forbes2000.csv"
+  },
+  "frogs": {
+    "columns": [
+      "pres.abs",
+      "northing",
+      "easting",
+      "altitude",
+      "distance",
+      "NoOfPools",
+      "NoOfSites",
+      "avrain",
+      "meanmin",
+      "meanmax"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/frogs.csv",
+    "domain": "Ecology",
+    "file": "sample-data/benchmark/sources/frogs.csv",
+    "rows": 212,
+    "sha256": "d0708dbfef5b088859f49d84e4181beeb2d94509d6331ebf1c92d996f4f1cc9c",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/frogs.csv"
+  },
+  "frozenjuice": {
+    "columns": [
+      "price",
+      "ppi",
+      "fdd"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/FrozenJuice.html",
+    "domain": "Agriculture",
+    "file": "sample-data/domains/sources/frozenjuice.csv",
+    "rows": 612,
+    "sha256": "eea40a6d36407f27c1bf02e75914197c8d239e759995d1fc3bde80d269f5bf6a",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/FrozenJuice.csv"
+  },
+  "geyser": {
+    "columns": [
+      "duration",
+      "waiting"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv",
+    "domain": "Geology",
+    "file": "sample-data/benchmark/sources/geyser.csv",
+    "rows": 256,
+    "sha256": "fbc8b25a473268d04313581d9b1a9ee29aab9b35ac7daca7822bb3e96f06f545",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv"
+  },
+  "gilgais": {
+    "columns": [
+      "pH00",
+      "pH30",
+      "pH80",
+      "e00",
+      "e30",
+      "e80",
+      "c00",
+      "c30",
+      "c80"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/gilgais.csv",
+    "domain": "Soil science",
+    "file": "sample-data/benchmark/sources/gilgais.csv",
+    "rows": 365,
+    "sha256": "e952fc49620e072e3f23cc5bef8758e2afc5e0c3b2c1e7a5585b7c8166203f49",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/gilgais.csv"
+  },
+  "goldenrod": {
+    "columns": [
+      "Gdiam03",
+      "Wall03",
+      "Fate03",
+      "Gdiam04",
+      "Wall04",
+      "Fate04"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Goldenrod.html",
+    "domain": "Ecology",
+    "file": "sample-data/domains/sources/goldenrod.csv",
+    "rows": 1055,
+    "sha256": "ee59c5704fe0e2092bff9ef0f8c2d04c3e810705379fb82c45952d51adea3616",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Goldenrod.csv"
+  },
+  "growthdj": {
+    "columns": [
+      "oecd",
+      "gdp60",
+      "gdpgrowth",
+      "popgrowth",
+      "invest",
+      "school",
+      "literacy60"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/GrowthDJ.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/growthdj.csv",
+    "rows": 121,
+    "sha256": "8b272db71d4f409185690be5ae8f6faef0aee306883364dceedc2eb06901e017",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/GrowthDJ.csv"
+  },
+  "grunfeld": {
+    "columns": [
+      "invest",
+      "value",
+      "capital",
+      "firm",
+      "year"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/Grunfeld.html",
+    "domain": "Finance",
+    "file": "sample-data/domains/sources/grunfeld.csv",
+    "rows": 220,
+    "sha256": "6f6ca138e645eeee6ff3e54fe5b9b498f7ddb5c484237d2a8489c524b3c94098",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Grunfeld.csv"
+  },
+  "heatingoil": {
+    "columns": [
+      "Year",
+      "Month",
+      "FuelOil"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/HeatingOil.html",
+    "domain": "Energy",
+    "file": "sample-data/domains/sources/heatingoil.csv",
+    "rows": 408,
+    "sha256": "6cfdd99049746d314eaed2b55ca558de5cfec03ab4281e3f5fe78dd129cb57b5",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/HeatingOil.csv"
+  },
+  "hitters": {
+    "columns": [
+      "AtBat",
+      "Hits",
+      "HmRun",
+      "Runs",
+      "RBI",
+      "Walks",
+      "Years",
+      "CAtBat",
+      "CHits",
+      "CHmRun",
+      "CRuns"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Hitters.csv",
+    "domain": "Sports",
+    "file": "sample-data/benchmark/sources/hitters.csv",
+    "rows": 322,
+    "sha256": "463de8d4ddbd1f11f77d224d9c30e1ab764aa0844a41d8cd6090b202ff829800",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Hitters.csv"
+  },
+  "houseprices": {
+    "columns": [
+      "price",
+      "lotsize",
+      "bedrooms",
+      "bathrooms",
+      "stories",
+      "garage"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/HousePrices.csv",
+    "domain": "Housing",
+    "file": "sample-data/benchmark/sources/houseprices.csv",
+    "rows": 450,
+    "sha256": "fb5d130f63e75d66c4e2b2d4dd5053ad4d875d66dce2d26a922e8503672da5ef",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/HousePrices.csv"
+  },
+  "hsb2": {
+    "columns": [
+      "ses",
+      "schtyp",
+      "prog",
+      "read",
+      "write",
+      "math"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/hsb2.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/hsb2.csv",
+    "rows": 200,
+    "sha256": "59c2f6283e8333e2649611e3a09facdd4bc87aeaf5a842ed8aaa1692f0336c9b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/hsb2.csv"
+  },
+  "hurricnamed": {
+    "columns": [
+      "Year",
+      "LF.WindsMPH",
+      "LF.PressureMB",
+      "LF.times",
+      "NDAM2014",
+      "deaths"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/hurricNamed.html",
+    "domain": "Environment",
+    "file": "sample-data/domains/sources/hurricnamed.csv",
+    "rows": 94,
+    "sha256": "1b0bbaf474122ffa59d870e965006209083813b8d844aeea67d884f2edd95811",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/hurricNamed.csv"
+  },
+  "iris": {
+    "columns": [
+      "sepal length (cm)",
+      "sepal width (cm)",
+      "petal length (cm)",
+      "petal width (cm)"
+    ],
+    "documentation": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html",
+    "domain": "Botany",
+    "file": "sample-data/benchmark/sources/iris.csv",
+    "rows": 149,
+    "sha256": "e24b8972a1f36869020a70309bb0f15770c4e0ea6526d5fb3e83c2168386e4ac",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html"
+  },
+  "journals": {
+    "columns": [
+      "price",
+      "pages",
+      "charpp",
+      "citations",
+      "foundingyear",
+      "subs"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Journals.csv",
+    "domain": "Publishing",
+    "file": "sample-data/benchmark/sources/journals.csv",
+    "rows": 180,
+    "sha256": "124fbccf9184eb7ef7f278dcd1bcd2437f39779c1c6eb094b849f1b63b0cbb7b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Journals.csv"
+  },
+  "k401k": {
+    "columns": [
+      "prate",
+      "mrate",
+      "totelg",
+      "age",
+      "totemp",
+      "sole"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/k401k.html",
+    "domain": "Finance",
+    "file": "sample-data/domains/sources/k401k.csv",
+    "rows": 1534,
+    "sha256": "f962d30f512cd94c10457400bd4490fd568593a293bbbc5d8b22c890253fd626",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/k401k.csv"
+  },
+  "leafshape": {
+    "columns": [
+      "bladelen",
+      "petiole",
+      "bladewid",
+      "latitude",
+      "arch",
+      "location"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/leafshape.html",
+    "domain": "Botany",
+    "file": "sample-data/domains/sources/leafshape.csv",
+    "rows": 286,
+    "sha256": "f9df42cabd440f4b7cdf64aed8df3a8c72cd816c522fca58085b7b1dd00c5b8d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/leafshape.csv"
+  },
+  "marathon": {
+    "columns": [
+      "Miles",
+      "ShoeBrand",
+      "PaceMin",
+      "After2004"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Marathon.html",
+    "domain": "Sports",
+    "file": "sample-data/domains/sources/marathon.csv",
+    "rows": 1127,
+    "sha256": "247a370595d3a0f424b934964f06f3d26ee266620ddc473754ec4eb5e7e2b14b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Marathon.csv"
+  },
+  "mariokart": {
+    "columns": [
+      "duration",
+      "n_bids",
+      "cond",
+      "start_pr",
+      "ship_pr",
+      "total_pr",
+      "seller_rate",
+      "stock_photo"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/mariokart.html",
+    "domain": "Retail",
+    "file": "sample-data/domains/sources/mariokart.csv",
+    "rows": 143,
+    "sha256": "2049c0bb5307974cf7b568368ed21c21cc6541d8596fe7c9ad977b2009706e7f",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/mariokart.csv"
+  },
+  "mpg": {
+    "columns": [
+      "mpg",
+      "cylinders",
+      "displacement",
+      "horsepower",
+      "weight",
+      "acceleration",
+      "model_year"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv",
+    "domain": "Automotive",
+    "file": "sample-data/benchmark/sources/mpg.csv",
+    "rows": 392,
+    "sha256": "1d593f526754a208a26939469113638d4d9696c63ea55ce01fc48bdf7389735f",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv"
+  },
+  "naturalgas": {
+    "columns": [
+      "state",
+      "year",
+      "consumption",
+      "price",
+      "heating",
+      "income"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/NaturalGas.html",
+    "domain": "Energy",
+    "file": "sample-data/domains/sources/naturalgas.csv",
+    "rows": 138,
+    "sha256": "189f59de10ff3d279054766b0152a6ccc6d06ecbee54f3a81ffec7c77a1be875",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/NaturalGas.csv"
+  },
+  "ncaa_rpi": {
+    "columns": [
+      "year",
+      "conference",
+      "postrpi",
+      "prerpi",
+      "wins",
+      "coachexper"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/ncaa_rpi.html",
+    "domain": "Sports",
+    "file": "sample-data/domains/sources/ncaa_rpi.csv",
+    "rows": 336,
+    "sha256": "a860dbf3ccf1a6c758838b38869877120c1417cab0630b043f60008252d7e5db",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/ncaa_rpi.csv"
+  },
+  "openness": {
+    "columns": [
+      "open",
+      "inf",
+      "pcinc",
+      "land",
+      "oil"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/openness.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/openness.csv",
+    "rows": 114,
+    "sha256": "7067f624bb800b27d77fcedf3f02c6b9c8dbf5bd5b8e03a8ecf244a8fe4ab4a8",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/openness.csv"
+  },
+  "oscars": {
+    "columns": [
+      "oscar_yr",
+      "award",
+      "age"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/oscars.html",
+    "domain": "Film",
+    "file": "sample-data/domains/sources/oscars.csv",
+    "rows": 184,
+    "sha256": "2e2ac566703f135f7af8a6fe5e7dbaed044a34a7f928942819d4768c78904309",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/oscars.csv"
+  },
+  "patentsrd": {
+    "columns": [
+      "year",
+      "fi",
+      "sector",
+      "geo",
+      "patent",
+      "rdexp",
+      "spil"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/PatentsRD.html",
+    "domain": "Innovation",
+    "file": "sample-data/domains/sources/patentsrd.csv",
+    "rows": 1629,
+    "sha256": "44cad9996fa4e6ada0b7af13f8e9320dc3b5382a1d3b06e25948f1aba0a5f2cf",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/PatentsRD.csv"
+  },
+  "penguins": {
+    "columns": [
+      "bill_length_mm",
+      "bill_depth_mm",
+      "flipper_length_mm",
+      "body_mass_g"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv",
+    "domain": "Zoology",
+    "file": "sample-data/benchmark/sources/penguins.csv",
+    "rows": 342,
+    "sha256": "62b1fdba18bd220d1e401fbd89800f6b764c6bf3f48b00ab05a4b9d0257c6b21",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv"
+  },
+  "pines": {
+    "columns": [
+      "Hgt90",
+      "Hgt97",
+      "Diam97",
+      "Deer95",
+      "Fert",
+      "Spacing"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Pines.html",
+    "domain": "Botany",
+    "file": "sample-data/domains/sources/pines.csv",
+    "rows": 1000,
+    "sha256": "d2cd329df5fb134a17f82f0c7c49e86077df6bf9f1d8482d6580daea344ad2c6",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Pines.csv"
+  },
+  "planes": {
+    "columns": [
+      "year",
+      "type",
+      "manufacturer",
+      "engines",
+      "seats",
+      "engine"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/nycflights13/planes.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/planes.csv",
+    "rows": 3322,
+    "sha256": "00f59e354f636f4ca94c19782c580498afaec28c81321cae1a8c7d8f591e8d7f",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/planes.csv"
+  },
+  "planets": {
+    "columns": [
+      "number",
+      "orbital_period",
+      "mass",
+      "distance",
+      "year"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/planets.csv",
+    "domain": "Astronomy",
+    "file": "sample-data/benchmark/sources/planets.csv",
+    "rows": 450,
+    "sha256": "75ababf23275ab4f4a0d35b136ae8afa072719047cccf0d3e89ccbbf861bdb19",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/planets.csv"
+  },
+  "possum": {
+    "columns": [
+      "site",
+      "age",
+      "hdlngth",
+      "skullw",
+      "totlngth",
+      "taill",
+      "footlgth",
+      "earconch",
+      "eye",
+      "chest",
+      "belly"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/possum.csv",
+    "domain": "Zoology",
+    "file": "sample-data/benchmark/sources/possum.csv",
+    "rows": 101,
+    "sha256": "bb1ade6f484b815f3191eacf134346c2094b03445fec40ef81355aaf0ad12116",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/possum.csv"
+  },
+  "prestige": {
+    "columns": [
+      "education",
+      "income",
+      "women",
+      "prestige"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Prestige.csv",
+    "domain": "Employment",
+    "file": "sample-data/benchmark/sources/prestige.csv",
+    "rows": 102,
+    "sha256": "547f182526d90a6fafb8abc5a838d13f208f660279fd8e988ca3ee2d52382e9c",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Prestige.csv"
+  },
+  "produc": {
+    "columns": [
+      "state",
+      "year",
+      "region",
+      "hwy",
+      "gsp",
+      "emp",
+      "unemp"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/plm/Produc.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/produc.csv",
+    "rows": 816,
+    "sha256": "cd0089924ea155c8151417e30b5841a07201c4e88d2e1acab02b74078fb98622",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/plm/Produc.csv"
+  },
+  "quakes": {
+    "columns": [
+      "lat",
+      "long",
+      "depth",
+      "mag",
+      "stations"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/quakes.csv",
+    "domain": "Geology",
+    "file": "sample-data/benchmark/sources/quakes.csv",
+    "rows": 450,
+    "sha256": "e46c25716221dd13874aa04a541cb89fa878a0af51a3102544d4d7d11b2e0794",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/quakes.csv"
+  },
+  "recreationdemand": {
+    "columns": [
+      "trips",
+      "quality",
+      "income",
+      "costC",
+      "costS",
+      "costH"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/RecreationDemand.csv",
+    "domain": "Economics",
+    "file": "sample-data/benchmark/sources/recreationdemand.csv",
+    "rows": 450,
+    "sha256": "3f79ddb088fd3bd55797e1fb3ff15f2dfbac451571a20dbf5955015074120a70",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/RecreationDemand.csv"
+  },
+  "salaries": {
+    "columns": [
+      "yrs.since.phd",
+      "yrs.service",
+      "salary"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Salaries.csv",
+    "domain": "Employment",
+    "file": "sample-data/benchmark/sources/salaries.csv",
+    "rows": 391,
+    "sha256": "a926a332062d81f3f4ebfeaa35db946f29b3eb10dc06af694ea5c95b8a789838",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Salaries.csv"
+  },
+  "satgpa": {
+    "columns": [
+      "sat_v",
+      "sat_m",
+      "hs_gpa",
+      "fy_gpa"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/satgpa.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/satgpa.csv",
+    "rows": 1000,
+    "sha256": "a05fe3a24793b6ca9760fb0856dd8c7ae04c058fd79b79295fd9011888807f7b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/satgpa.csv"
+  },
+  "saving": {
+    "columns": [
+      "sav",
+      "inc",
+      "size",
+      "educ",
+      "age",
+      "cons"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/saving.html",
+    "domain": "Economics",
+    "file": "sample-data/domains/sources/saving.csv",
+    "rows": 100,
+    "sha256": "a8d3c599cf513a218ca1c7c293363d027666193a066c6f4f025f4e8396b1e1dd",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/saving.csv"
+  },
+  "seals": {
+    "columns": [
+      "lat",
+      "long",
+      "delta_long",
+      "delta_lat"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/seals.csv",
+    "domain": "Geography",
+    "file": "sample-data/benchmark/sources/seals.csv",
+    "rows": 450,
+    "sha256": "c1db981acc63a7055287e5b4d5ce9b1a1afe8e4b7360f3e13f640e7cb9fe8bfc",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/seals.csv"
+  },
+  "seatbelts": {
+    "columns": [
+      "DriversKilled",
+      "drivers",
+      "front",
+      "rear",
+      "kms",
+      "PetrolPrice",
+      "VanKilled",
+      "law"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Seatbelts.csv",
+    "domain": "Transport",
+    "file": "sample-data/benchmark/sources/seatbelts.csv",
+    "rows": 192,
+    "sha256": "2957003cd2c060db0b4e76ac7c427f3ff85f4075293a8f79ce9676c40ada0fdb",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Seatbelts.csv"
+  },
+  "sitka": {
+    "columns": [
+      "size",
+      "Time",
+      "tree",
+      "treat"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Sitka.html",
+    "domain": "Botany",
+    "file": "sample-data/domains/sources/sitka.csv",
+    "rows": 395,
+    "sha256": "d86f112976db538726f35afcc6a774e497b283fe99949b5d7649654c17c0fc84",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/Sitka.csv"
+  },
+  "smarket": {
+    "columns": [
+      "Year",
+      "Lag1",
+      "Lag2",
+      "Lag3",
+      "Volume",
+      "Today"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/ISLR/Smarket.html",
+    "domain": "Finance",
+    "file": "sample-data/domains/sources/smarket.csv",
+    "rows": 1250,
+    "sha256": "88625f8db7170cbc43c33f2fc1e660bb95965c41c790f8579811697fc20b7443",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Smarket.csv"
+  },
+  "snails": {
+    "columns": [
+      "Species",
+      "Exposure",
+      "Rel.Hum",
+      "Temp",
+      "Deaths",
+      "N"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/snails.html",
+    "domain": "Zoology",
+    "file": "sample-data/domains/sources/snails.csv",
+    "rows": 96,
+    "sha256": "2bf48380e5ebbc40d4ac8118028a5d15e06ed7dfe1e028f3f453a135991dd554",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/snails.csv"
+  },
+  "snowfall": {
+    "columns": [
+      "year_start",
+      "total_snow"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/snowfall.html",
+    "domain": "Environment",
+    "file": "sample-data/domains/sources/snowfall.csv",
+    "rows": 100,
+    "sha256": "b7379e615d27b43d5b4665d33aec9a72365a984ed4dca7a5dfe803f3f47ff317",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/snowfall.csv"
+  },
+  "spam7": {
+    "columns": [
+      "crl.tot",
+      "dollar",
+      "bang",
+      "money",
+      "yesno"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/spam7.html",
+    "domain": "Computing",
+    "file": "sample-data/domains/sources/spam7.csv",
+    "rows": 4601,
+    "sha256": "3595eb12c1a34a16e28d641e35c307980165fdfc0baeee4f569cb2eea851175d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/spam7.csv"
+  },
+  "taxis": {
+    "columns": [
+      "passengers",
+      "distance",
+      "fare",
+      "tip",
+      "tolls",
+      "total"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv",
+    "domain": "Transport",
+    "file": "sample-data/benchmark/sources/taxis.csv",
+    "rows": 450,
+    "sha256": "b775fd940218994c806c3f81098a477e7c7e03d339a6d280ae7b20821a959df1",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv"
+  },
+  "teachingratings": {
+    "columns": [
+      "credits",
+      "eval",
+      "division",
+      "tenure",
+      "students",
+      "allstudents",
+      "prof"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/TeachingRatings.html",
+    "domain": "Education",
+    "file": "sample-data/domains/sources/teachingratings.csv",
+    "rows": 463,
+    "sha256": "43d76725456d7e016bf27a14a2e9cbc1614db3dd2c8c10f88353faed4a4bdc35",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/TeachingRatings.csv"
+  },
+  "tips": {
+    "columns": [
+      "total_bill",
+      "tip",
+      "size"
+    ],
+    "documentation": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv",
+    "domain": "Hospitality",
+    "file": "sample-data/benchmark/sources/tips.csv",
+    "rows": 242,
+    "sha256": "1baf41f7afa8c6bb0eab15f6a66886240e03b01fcdc51df591e1aaa30e481a80",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+  },
+  "traffic": {
+    "columns": [
+      "year",
+      "day",
+      "limit",
+      "y"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Traffic.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/traffic.csv",
+    "rows": 184,
+    "sha256": "78cb518b0beac42ba2f71fe19236c886f4c94d60fc1f3d1970212806b3fd98fa",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/Traffic.csv"
+  },
+  "train": {
+    "columns": [
+      "id",
+      "choice",
+      "price1",
+      "time1",
+      "change1",
+      "comfort1",
+      "price2",
+      "time2",
+      "change2",
+      "comfort2"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Train.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/train.csv",
+    "rows": 2929,
+    "sha256": "f8ec8f1bab2d482cb4b9efce01fbe1254931ac6e1b3dda5af5b97d949a452da0",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Train.csv"
+  },
+  "travelmode": {
+    "columns": [
+      "individual",
+      "mode",
+      "choice",
+      "wait",
+      "vcost",
+      "travel",
+      "income",
+      "size"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/TravelMode.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/travelmode.csv",
+    "rows": 840,
+    "sha256": "85166b3706a6e6f625274cf7a7ac29189ee12f92a95bff8f1cab0bc673e6ea74",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/TravelMode.csv"
+  },
+  "un": {
+    "columns": [
+      "region",
+      "fertility",
+      "ppgdp",
+      "pctUrban",
+      "infantMortality"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/UN.html",
+    "domain": "Demography",
+    "file": "sample-data/domains/sources/un.csv",
+    "rows": 213,
+    "sha256": "43890687b5572e668e2f2f7ba9a583cc560fefc1aea0c8dbcb561c9855146a36",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/UN.csv"
+  },
+  "unempl": {
+    "columns": [
+      "year",
+      "unemp",
+      "us_data"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/unempl.html",
+    "domain": "Employment",
+    "file": "sample-data/domains/sources/unempl.csv",
+    "rows": 121,
+    "sha256": "3a79571bb518a2c4508389446931dd63b4286b578ff159a3dddd339fa226a75d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/unempl.csv"
+  },
+  "usairlines": {
+    "columns": [
+      "firm",
+      "year",
+      "output",
+      "cost",
+      "price",
+      "load"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/USAirlines.html",
+    "domain": "Transport",
+    "file": "sample-data/domains/sources/usairlines.csv",
+    "rows": 90,
+    "sha256": "6abea9a9c6fdfb4ffef09de9871f711edc060452c84d30f5e892b1b20184e3ab",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/USAirlines.csv"
+  },
+  "vote1": {
+    "columns": [
+      "democA",
+      "voteA",
+      "expendA",
+      "expendB",
+      "prtystrA"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/vote1.html",
+    "domain": "Politics",
+    "file": "sample-data/domains/sources/vote1.csv",
+    "rows": 173,
+    "sha256": "10f2bf8dcce4b949164f09799a387ec6506edce74a85ee08545f77e6d7856247",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/vote1.csv"
+  },
+  "walkthedogs": {
+    "columns": [
+      "StepCount",
+      "Miles",
+      "Weather",
+      "Day",
+      "Walk"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/WalkTheDogs.html",
+    "domain": "Activity",
+    "file": "sample-data/domains/sources/walkthedogs.csv",
+    "rows": 223,
+    "sha256": "5bc9d9a4a0c07464d6fac4cacc3f5fa3c3294a62357888e26459726efca1e750",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/WalkTheDogs.csv"
+  },
+  "wells": {
+    "columns": [
+      "switch",
+      "arsenic",
+      "distance",
+      "education",
+      "association"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/Wells.html",
+    "domain": "Public health",
+    "file": "sample-data/domains/sources/wells.csv",
+    "rows": 3020,
+    "sha256": "4b2a20f68b69b93f9c30cb56ef5f933b7cb2c75968ad5b094c3086fb41ff157e",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Wells.csv"
+  },
+  "wine": {
+    "columns": [
+      "alcohol",
+      "malic_acid",
+      "ash",
+      "alcalinity_of_ash",
+      "magnesium",
+      "total_phenols",
+      "flavanoids",
+      "nonflavanoid_phenols",
+      "proanthocyanins",
+      "color_intensity",
+      "hue"
+    ],
+    "documentation": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+    "domain": "Food science",
+    "file": "sample-data/benchmark/sources/wine.csv",
+    "rows": 178,
+    "sha256": "18813a3ffbeb437ab10d6b6d9fb6ed18db1b519b5145b9d0870dfc66c704c04f",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html"
+  },
+  "wine_quality": {
+    "columns": [
+      "fixed_acidity",
+      "volatile_acidity",
+      "citric_acid",
+      "residual_sugar",
+      "chlorides",
+      "free_sulfur_dioxide",
+      "total_sulfur_dioxide",
+      "density",
+      "pH",
+      "sulphates",
+      "alcohol"
+    ],
+    "documentation": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+    "domain": "Food science",
+    "file": "sample-data/benchmark/sources/wine_quality.csv",
+    "rows": 450,
+    "sha256": "ae20ab3cb0e579b494d3ebd85dea6669b571b7af8fc8bc63518542dc6a9a4d13",
+    "source": "https://archive.ics.uci.edu/dataset/186/wine+quality"
+  },
+  "yogurt": {
+    "columns": [
+      "id",
+      "feat.yoplait",
+      "feat.dannon",
+      "feat.weight",
+      "price.yoplait",
+      "price.dannon",
+      "choice"
+    ],
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Yogurt.html",
+    "domain": "Retail",
+    "file": "sample-data/domains/sources/yogurt.csv",
+    "rows": 2412,
+    "sha256": "a7f465526f61ff9649ae961433443b02d960f243e04da9c40015d1f1150d2df7",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Yogurt.csv"
+  }
+}

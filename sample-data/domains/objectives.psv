@@ -1,0 +1,101 @@
+source|domain|question_a|fields_a|question_b|fields_b
+airquality|Environment|How does wind vary by month?|Wind Month Temp|How does ozone vary with temperature?|Ozone Temp Wind Solar.R
+biomass|Energy|How does sulfur content vary with nitrogen?|sulfur nitrogen carbon|How does heating value vary with carbon content?|HHV carbon oxygen hydrogen
+cars04|Automotive|How does list price vary with horsepower?|msrp horsepwr eng_size dealer_cost|How does city fuel economy vary with weight?|city_mpg weight eng_size ncyl
+carseats|Retail|How do sales vary across income levels?|Sales Income Price Population|How do sales vary with advertising spending?|Sales Advertising Price CompPrice
+caschools|Education|How do math scores vary with expenditure?|math expenditure teachers students|How do reading scores vary with income?|read income english lunch
+college|Education|How does acceptance volume vary with applications?|Accept Apps Top10perc|How does enrollment vary with tuition?|Enroll Outstate Room.Board Apps
+computers|Retail|How does advertising volume vary over time?|ads trend price|How does price vary with memory?|price ram speed hd
+concrete_strength|Materials|How does water content vary with cement quantity?|Water Cement Coarse_Aggregate Fine_Aggregate|How does additive use vary with fly ash?|Superplasticizer Fly_Ash Water
+cpus|Computing|How does cache size vary with cycle time?|cach syct mmin|How does performance vary with maximum memory?|perf mmax cach syct
+crabs|Zoology|How does body depth vary with carapace width?|BD CW CL|How does rear width vary with frontal lobe size?|RW FL CW
+diabetes|Health|How does blood pressure vary with body mass index?|bp bmi age|How does the first serum measure vary with age?|s1 age sex
+diamonds|Retail|How does depth vary with table size?|depth table carat|How does price vary with carat weight?|price carat depth table
+digits|Imaging|How do vertically adjacent pixel intensities vary together?|pixel_1_2 pixel_0_2 pixel_1_3|How do adjacent top-row pixel intensities vary together?|pixel_0_4 pixel_0_3 pixel_0_5
+dots|Neuroscience|How does firing rate change over time?|firing_rate time coherence|How does firing rate vary with coherence?|firing_rate coherence time
+economics|Economics|How does consumption vary with population?|pce pop psavert|How does saving vary with unemployment duration?|psavert uempmed unemploy
+electricity1955|Energy|How does production cost vary with output?|cost output fuel labor|How does fuel share vary with fuel price?|fuelshare fuel output
+energy_efficiency|Buildings|How does surface area vary with relative compactness?|X2 X1 X3 X4|How does glazing area vary by orientation?|X7 X6 X8
+exam_grades|Education|How closely do the first and last exams agree?|exam3 exam1 exam2|How do scores change between the first two exams?|exam2 exam1
+fgl|Materials|How does refractive index vary with silica content?|RI Si Na Ca|How does iron content vary with magnesium?|Fe Mg Al
+frogs|Ecology|How does pool count vary with rainfall?|NoOfPools avrain altitude|How does frog presence vary with altitude?|pres.abs altitude avrain NoOfPools
+geyser|Geology|How do eruption durations differ across waiting intervals?|duration waiting|How does waiting time vary with eruption duration?|waiting duration
+gilgais|Soil science|How does deep soil pH compare with surface pH?|pH80 pH00 pH30|How does deep conductivity vary with deep pH?|e80 pH80 e30
+hitters|Sports|How do runs vary with home runs?|Runs HmRun Walks|How do hits vary with batting opportunities?|Hits AtBat Years
+houseprices|Housing|How does garage capacity vary with bedroom count?|garage bedrooms stories|How does property price vary with lot size?|price lotsize bedrooms bathrooms
+iris|Botany|How does petal width vary with petal length?|petal_width_(cm) petal_length_(cm) sepal_length_(cm)|How does sepal width vary with sepal length?|sepal_width_(cm) sepal_length_(cm)
+journals|Publishing|How do citations vary with founding year?|citations foundingyear pages|How do subscriptions vary with journal price?|subs price pages citations
+mpg|Automotive|How does acceleration vary with horsepower?|acceleration horsepower weight|How does fuel economy vary with vehicle weight?|mpg weight model_year horsepower
+penguins|Zoology|How does body mass vary with flipper length?|body_mass_g flipper_length_mm bill_length_mm|How does bill depth vary with bill length?|bill_depth_mm bill_length_mm
+planets|Astronomy|How does orbital period vary with planet mass?|orbital_period mass distance|How does discovery distance vary by year?|distance year number
+possum|Zoology|How does tail length vary across sites?|taill site totlngth|How does skull width vary with age?|skullw age hdlngth
+prestige|Employment|How does occupational prestige vary with income?|prestige income education|How does educational attainment vary with the share of women?|education women
+quakes|Geology|How does magnitude vary with depth?|mag depth lat long|How does station count vary with magnitude?|stations mag depth
+recreationdemand|Economics|How does trip frequency vary with site quality?|trips quality costC costS|How does trip frequency vary with income?|trips income quality costC
+salaries|Employment|How does service length vary with time since PhD?|yrs.service yrs.since.phd|How does salary vary with years of service?|salary yrs.service yrs.since.phd
+seals|Geography|How does latitudinal movement vary with longitude?|delta_lat long lat|How does longitudinal movement vary with latitude?|delta_long lat long
+seatbelts|Transport|How does travel volume vary with petrol prices?|kms PetrolPrice law|How do driver fatalities differ by law period?|DriversKilled law kms
+taxis|Transport|How do fares vary with distance?|fare distance tolls passengers|How do tips vary with passenger count?|tip passengers fare
+tips|Hospitality|How do tips vary with the bill amount?|tip total_bill size|How does bill size vary with party size?|total_bill size
+wine|Food science|How does color intensity vary with phenol levels?|color_intensity total_phenols flavanoids|How does alcohol content vary with acidity?|alcohol malic_acid ash
+wine_quality|Food science|How does alcohol content vary with residual sugar?|alcohol residual_sugar density|How does pH vary with fixed acidity?|pH fixed_acidity citric_acid
+AER/CollegeDistance|Education|How does education vary with distance to college?|education distance urban tuition|How does education vary with household income?|education income distance tuition
+AER/CPS1985|Employment|How do wages vary by education?|wage education experience occupation|How do wages differ by union membership?|wage union sector region
+AER/CreditCard|Finance|How does card approval vary with credit reports?|card reports age owner|How does expenditure vary with income?|expenditure income dependents
+AER/FrozenJuice|Agriculture|How does juice price vary with freezing conditions?|price fdd ppi|How does juice price vary with producer prices?|price ppi fdd
+AER/GrowthDJ|Economics|How does growth vary with schooling?|gdpgrowth school literacy60 oecd|How does growth vary with investment?|gdpgrowth invest popgrowth gdp60
+AER/Grunfeld|Finance|How does capital stock vary over time?|capital year firm|How does investment vary with firm value?|invest value capital year
+AER/NaturalGas|Energy|How does gas consumption vary with income?|consumption income heating price|How does consumption vary with heating demand?|consumption heating state year
+AER/TeachingRatings|Education|How does participation vary with class size?|students allstudents tenure division|How do evaluations differ by course division?|eval division credits students
+AER/TravelMode|Transport|How does travel mode choice vary with income?|choice income mode size|How does selection vary with waiting time?|choice wait mode vcost travel
+AER/USAirlines|Transport|How do costs vary with airline output?|cost output price load|How does load vary over time?|load year firm
+carData/UN|Demography|How does infant mortality vary with GDP per person?|infantMortality ppgdp region|How does fertility vary with urbanization?|fertility pctUrban region
+carData/Wells|Public health|How does switching vary with arsenic concentration?|switch arsenic distance|How does switching vary with education?|switch education association
+DAAG/cuckoos|Zoology|How does egg breadth vary with egg length?|breadth length species|How does egg length differ by host species?|length species breadth
+DAAG/hurricNamed|Environment|How does damage vary with landfall wind speed?|NDAM2014 LF.WindsMPH Year|How do fatalities vary with pressure at landfall?|deaths LF.PressureMB LF.times
+DAAG/leafshape|Botany|How does blade width vary with latitude?|bladewid latitude location|How does petiole length vary with blade length?|petiole bladelen arch
+DAAG/spam7|Computing|How does spam status vary with dollar signs?|yesno dollar money|How does spam status vary with capital runs?|yesno crl.tot bang
+datasets/attenu|Geology|How does acceleration vary with distance?|accel dist mag|How does acceleration vary with magnitude?|accel mag dist
+Ecdat/BudgetUK|Economics|How does fuel share vary with household expenditure?|wfuel totexp age|How does household food budget share vary with income?|wfood income children age
+Ecdat/Clothing|Retail|How do sales vary with store size?|tsales ssize nfull npart|How does margin vary with staff hours?|margin hoursw hourspw
+Ecdat/Fishing|Economics|How does mode differ with charter cost?|mode pcharter ccharter pboat|How does fishing mode differ by income?|mode income pbeach ppier
+Ecdat/PatentsRD|Innovation|How do patent counts vary with research spending?|patent rdexp year sector|How do patent counts vary with spillovers?|patent spil geo sector
+Ecdat/Train|Transport|How does train choice vary with service changes?|choice change1 change2 comfort1 comfort2|How does train choice vary with ticket prices?|choice price1 price2 time1 time2
+Ecdat/Yogurt|Retail|How does brand choice vary with Yoplait promotion?|choice feat.yoplait price.yoplait feat.weight|How does brand choice vary with Dannon price?|choice price.dannon price.yoplait feat.dannon
+HSAUR/Forbes2000|Finance|How does market value vary with profits?|marketvalue profits sales category|How do assets differ across countries?|assets country category
+ISLR/Smarket|Finance|How do daily returns vary with previous returns?|Today Lag1 Lag2 Lag3|How does trading volume vary by year?|Volume Year Lag1
+MASS/Traffic|Transport|How do accident counts differ by speed limit status?|y limit day year|How do accident counts vary across days?|y day year
+MASS/Sitka|Botany|How does tree size vary across treatments?|size treat Time|How does tree size vary over time?|size Time treat
+MASS/snails|Zoology|How do death counts vary with exposure duration?|Deaths Exposure N Species|How do death counts vary with humidity?|Deaths Rel.Hum Temp N
+nycflights13/airports|Transport|How does elevation vary with latitude?|alt lat lon|How do time zones vary with longitude?|tz lon dst
+nycflights13/planes|Transport|How does engine count vary by aircraft year?|engines year engine|How does seating capacity vary by manufacturer?|seats manufacturer type
+openintro/climate70|Environment|How do 90-degree day counts vary geographically?|dx90_2018 latitude longitude dx90_1948|How do 70-degree day counts compare across years?|dx70_2018 dx70_1948 latitude
+openintro/fastfood|Nutrition|How does sodium vary across restaurants?|sodium restaurant calories|How do calories vary with fat content?|calories total_fat protein total_carb
+openintro/hsb2|Education|How does writing performance vary across programs?|write prog read|How does math performance vary by socioeconomic status?|math ses schtyp
+openintro/mariokart|Retail|How does bid count vary by auction duration?|n_bids duration stock_photo seller_rate|How does sale price vary with starting price?|total_pr start_pr cond ship_pr
+openintro/satgpa|Education|How does first-year GPA vary with math scores?|fy_gpa sat_m sat_v|How does first-year GPA vary with high school GPA?|fy_gpa hs_gpa sat_v
+openintro/snowfall|Environment|How does annual snowfall vary by starting year?|total_snow year_start|Which starting years correspond to high snowfall totals?|year_start total_snow
+openintro/unempl|Employment|How does unemployment differ by data series flag?|unemp us_data year|How does unemployment vary over time?|unemp year us_data
+openintro/oscars|Film|How does recipient age differ by award?|age award oscar_yr|How does recipient age vary by award year?|age oscar_yr award
+plm/EmplUK|Employment|How does employment vary with wages?|emp wage output sector|How does output vary with capital?|output capital year sector
+plm/Produc|Economics|How does output vary with highway capital?|gsp hwy emp year|How does unemployment vary by region?|unemp region year
+Stat2Data/BlueJays|Zoology|How does bill width vary with bill depth?|BillWidth BillDepth Skull|How does mass vary with head length?|Mass Head BillLength
+Stat2Data/Caterpillars|Ecology|How does dry frass vary with intake?|DryFrass Intake ActiveFeeding|How does intake vary with mass?|Intake Mass Instar
+Stat2Data/CO2Hawaii|Environment|How does carbon dioxide concentration vary by year?|CO2 Year Month|How does concentration differ across months?|CO2 Month Year
+Stat2Data/Film|Film|How do ratings vary by film duration?|Rating Time Year|How does cast size vary by release year?|Cast Year Origin
+Stat2Data/FirstYearGPA|Education|How does GPA vary by first-generation status?|GPA FirstGen HSGPA|How does GPA vary by verbal score?|GPA SATV SATM
+Stat2Data/Goldenrod|Ecology|How does gall fate vary with wall thickness in 2004?|Fate04 Wall04 Gdiam04|How does gall fate vary with diameter in 2003?|Fate03 Gdiam03 Wall03
+Stat2Data/HeatingOil|Energy|How does heating oil vary by month?|FuelOil Month Year|How does heating oil vary by year?|FuelOil Year Month
+Stat2Data/Marathon|Sports|How does training distance differ by shoe brand?|Miles ShoeBrand After2004|How does pace vary with distance?|PaceMin Miles ShoeBrand
+Stat2Data/Pines|Botany|How does trunk diameter vary with spacing?|Diam97 Spacing Deer95|How does pine height vary by fertilizer treatment?|Hgt97 Fert Hgt90 Spacing
+Stat2Data/WalkTheDogs|Activity|How does step count vary with weather?|StepCount Weather Day|How does distance differ on dog walking days?|Miles Walk Day
+wooldridge/airfare|Transport|How does passenger volume vary with market share?|passen bmktshr year dist|How does airfare vary with distance?|fare dist year
+wooldridge/apple|Retail|How do eco-apple purchases vary with family income?|ecolbs faminc hhsize ecoprc|How do regular apple purchases vary with price?|reglbs regprc inseason ecoprc
+wooldridge/attend|Education|How does homework completion vary with previous GPA?|hwrte priGPA ACT|How do final scores vary with attendance?|final attend priGPA
+wooldridge/ceosal1|Employment|How does salary change vary with return on equity?|pcsalary roe pcroe|How does CEO salary vary with sales?|salary sales finance
+wooldridge/charity|Philanthropy|How does donation size vary with the previous gift?|gift giftlast weekslast|How does response vary with mailing frequency?|respond mailsyear propresp
+wooldridge/k401k|Finance|How does eligible headcount vary with employer size?|totelg totemp sole|How does participation vary with matching rate?|prate mrate age
+wooldridge/ncaa_rpi|Sports|How do wins vary with coaching experience?|wins coachexper year|How does postseason rank vary with preseason rank?|postrpi prerpi conference
+wooldridge/openness|Economics|How does inflation vary with trade openness?|inf open pcinc|How does openness vary with land area?|open land oil
+wooldridge/vote1|Politics|How does vote share vary with candidate spending?|voteA expendA expendB|How does vote share vary with party strength?|voteA prtystrA democA
+wooldridge/saving|Economics|How does saving vary with income?|sav inc size age|How does consumption vary by household size?|cons size educ age

@@ -1,0 +1,41 @@
+{
+  "scenarios": 1392,
+  "sources": 40,
+  "evaluations": 5568,
+  "new_sources": 37,
+  "old_on_new": {
+    "hit": 0.5691441441441442,
+    "regret": 0.023699391717991125,
+    "test_error": 0.41643742248497206
+  },
+  "candidate_on_new": {
+    "hit": 0.6810247747747747,
+    "regret": 0.015362111768084321,
+    "test_error": 0.4067262601024783
+  },
+  "candidate_all": {
+    "hit": 0.6799479166666667,
+    "regret": 0.015138357062686975,
+    "test_error": 0.3948424207467066
+  },
+  "expansion": {
+    "sources": 25,
+    "scenarios": 920,
+    "original": {
+      "hit": 0.5948333333333333,
+      "regret": 0.024872525245576607,
+      "test_error": 0.39779460873239253
+    },
+    "prior_candidate": {
+      "hit": 0.6931666666666668,
+      "regret": 0.01595471538152521,
+      "test_error": 0.38930023249505585
+    },
+    "expanded": {
+      "hit": 0.7001666666666666,
+      "regret": 0.015593662137673174,
+      "test_error": 0.3894930324680558
+    }
+  },
+  "promoted": true
+}

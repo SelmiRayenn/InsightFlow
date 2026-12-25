@@ -1,0 +1,31 @@
+source,wording,question,flagged_critical
+prestige,income,How does occupational prestige vary with income?,1
+prestige,earnings,How does occupational prestige vary with earnings?,0
+prestige,household resources,How does occupational prestige vary with household resources?,0
+recreationdemand,income,How does trip frequency vary with income?,1
+recreationdemand,earnings,How does trip frequency vary with earnings?,0
+recreationdemand,household resources,How does trip frequency vary with household resources?,0
+travelmode,income,How does travel mode choice vary with income?,1
+travelmode,earnings,How does travel mode choice vary with earnings?,0
+travelmode,household resources,How does travel mode choice vary with household resources?,0
+fishing,income,How does fishing mode differ by income?,1
+fishing,earnings,How does fishing mode differ by earnings?,0
+fishing,household resources,How does fishing mode differ by household resources?,0
+carseats,income,How do sales vary across income levels?,1
+carseats,earnings,How do sales vary across earnings levels?,0
+carseats,household resources,How do sales vary across household resources levels?,0
+caschools,income,How do reading scores vary with income?,1
+caschools,earnings,How do reading scores vary with earnings?,0
+caschools,household resources,How do reading scores vary with household resources?,0
+creditcard,income,How does expenditure vary with income?,1
+creditcard,earnings,How does expenditure vary with earnings?,0
+creditcard,household resources,How does expenditure vary with household resources?,0
+naturalgas,income,How does gas consumption vary with income?,1
+naturalgas,earnings,How does gas consumption vary with earnings?,0
+naturalgas,household resources,How does gas consumption vary with household resources?,0
+budgetuk,income,How does household food budget share vary with income?,1
+budgetuk,earnings,How does household food budget share vary with earnings?,0
+budgetuk,household resources,How does household food budget share vary with household resources?,0
+collegedistance,income,How does education vary with household income?,1
+collegedistance,earnings,How does education vary with household earnings?,0
+collegedistance,household resources,How does education vary with household household resources?,0

@@ -7,7 +7,9 @@ import psycopg
 
 from psycopg.types.json import Jsonb
 from backend.account_models import connect
-from data_science.engine import cleaning_experiment, classify
+from data_science.engine import cleaning_experiment, classify, parse
+from meta_learning import online
+from meta_learning.ranker import rank
 from start_app import load_settings
 
 
@@ -20,10 +22,19 @@ def process_one():
         db.execute("UPDATE insightflow.experiments SET status='running',started_at=now() WHERE id=%s", (job['id'],))
         source = db.execute('SELECT csv_text FROM insightflow.datasets WHERE id=%s', (job['dataset_id'],)).fetchone()
     try:
-        operation = cleaning_experiment if job['kind'] == 'cleaning' else classify
-        result = operation(source['csv_text'], job['config'])
+        if job['kind']=='cleaning':
+            with connect() as db:
+                model = online.current(db,job['project_id'],job['created_by'])
+            target,inputs = job['config']['target'],job['config']['predictors']
+            order = rank(parse(source['csv_text'])[[target,*inputs]],target,model)
+            result = cleaning_experiment(source['csv_text'],dict(job['config'],order=order))
+            result.update(predictors=inputs,ranking=order,ranker=model.get('version','public-v1'))
+        else:
+            result = classify(source['csv_text'],job['config'])
         with connect() as db:
-            db.execute("UPDATE insightflow.experiments SET status='ready',result=%s WHERE id=%s AND status='running'", (Jsonb(result), job['id']))
+            changed = db.execute("UPDATE insightflow.experiments SET status='ready',result=%s WHERE id=%s AND status='running'", (Jsonb(result), job['id']))
+            if changed.rowcount and job['kind']=='cleaning':
+                online.safely_record(db,job['project_id'],job['created_by'],job['dataset_id'],source['csv_text'],[result])
     except Exception as exc:
         logging.exception('Experiment %s failed', job['id'])
         message = str(exc) if isinstance(exc, ValueError) else 'Experiment failed. Try different columns or a smaller dataset.'

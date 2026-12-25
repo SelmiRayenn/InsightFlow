@@ -8,6 +8,7 @@ function show(value) {
   clearTimeout(timer)
   job.value=value
   if(value?.status==='review'){
+    emit('changed')
     choices.value=value.plan.steps.map(step=>step.default || (step.operation==='remove_duplicates'?'skip':step.operation))
     train.value=Boolean(value.plan.model?.target)
   }
@@ -50,6 +51,11 @@ defineExpose({show(value){seq++;show(value)}})
     <p>{{job.goal}}</p>
     <template v-if="job.status==='review'">
       <p v-for="note in job.plan.notes" :key="note">{{note}}</p>
+      <div v-if="job.plan.critic" class="critic" :class="job.plan.critic.status">
+        <strong>Critic · {{job.plan.critic.status}}</strong>
+        <p v-for="item in job.plan.critic.blocked" :key="item">{{item}}</p>
+        <p v-for="item in job.plan.critic.warnings" :key="item">{{item}}</p>
+      </div>
       <article v-for="(step,i) in job.plan.steps" :key="i">
         <label>{{step.column || 'Exact duplicates'}} · {{step.count}} affected
           <select v-model="choices[i]" :disabled="busy">
@@ -63,7 +69,7 @@ defineExpose({show(value){seq++;show(value)}})
         <details v-if="step.scores">
           <summary>Compare methods and preview proposed values</summary>
           <p>Inputs: {{step.predictors.join(', ')}}</p>
-          <p>Predicted order: {{step.ranking.join(' → ')}}</p>
+          <p>{{step.ranker || 'public-v1'}} &middot; Predicted order: {{step.ranking.join(' → ')}}</p>
           <p v-for="s in step.scores" :key="s.method">{{s.method}} · validation MAE {{s.validation_mae.toPrecision(4)}} · test MAE {{s.test_mae.toPrecision(4)}}</p>
           <p>{{step.method}} preview: {{step.preview.map(v=>'row '+(v.row+2)+' → '+v.value.toPrecision(4)).join(', ')}}</p>
         </details>

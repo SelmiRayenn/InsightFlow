@@ -1,0 +1,89 @@
+{
+  "sources": 100,
+  "rows": 71624,
+  "ratings": 1226,
+  "questions": 200,
+  "rating_distribution": {
+    "4": 255,
+    "2": 536,
+    "5": 400,
+    "3": 28,
+    "1": 7
+  },
+  "exact_rating": 0.6427406199021207,
+  "rating_macro_f1": 0.3285547060972607,
+  "confusion_matrix_1_to_5": [
+    [
+      0,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      450,
+      1,
+      37,
+      48
+    ],
+    [
+      0,
+      22,
+      0,
+      3,
+      3
+    ],
+    [
+      0,
+      204,
+      0,
+      26,
+      25
+    ],
+    [
+      0,
+      80,
+      0,
+      8,
+      312
+    ]
+  ],
+  "numeric_pairs": 171,
+  "correlation_only": {
+    "precision": 0.30844155844155846,
+    "recall": 0.475,
+    "f1": 0.37401574803149606,
+    "critical_recovered": 190,
+    "critical_count": 400,
+    "false_positives": 426,
+    "weak_focal_recovered": 14,
+    "weak_focal_count": 50,
+    "both_critical_recovered": 62
+  },
+  "context": {
+    "precision": 0.7909319899244333,
+    "recall": 0.785,
+    "f1": 0.7879548306148055,
+    "critical_recovered": 314,
+    "critical_count": 400,
+    "false_positives": 83,
+    "weak_focal_recovered": 37,
+    "weak_focal_count": 50,
+    "both_critical_recovered": 129
+  },
+  "income_wording": {
+    "earnings": {
+      "sum": 0,
+      "count": 10
+    },
+    "household resources": {
+      "sum": 0,
+      "count": 10
+    },
+    "income": {
+      "sum": 10,
+      "count": 10
+    }
+  }
+}

@@ -67,3 +67,22 @@ CREATE INDEX IF NOT EXISTS turn_history ON insightflow.turns(dataset_id,actor_id
 ALTER TABLE insightflow.preferences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE insightflow.turns ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON insightflow.preferences, insightflow.turns FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS insightflow.scientific_models (
+ project_id uuid REFERENCES insightflow.projects(id) ON DELETE CASCADE,
+ actor_id uuid REFERENCES insightflow.auth_profiles(id) ON DELETE CASCADE,
+ enabled boolean NOT NULL DEFAULT false,
+ revision int NOT NULL DEFAULT 0,
+ metrics jsonb NOT NULL DEFAULT '{}',
+ PRIMARY KEY(project_id,actor_id)
+);
+CREATE TABLE IF NOT EXISTS insightflow.scientific_trials (
+ id bigserial PRIMARY KEY,
+ project_id uuid NOT NULL, actor_id uuid NOT NULL,
+ family text NOT NULL, signature text NOT NULL, x jsonb NOT NULL, y jsonb NOT NULL,
+ FOREIGN KEY(project_id,actor_id) REFERENCES insightflow.scientific_models(project_id,actor_id) ON DELETE CASCADE,
+ UNIQUE(project_id,actor_id,signature)
+);
+ALTER TABLE insightflow.scientific_models ENABLE ROW LEVEL SECURITY;
+ALTER TABLE insightflow.scientific_trials ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON insightflow.scientific_models, insightflow.scientific_trials FROM PUBLIC;

@@ -1,0 +1,561 @@
+{
+  "airquality": {
+    "columns": [
+      "Ozone",
+      "Solar.R",
+      "Wind",
+      "Temp",
+      "Month",
+      "Day"
+    ],
+    "rows": 111,
+    "sha256": "6cf861753998bbbfd8055963921ea3c17955513cbf20070f3117f2d22449f2a5",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv"
+  },
+  "biomass": {
+    "columns": [
+      "carbon",
+      "hydrogen",
+      "oxygen",
+      "nitrogen",
+      "sulfur",
+      "HHV"
+    ],
+    "rows": 450,
+    "sha256": "9f08bbdf53558c3d1e8cb979c042b04d3f63e6c7eee5036b15b911d9b40887c8",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/biomass.csv"
+  },
+  "cars04": {
+    "columns": [
+      "msrp",
+      "dealer_cost",
+      "eng_size",
+      "ncyl",
+      "horsepwr",
+      "city_mpg",
+      "hwy_mpg",
+      "weight",
+      "wheel_base",
+      "length",
+      "width"
+    ],
+    "rows": 387,
+    "sha256": "9badc17db3184c2890c7ca43aa56289cfa39be18527701e13069f45b6bdad0e6",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/cars04.csv"
+  },
+  "carseats": {
+    "columns": [
+      "Sales",
+      "CompPrice",
+      "Income",
+      "Advertising",
+      "Population",
+      "Price",
+      "Age",
+      "Education"
+    ],
+    "rows": 400,
+    "sha256": "5bc79bc4129b4ce2f94430addbaf5855333d1cd8421ab432d0189104880104dd",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Carseats.csv"
+  },
+  "caschools": {
+    "columns": [
+      "students",
+      "teachers",
+      "calworks",
+      "lunch",
+      "computer",
+      "expenditure",
+      "income",
+      "english",
+      "read",
+      "math"
+    ],
+    "rows": 420,
+    "sha256": "0939835b0f47162e85d1fbc1d4f0a732cfd851f72b8cf7027f6e1bf024968246",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CASchools.csv"
+  },
+  "college": {
+    "columns": [
+      "Apps",
+      "Accept",
+      "Enroll",
+      "Top10perc",
+      "Top25perc",
+      "F.Undergrad",
+      "P.Undergrad",
+      "Outstate",
+      "Room.Board",
+      "Books",
+      "Personal"
+    ],
+    "rows": 450,
+    "sha256": "a965061769e1db3484e2394c3cc88c940afd0efe4930d3d1a0b1d30a7bbd0c9d",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/College.csv"
+  },
+  "computers": {
+    "columns": [
+      "price",
+      "speed",
+      "hd",
+      "ram",
+      "screen",
+      "ads",
+      "trend"
+    ],
+    "rows": 450,
+    "sha256": "5bf804d1343d6afc21977a678df76d9b41e72ba796def4f6650e8feb5e32b1fa",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Ecdat/Computers.csv"
+  },
+  "concrete_strength": {
+    "columns": [
+      "Cement",
+      "Blast Furnace Slag",
+      "Fly Ash",
+      "Water",
+      "Superplasticizer",
+      "Coarse Aggregate",
+      "Fine Aggregate",
+      "Age"
+    ],
+    "rows": 450,
+    "sha256": "da0ec1d4b87e7eeb958df8b2f4b1d684292ac6af4cc86d08a1ea8122e4b47d20",
+    "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength"
+  },
+  "cpus": {
+    "columns": [
+      "syct",
+      "mmin",
+      "mmax",
+      "cach",
+      "chmin",
+      "chmax",
+      "perf"
+    ],
+    "rows": 209,
+    "sha256": "33e189ab7d701183949c5177e64a32f922d66cd5d69b3eefc8be652918bd7c59",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/cpus.csv"
+  },
+  "crabs": {
+    "columns": [
+      "FL",
+      "RW",
+      "CL",
+      "CW",
+      "BD"
+    ],
+    "rows": 200,
+    "sha256": "51f0d5f2e79e266a7e2e8144358a94be0c73442366391fcea8c4d85894c463f7",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/crabs.csv"
+  },
+  "diabetes": {
+    "columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "rows": 442,
+    "sha256": "57e9e1d64df9a0ab73ce961f0d21b77110f2036cd997db0a03aa155e8d4cc3d0",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html"
+  },
+  "diamonds": {
+    "columns": [
+      "carat",
+      "depth",
+      "table",
+      "price",
+      "x",
+      "y",
+      "z"
+    ],
+    "rows": 450,
+    "sha256": "4a0c4992d1180809c5bfdc7a38bed5a165eb44c9c77b47c4cc689748231bdc45",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/diamonds.csv"
+  },
+  "digits": {
+    "columns": [
+      "pixel_0_1",
+      "pixel_0_2",
+      "pixel_0_3",
+      "pixel_0_4",
+      "pixel_0_5",
+      "pixel_0_6",
+      "pixel_0_7",
+      "pixel_1_0",
+      "pixel_1_1",
+      "pixel_1_2",
+      "pixel_1_3"
+    ],
+    "rows": 450,
+    "sha256": "06618a71a4c1e8ecc508addc436611eb0834e219544d5be9e467479e3284bce4",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+  },
+  "dots": {
+    "columns": [
+      "time",
+      "coherence",
+      "firing_rate"
+    ],
+    "rows": 450,
+    "sha256": "671238af7962285a2135aaea6a7d54ca9028d198fc0bf90d39d3356771882d37",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/dots.csv"
+  },
+  "economics": {
+    "columns": [
+      "pce",
+      "pop",
+      "psavert",
+      "uempmed",
+      "unemploy"
+    ],
+    "rows": 450,
+    "sha256": "3901e1d8df93397872a3a7fd31108e094967e859bfbc2060595d64c5b082a640",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/economics.csv"
+  },
+  "electricity1955": {
+    "columns": [
+      "cost",
+      "output",
+      "labor",
+      "laborshare",
+      "capital",
+      "capitalshare",
+      "fuel",
+      "fuelshare"
+    ],
+    "rows": 159,
+    "sha256": "44da8970340a76fd320c419a020b0f16bbfead26d9044be9cfd6479dcbf2a99e",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Electricity1955.csv"
+  },
+  "energy_efficiency": {
+    "columns": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8"
+    ],
+    "rows": 450,
+    "sha256": "d8b20410fb712315614ffe55219025989db8b5e053b6fd8dc82db634e6f6127f",
+    "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency"
+  },
+  "exam_grades": {
+    "columns": [
+      "exam1",
+      "exam2",
+      "exam3"
+    ],
+    "rows": 232,
+    "sha256": "8dc224d27ae4f8149ff52de18478486c9572834dc2e2259a4169562a7606c194",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/openintro/exam_grades.csv"
+  },
+  "fgl": {
+    "columns": [
+      "RI",
+      "Na",
+      "Mg",
+      "Al",
+      "Si",
+      "K",
+      "Ca",
+      "Ba",
+      "Fe"
+    ],
+    "rows": 213,
+    "sha256": "7d35a7a9262cd9f0bf32cadc2d54c2c92def13401221e90a1a0efbbcbbe24e60",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/fgl.csv"
+  },
+  "frogs": {
+    "columns": [
+      "pres.abs",
+      "northing",
+      "easting",
+      "altitude",
+      "distance",
+      "NoOfPools",
+      "NoOfSites",
+      "avrain",
+      "meanmin",
+      "meanmax"
+    ],
+    "rows": 212,
+    "sha256": "d0708dbfef5b088859f49d84e4181beeb2d94509d6331ebf1c92d996f4f1cc9c",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/frogs.csv"
+  },
+  "geyser": {
+    "columns": [
+      "duration",
+      "waiting"
+    ],
+    "rows": 256,
+    "sha256": "fbc8b25a473268d04313581d9b1a9ee29aab9b35ac7daca7822bb3e96f06f545",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv"
+  },
+  "gilgais": {
+    "columns": [
+      "pH00",
+      "pH30",
+      "pH80",
+      "e00",
+      "e30",
+      "e80",
+      "c00",
+      "c30",
+      "c80"
+    ],
+    "rows": 365,
+    "sha256": "e952fc49620e072e3f23cc5bef8758e2afc5e0c3b2c1e7a5585b7c8166203f49",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/gilgais.csv"
+  },
+  "hitters": {
+    "columns": [
+      "AtBat",
+      "Hits",
+      "HmRun",
+      "Runs",
+      "RBI",
+      "Walks",
+      "Years",
+      "CAtBat",
+      "CHits",
+      "CHmRun",
+      "CRuns"
+    ],
+    "rows": 322,
+    "sha256": "463de8d4ddbd1f11f77d224d9c30e1ab764aa0844a41d8cd6090b202ff829800",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ISLR/Hitters.csv"
+  },
+  "houseprices": {
+    "columns": [
+      "price",
+      "lotsize",
+      "bedrooms",
+      "bathrooms",
+      "stories",
+      "garage"
+    ],
+    "rows": 450,
+    "sha256": "fb5d130f63e75d66c4e2b2d4dd5053ad4d875d66dce2d26a922e8503672da5ef",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/HousePrices.csv"
+  },
+  "iris": {
+    "columns": [
+      "sepal length (cm)",
+      "sepal width (cm)",
+      "petal length (cm)",
+      "petal width (cm)"
+    ],
+    "rows": 149,
+    "sha256": "e24b8972a1f36869020a70309bb0f15770c4e0ea6526d5fb3e83c2168386e4ac",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html"
+  },
+  "journals": {
+    "columns": [
+      "price",
+      "pages",
+      "charpp",
+      "citations",
+      "foundingyear",
+      "subs"
+    ],
+    "rows": 180,
+    "sha256": "124fbccf9184eb7ef7f278dcd1bcd2437f39779c1c6eb094b849f1b63b0cbb7b",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/Journals.csv"
+  },
+  "mpg": {
+    "columns": [
+      "mpg",
+      "cylinders",
+      "displacement",
+      "horsepower",
+      "weight",
+      "acceleration",
+      "model_year"
+    ],
+    "rows": 392,
+    "sha256": "1d593f526754a208a26939469113638d4d9696c63ea55ce01fc48bdf7389735f",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv"
+  },
+  "penguins": {
+    "columns": [
+      "bill_length_mm",
+      "bill_depth_mm",
+      "flipper_length_mm",
+      "body_mass_g"
+    ],
+    "rows": 342,
+    "sha256": "62b1fdba18bd220d1e401fbd89800f6b764c6bf3f48b00ab05a4b9d0257c6b21",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv"
+  },
+  "planets": {
+    "columns": [
+      "number",
+      "orbital_period",
+      "mass",
+      "distance",
+      "year"
+    ],
+    "rows": 450,
+    "sha256": "75ababf23275ab4f4a0d35b136ae8afa072719047cccf0d3e89ccbbf861bdb19",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/planets.csv"
+  },
+  "possum": {
+    "columns": [
+      "site",
+      "age",
+      "hdlngth",
+      "skullw",
+      "totlngth",
+      "taill",
+      "footlgth",
+      "earconch",
+      "eye",
+      "chest",
+      "belly"
+    ],
+    "rows": 101,
+    "sha256": "bb1ade6f484b815f3191eacf134346c2094b03445fec40ef81355aaf0ad12116",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/DAAG/possum.csv"
+  },
+  "prestige": {
+    "columns": [
+      "education",
+      "income",
+      "women",
+      "prestige"
+    ],
+    "rows": 102,
+    "sha256": "547f182526d90a6fafb8abc5a838d13f208f660279fd8e988ca3ee2d52382e9c",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Prestige.csv"
+  },
+  "quakes": {
+    "columns": [
+      "lat",
+      "long",
+      "depth",
+      "mag",
+      "stations"
+    ],
+    "rows": 450,
+    "sha256": "e46c25716221dd13874aa04a541cb89fa878a0af51a3102544d4d7d11b2e0794",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/quakes.csv"
+  },
+  "recreationdemand": {
+    "columns": [
+      "trips",
+      "quality",
+      "income",
+      "costC",
+      "costS",
+      "costH"
+    ],
+    "rows": 450,
+    "sha256": "3f79ddb088fd3bd55797e1fb3ff15f2dfbac451571a20dbf5955015074120a70",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/RecreationDemand.csv"
+  },
+  "salaries": {
+    "columns": [
+      "yrs.since.phd",
+      "yrs.service",
+      "salary"
+    ],
+    "rows": 391,
+    "sha256": "a926a332062d81f3f4ebfeaa35db946f29b3eb10dc06af694ea5c95b8a789838",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Salaries.csv"
+  },
+  "seals": {
+    "columns": [
+      "lat",
+      "long",
+      "delta_long",
+      "delta_lat"
+    ],
+    "rows": 450,
+    "sha256": "c1db981acc63a7055287e5b4d5ce9b1a1afe8e4b7360f3e13f640e7cb9fe8bfc",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/seals.csv"
+  },
+  "seatbelts": {
+    "columns": [
+      "DriversKilled",
+      "drivers",
+      "front",
+      "rear",
+      "kms",
+      "PetrolPrice",
+      "VanKilled",
+      "law"
+    ],
+    "rows": 192,
+    "sha256": "2957003cd2c060db0b4e76ac7c427f3ff85f4075293a8f79ce9676c40ada0fdb",
+    "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Seatbelts.csv"
+  },
+  "taxis": {
+    "columns": [
+      "passengers",
+      "distance",
+      "fare",
+      "tip",
+      "tolls",
+      "total"
+    ],
+    "rows": 450,
+    "sha256": "b775fd940218994c806c3f81098a477e7c7e03d339a6d280ae7b20821a959df1",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv"
+  },
+  "tips": {
+    "columns": [
+      "total_bill",
+      "tip",
+      "size"
+    ],
+    "rows": 242,
+    "sha256": "1baf41f7afa8c6bb0eab15f6a66886240e03b01fcdc51df591e1aaa30e481a80",
+    "source": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+  },
+  "wine": {
+    "columns": [
+      "alcohol",
+      "malic_acid",
+      "ash",
+      "alcalinity_of_ash",
+      "magnesium",
+      "total_phenols",
+      "flavanoids",
+      "nonflavanoid_phenols",
+      "proanthocyanins",
+      "color_intensity",
+      "hue"
+    ],
+    "rows": 178,
+    "sha256": "18813a3ffbeb437ab10d6b6d9fb6ed18db1b519b5145b9d0870dfc66c704c04f",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html"
+  },
+  "wine_quality": {
+    "columns": [
+      "fixed_acidity",
+      "volatile_acidity",
+      "citric_acid",
+      "residual_sugar",
+      "chlorides",
+      "free_sulfur_dioxide",
+      "total_sulfur_dioxide",
+      "density",
+      "pH",
+      "sulphates",
+      "alcohol"
+    ],
+    "rows": 450,
+    "sha256": "ae20ab3cb0e579b494d3ebd85dea6669b571b7af8fc8bc63518542dc6a9a4d13",
+    "source": "https://archive.ics.uci.edu/dataset/186/wine+quality"
+  }
+}

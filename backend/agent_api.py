@@ -1,6 +1,7 @@
 """Private per-user plans, replayable approvals and public dataset imports."""
 import asyncio
 from agent import behavior
+from meta_learning import online
 from uuid import UUID, uuid4
 from fastapi import Depends, HTTPException
 from psycopg.types.json import Jsonb
@@ -30,6 +31,25 @@ def visible(row):
 
 def register(router,signed_in):
     from backend.workbench import editor, dataset_row, create_version, audit
+
+    @router.get('/learning/me')
+    def learning(pid:UUID,user=Depends(signed_in),db=Depends(database)):
+        membership(db,pid,user['id'])
+        state = online.state(db,pid,user['id'])
+        state['metrics'].pop('model',None)
+        state['active'] = online.current(db,pid,user['id']).get('version','public-v1')
+        return state
+
+    @router.put('/learning/me')
+    def configure(pid:UUID,enabled:bool,reset:bool=False,user=Depends(signed_in),db=Depends(database)):
+        editor(membership(db,pid,user['id']))
+        online.state(db,pid,user['id'],True)
+        if reset:
+            db.execute('DELETE FROM insightflow.scientific_models WHERE project_id=%s AND actor_id=%s',(pid,user['id']))
+        else:
+            db.execute('UPDATE insightflow.scientific_models SET enabled=%s WHERE project_id=%s AND actor_id=%s',
+                       (enabled,pid,user['id']))
+        return learning(pid,user,db)
 
     @router.get('/preferences/me')
     def preferences(pid:UUID,user=Depends(signed_in),db=Depends(database)):
@@ -114,6 +134,9 @@ def register(router,signed_in):
             audit(db,pid,user['id'],'agent_rejected',dict(run=str(rid)))
             return {'id':did}
         plan = row['plan']
+        critic = plan.get('critic', {})
+        if critic.get('blocked'):
+            raise HTTPException(409, 'Critic requires plan revision: ' + '; '.join(critic['blocked']))
         if row['status']!='review' or len(data.choices)!=len(plan['steps']):
             raise HTTPException(409,'Refresh your plan before applying.')
         text,recipe = source['csv_text'],[]

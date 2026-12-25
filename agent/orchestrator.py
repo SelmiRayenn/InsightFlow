@@ -23,18 +23,22 @@ class State(TypedDict, total=False):
 
 from llm.provider import interpret
 from agent import behavior
+from meta_learning import online
+from agent.domain import context as domain_context
+from agent.critic import review as critic_review
 
-async def plan(text, goal, progress=lambda stage: None, memory=None):
+async def plan(text, goal, progress=lambda stage: None, memory=None, ranker=None):
     from langgraph.graph import START, END, StateGraph
     from mcp_servers.science import science
     from mcp_servers.client import session_for, call
-    async with session_for(science(text)) as session:
+    async with session_for(science(text,ranker)) as session:
         async def inspect(state):
             progress('Inspecting data quality')
             summary=await call(session,'inspect_quality')
             progress('Interpreting your goal')
             intent=await interpret(goal,[c['name'] for c in summary['columns']])
-            return dict(summary=summary,intent=intent,trace=['inspect_quality'])
+            domain=domain_context(goal,[c['name'] for c in summary['columns']])
+            return dict(summary=summary,intent=intent,domain=domain,trace=['inspect_quality','domain_context'])
 
         def decide(state):
             summary = state['summary']
@@ -42,13 +46,24 @@ async def plan(text, goal, progress=lambda stage: None, memory=None):
             steps, pending, notes = [], [], []
             instruction = goal.lower()
             intent = state['intent']
+            domain = state.get('domain', {})
             notes.append('Model-assisted plan' if intent else 'Rule-based plan')
+            if domain.get('research_objective'):
+                notes.append('Research objective: '+domain['research_objective'])
+            if domain.get('protected_columns'):
+                notes.append('Domain-protected columns: '+', '.join(domain['protected_columns']))
             modeling = re.search(r'predict|classif|train|model',instruction) and not re.search(r"(?:do not|don't|without|skip|no)\s+(?:train|predict|model|classif)",instruction)
             targets = [c['name'] for c in cols if re.search(r'(?<!\w)'+re.escape(c['name'].lower())+r'(?!\w)',instruction)]
-            label = (targets[0] if len(targets)==1 else intent.get('target')) if modeling else None
+            explicit = [name for name in targets if re.search(
+                r'\b(?:predict|classify|target)\s+(?:the\s+)?[`"\']?'+re.escape(name.lower())+r'(?!\w)',instruction)]
+            label = (explicit[0] if len(explicit)==1 else intent.get('target')) if modeling else None
+            if modeling and not label and len(targets)==1 and not re.search(r'exclude|skip|ignore|leave|keep',instruction):
+                label = targets[0]
             if modeling and not label:
-                notes.append('Name one classification target in your request to include model training.')
+                notes.append('Which column should I predict? Dismiss and resend with “predict” followed by one exact column name. No changes proposed.')
+                return dict(steps=[],pending=[],notes=notes,model={})
             excluded = {c['name'] for c in cols if c['identifier'] or c['name']==label}
+            excluded.update(domain.get('restricted_columns', []))
             excluded.update(intent.get('exclude',[]))
             excluded.update(c['name'] for c in cols if re.search(r'(?:keep|skip|exclude|ignore|leave)\s+'+re.escape(c['name'].lower())+r'\b',instruction))
             inputs = [c['name'] for c in cols if c['name'] not in excluded and c['unique']>1
@@ -89,7 +104,13 @@ async def plan(text, goal, progress=lambda stage: None, memory=None):
             try:
                 result = await call(session,'compare_methods',target=name,predictors=inputs)
                 step = dict(operation='experiment',column=name,**result)
-                notes = state['notes']
+                scores = sorted(result['scores'],key=lambda s:s['validation_mae'])
+                winner = scores[0]
+                notes = state['notes'] + [f"{name}: predicted {result['ranking'][0]} first. "
+                    f"{winner['method']} had the lowest validation MAE ({winner['validation_mae']:.4g})."]
+                if scores[1]['validation_mae'] <= winner['validation_mae'] * 1.05 + 1e-12:
+                    notes.append(f"{name}: {scores[1]['method']} was within 5% of the winner. "
+                                 "This split gives little reason to prefer one over the other.")
             except ValueError:
                 step = dict(operation='median',column=name,count=next(c['missing'] for c in state['summary']['columns'] if c['name']==name))
                 notes = state['notes']+[name+': comparison unavailable. Review the median fallback.']
@@ -108,10 +129,14 @@ async def plan(text, goal, progress=lambda stage: None, memory=None):
         result.pop('pending')
         summary = result.pop('summary')
         result['rows'] = summary['rows']
+        result['domain'] = result.pop('domain', {})
         result['steps'].sort(key=lambda s: s['operation']=='remove_duplicates')
         from agent.policy import constrain
         result['steps'] = constrain(goal,result['steps'])
         result['steps'] = behavior.personalize(result['steps'],memory or {})
+        result['critic'] = critic_review(summary, result['domain'], result['steps'], result.get('model', {}))
+        if result['critic']['blocked']:
+            result['notes'] += ['Critic blocked automatic execution: ' + '; '.join(result['critic']['blocked'])]
         return result
 
 
@@ -127,14 +152,18 @@ def process_plan():
         db.execute("UPDATE insightflow.agent_runs SET status='running',updated_at=now() WHERE id=%s",(row['id'],))
     def update(stage,status='running',result=None):
         with connect() as db:
-            db.execute("""UPDATE insightflow.agent_runs SET stage=%s,status=%s,plan=%s,updated_at=now()
+            changed = db.execute("""UPDATE insightflow.agent_runs SET stage=%s,status=%s,plan=%s,updated_at=now()
                 WHERE id=%s AND status='running'""",(stage,status,Jsonb(result or {}),row['id']))
+            if changed.rowcount and status=='review':
+                online.safely_record(db,row['project_id'],row['actor_id'],row['dataset_id'],row['csv_text'],
+                                     [step for step in result['steps'] if step.get('scores')])
     try:
         with connect() as db:
             if membership(db,row['project_id'],str(row['actor_id']))['role']=='reviewer':
                 raise ValueError('Read-only project')
+            ranker = online.current(db,row['project_id'],row['actor_id'])
             memory = behavior.read(db,row['project_id'],row['actor_id'])
-        result = asyncio.run(plan(row['csv_text'],row['goal'],update,memory))
+        result = asyncio.run(plan(row['csv_text'],row['goal'],update,memory,ranker))
         update('Review your plan','review',result)
     except Exception:
         logging.exception('Agent run failed')

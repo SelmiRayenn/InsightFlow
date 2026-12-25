@@ -217,3 +217,52 @@ def test_learning_and_private_history(workspace):
     assert client.get(prefs).json()['counts']=={}
     assert client.delete(path+'/thread').is_success
     assert not client.get(path+'/thread').json()
+
+
+def test_scientific_learning(workspace):
+    from agent.orchestrator import process_plan
+    client,pid=workspace
+    base=f'/api/projects/{pid}/data'
+    route=base+'/learning/me'
+    did,text=upload(client,pid)
+    assert not client.get(route).json()['enabled']
+    assert client.put(route+'?enabled=true').json()['enabled']
+    path=base+'/'+did
+    assert client.post(path+'/agent',json={'goal':'Prepare this dataset and predict label'}).is_success
+    assert process_plan()
+    assert client.get(route).json()['metrics']['trials']==1
+    for i in range(3):
+        if i:
+            csv='record,measurement,input,label\n'+''.join(f'{j},{"" if j%11==0 else j*(2+i)},{j},"A"\n' for j in range(100))
+            did=client.post(base,json={'name':'test.csv','csv_text':csv,'request_id':str(uuid4())}).json()['id']
+        response=client.post(base+'/'+did+'/experiments',json={'kind':'cleaning','target':'measurement','predictors':['input']})
+        assert response.is_success
+        assert process_one()
+        assert client.get(route).json()['metrics']['trials']==i+1
+    metrics=client.get(route).json()['metrics']
+    assert metrics['sources']==3 and 'candidate_regret' in metrics and 'model' not in metrics
+    assert client.get(route,headers={'X-Test-User':'scientist'}).json()['metrics']=={}
+    assert client.put(route+'?enabled=true',headers={'X-Test-User':'reviewer'}).status_code==403
+    assert client.put(route+'?enabled=false&reset=true').json()['metrics']=={}
+
+
+def test_update_requires_better_grouped_choices():
+    from meta_learning.online import public,evaluate
+    model=public()
+    model['intercept']=[0.1,0,0,0]
+    rows=[dict(family=str(i),x=model['mean'],y=[0,1,1,1]) for i in range(3)]
+    assert not evaluate(rows[:2],model)['promoted']
+    assert evaluate(rows,model)['promoted']
+    assert not evaluate([dict(r,y=[1,1,1,1]) for r in rows],model)['promoted']
+
+
+def test_domain_context_and_critic_are_in_plan(workspace):
+    from agent.domain import context
+    from agent.critic import review
+    client,pid=workspace
+    did,_=upload(client,pid)
+    path=f'/api/projects/{pid}/data/{did}'
+    assert context('study income inequality', ['Income','Sales'])['protected_columns']
+    result=review({'columns':[{'name':'customer_id','identifier':True}]}, {},
+                  [{'operation':'experiment','column':'value','predictors':['customer_id']}], {})
+    assert result['status']=='blocked'

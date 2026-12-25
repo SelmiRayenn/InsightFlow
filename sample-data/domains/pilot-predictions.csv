@@ -1,0 +1,1227 @@
+source,domain,fold,objective_id,research_objective,column,importance,role,pair_r,predicted_rating,context,correlation_only
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,year,4,supporting,-0.08943630707777006,4,0,0
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,fare,2,secondary,-0.08943630707777006,4,0,1
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,bmktshr,5,focal variable,-0.08943630707777006,2,0,0
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,passen,5,outcome,-0.08943630707777006,5,1,0
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,dist,4,supporting,-0.08943630707777006,2,0,1
+airfare,Transport,2,airfare-A,How does passenger volume vary with market share?,id,3,group key,-0.08943630707777006,2,0,0
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,dist,5,focal variable,0.6235689801652382,5,1,1
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,passen,2,secondary,0.6235689801652382,2,0,0
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,id,3,group key,0.6235689801652382,4,0,0
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,year,4,supporting,0.6235689801652382,4,0,0
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,fare,5,outcome,0.6235689801652382,4,0,1
+airfare,Transport,2,airfare-B,How does airfare vary with distance?,bmktshr,2,secondary,0.6235689801652382,2,0,0
+airports,Transport,2,airports-A,How does elevation vary with latitude?,lon,4,supporting,-0.11507462337519367,2,0,1
+airports,Transport,2,airports-A,How does elevation vary with latitude?,lat,5,focal variable,-0.11507462337519367,5,1,1
+airports,Transport,2,airports-A,How does elevation vary with latitude?,alt,5,outcome,-0.11507462337519367,4,0,0
+airports,Transport,2,airports-A,How does elevation vary with latitude?,tz,2,secondary,-0.11507462337519367,2,0,1
+airports,Transport,2,airports-A,How does elevation vary with latitude?,dst,2,secondary,-0.11507462337519367,3,0,1
+airports,Transport,2,airports-B,How do time zones vary with longitude?,lat,2,secondary,0.9200405113099579,2,0,1
+airports,Transport,2,airports-B,How do time zones vary with longitude?,tz,5,outcome,0.9200405113099579,2,0,1
+airports,Transport,2,airports-B,How do time zones vary with longitude?,lon,5,focal variable,0.9200405113099579,5,1,1
+airports,Transport,2,airports-B,How do time zones vary with longitude?,dst,4,supporting,0.9200405113099579,4,0,1
+airports,Transport,2,airports-B,How do time zones vary with longitude?,alt,2,secondary,0.9200405113099579,4,0,0
+airquality,Environment,1,airquality-A,How does wind vary by month?,Ozone,2,secondary,-0.19449580410274095,2,0,1
+airquality,Environment,1,airquality-A,How does wind vary by month?,Solar.R,2,secondary,-0.19449580410274095,2,0,0
+airquality,Environment,1,airquality-A,How does wind vary by month?,Wind,5,outcome,-0.19449580410274095,5,1,1
+airquality,Environment,1,airquality-A,How does wind vary by month?,Month,5,focal variable,-0.19449580410274095,5,1,0
+airquality,Environment,1,airquality-A,How does wind vary by month?,Temp,4,supporting,-0.19449580410274095,2,0,1
+airquality,Environment,1,airquality-A,How does wind vary by month?,Day,2,secondary,-0.19449580410274095,4,0,0
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Wind,4,supporting,0.6985414096486394,2,0,1
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Temp,5,focal variable,0.6985414096486394,5,1,1
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Day,2,secondary,0.6985414096486394,2,0,0
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Month,2,secondary,0.6985414096486394,5,0,0
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Solar.R,4,supporting,0.6985414096486394,2,0,0
+airquality,Environment,1,airquality-B,How does ozone vary with temperature?,Ozone,5,outcome,0.6985414096486394,5,1,1
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,hhsize,4,supporting,0.04884819260704272,2,0,0
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,inseason,2,secondary,0.04884819260704272,2,0,0
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,faminc,5,focal variable,0.04884819260704272,2,0,0
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,ecolbs,5,outcome,0.04884819260704272,5,1,0
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,ecoprc,4,supporting,0.04884819260704272,5,1,1
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,reglbs,2,secondary,0.04884819260704272,2,0,0
+apple,Retail,3,apple-A,How do eco-apple purchases vary with family income?,regprc,2,secondary,0.04884819260704272,2,0,1
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,hhsize,2,secondary,-0.05779705145651682,2,0,0
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,regprc,5,focal variable,-0.05779705145651682,2,0,1
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,faminc,2,secondary,-0.05779705145651682,2,0,0
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,ecoprc,4,supporting,-0.05779705145651682,2,0,1
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,reglbs,5,outcome,-0.05779705145651682,2,0,0
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,inseason,4,supporting,-0.05779705145651682,2,0,0
+apple,Retail,3,apple-B,How do regular apple purchases vary with price?,ecolbs,2,secondary,-0.05779705145651682,2,0,0
+attend,Education,1,attend-A,How does homework completion vary with previous GPA?,attend,2,secondary,0.3072888674902513,2,0,0
+attend,Education,1,attend-A,How does homework completion vary with previous GPA?,priGPA,5,focal variable,0.3072888674902513,5,1,0
+attend,Education,1,attend-A,How does homework completion vary with previous GPA?,final,2,secondary,0.3072888674902513,2,0,0
+attend,Education,1,attend-A,How does homework completion vary with previous GPA?,hwrte,5,outcome,0.3072888674902513,2,0,0
+attend,Education,1,attend-A,How does homework completion vary with previous GPA?,ACT,4,supporting,0.3072888674902513,2,0,0
+attend,Education,1,attend-B,How do final scores vary with attendance?,ACT,2,secondary,0.14003268159832602,2,0,0
+attend,Education,1,attend-B,How do final scores vary with attendance?,priGPA,4,supporting,0.14003268159832602,2,0,0
+attend,Education,1,attend-B,How do final scores vary with attendance?,hwrte,2,secondary,0.14003268159832602,2,0,0
+attend,Education,1,attend-B,How do final scores vary with attendance?,final,5,outcome,0.14003268159832602,5,1,0
+attend,Education,1,attend-B,How do final scores vary with attendance?,attend,5,focal variable,0.14003268159832602,5,1,0
+attenu,Geology,5,attenu-A,How does acceleration vary with distance?,event,3,group key,-0.4713808618288716,2,0,0
+attenu,Geology,5,attenu-A,How does acceleration vary with distance?,accel,5,outcome,-0.4713808618288716,5,1,1
+attenu,Geology,5,attenu-A,How does acceleration vary with distance?,dist,5,focal variable,-0.4713808618288716,5,1,0
+attenu,Geology,5,attenu-A,How does acceleration vary with distance?,mag,4,supporting,-0.4713808618288716,2,0,0
+attenu,Geology,5,attenu-B,How does acceleration vary with magnitude?,dist,4,supporting,0.03313235126691646,2,0,0
+attenu,Geology,5,attenu-B,How does acceleration vary with magnitude?,accel,5,outcome,0.03313235126691646,5,1,1
+attenu,Geology,5,attenu-B,How does acceleration vary with magnitude?,mag,5,focal variable,0.03313235126691646,5,1,0
+attenu,Geology,5,attenu-B,How does acceleration vary with magnitude?,event,3,group key,0.03313235126691646,2,0,0
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,sulfur,5,outcome,0.23535565538210224,5,1,0
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,nitrogen,5,focal variable,0.23535565538210224,5,1,0
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,hydrogen,2,secondary,0.23535565538210224,2,0,1
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,oxygen,2,secondary,0.23535565538210224,2,0,1
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,HHV,2,secondary,0.23535565538210224,2,0,1
+biomass,Energy,3,biomass-A,How does sulfur content vary with nitrogen?,carbon,4,supporting,0.23535565538210224,2,0,1
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,hydrogen,4,supporting,0.9115094365530613,2,0,1
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,sulfur,2,secondary,0.9115094365530613,2,0,0
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,oxygen,4,supporting,0.9115094365530613,2,0,1
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,carbon,5,focal variable,0.9115094365530613,5,1,1
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,nitrogen,2,secondary,0.9115094365530613,2,0,0
+biomass,Energy,3,biomass-B,How does heating value vary with carbon content?,HHV,5,outcome,0.9115094365530613,2,0,1
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,Head,2,secondary,0.27011822806077085,2,0,0
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,Mass,2,secondary,0.27011822806077085,2,0,0
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,BillDepth,5,focal variable,0.27011822806077085,5,1,0
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,BillLength,2,secondary,0.27011822806077085,5,1,0
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,BillWidth,5,outcome,0.27011822806077085,5,1,1
+bluejays,Zoology,5,bluejays-A,How does bill width vary with bill depth?,Skull,4,supporting,0.27011822806077085,2,0,0
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,BillLength,4,supporting,0.6294446961813482,5,1,0
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,BillDepth,2,secondary,0.6294446961813482,2,0,0
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,Skull,2,secondary,0.6294446961813482,2,0,0
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,Head,5,focal variable,0.6294446961813482,5,1,0
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,BillWidth,2,secondary,0.6294446961813482,2,0,1
+bluejays,Zoology,5,bluejays-B,How does mass vary with head length?,Mass,5,outcome,0.6294446961813482,5,1,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,income,2,secondary,-0.31937890846068295,2,0,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,totexp,5,focal variable,-0.31937890846068295,2,0,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,wfood,2,secondary,-0.31937890846068295,2,0,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,wfuel,5,outcome,-0.31937890846068295,5,1,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,children,2,secondary,-0.31937890846068295,2,0,0
+budgetuk,Economics,4,budgetuk-A,How does fuel share vary with household expenditure?,age,4,supporting,-0.31937890846068295,4,0,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,wfood,5,outcome,-0.23466673649177314,5,1,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,totexp,2,secondary,-0.23466673649177314,2,0,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,age,4,supporting,-0.23466673649177314,4,0,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,children,4,supporting,-0.23466673649177314,2,0,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,wfuel,2,secondary,-0.23466673649177314,2,0,0
+budgetuk,Economics,4,budgetuk-B,How does household food budget share vary with income?,income,5,focal variable,-0.23466673649177314,5,1,0
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,wheel_base,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,city_mpg,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,weight,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,width,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,ncyl,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,horsepwr,5,focal variable,0.8350735382028525,5,1,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,msrp,5,outcome,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,length,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,hwy_mpg,2,secondary,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,dealer_cost,4,supporting,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-A,How does list price vary with horsepower?,eng_size,4,supporting,0.8350735382028525,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,ncyl,4,supporting,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,wheel_base,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,dealer_cost,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,hwy_mpg,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,eng_size,4,supporting,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,weight,5,focal variable,-0.7361656255687491,5,1,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,msrp,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,horsepwr,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,width,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,length,2,secondary,-0.7361656255687491,2,0,1
+cars04,Automotive,2,cars04-B,How does city fuel economy vary with weight?,city_mpg,5,outcome,-0.7361656255687491,5,1,1
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Education,2,secondary,0.1519509794675442,2,0,0
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,CompPrice,2,secondary,0.1519509794675442,2,0,1
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Population,4,supporting,0.1519509794675442,2,0,0
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Sales,5,outcome,0.1519509794675442,5,1,0
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Age,2,secondary,0.1519509794675442,2,0,0
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Advertising,2,secondary,0.1519509794675442,2,0,0
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Price,4,supporting,0.1519509794675442,2,0,1
+carseats,Retail,3,carseats-A,How do sales vary across income levels?,Income,5,focal variable,0.1519509794675442,5,1,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Population,2,secondary,0.26950678137690204,2,0,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Education,2,secondary,0.26950678137690204,2,0,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Sales,5,outcome,0.26950678137690204,5,1,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Income,2,secondary,0.26950678137690204,2,0,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Advertising,5,focal variable,0.26950678137690204,5,1,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Age,2,secondary,0.26950678137690204,2,0,0
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,CompPrice,4,supporting,0.26950678137690204,2,0,1
+carseats,Retail,3,carseats-B,How do sales vary with advertising spending?,Price,4,supporting,0.26950678137690204,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,computer,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,math,5,outcome,0.15498949454753966,5,1,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,calworks,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,teachers,4,supporting,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,income,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,english,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,lunch,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,expenditure,5,focal variable,0.15498949454753966,5,1,0
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,read,2,secondary,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-A,How do math scores vary with expenditure?,students,4,supporting,0.15498949454753966,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,calworks,2,secondary,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,computer,2,secondary,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,expenditure,2,secondary,0.697818852904788,2,0,0
+caschools,Education,3,caschools-B,How do reading scores vary with income?,teachers,2,secondary,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,lunch,4,supporting,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,math,2,secondary,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,students,2,secondary,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,english,4,supporting,0.697818852904788,2,0,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,read,5,outcome,0.697818852904788,5,1,1
+caschools,Education,3,caschools-B,How do reading scores vary with income?,income,5,focal variable,0.697818852904788,5,1,1
+caterpillars,Ecology,5,caterpillars-A,How does dry frass vary with intake?,DryFrass,5,outcome,0.9658551651974667,5,1,0
+caterpillars,Ecology,5,caterpillars-A,How does dry frass vary with intake?,ActiveFeeding,4,supporting,0.9658551651974667,2,0,1
+caterpillars,Ecology,5,caterpillars-A,How does dry frass vary with intake?,Intake,5,focal variable,0.9658551651974667,5,1,0
+caterpillars,Ecology,5,caterpillars-A,How does dry frass vary with intake?,Mass,2,secondary,0.9658551651974667,2,0,0
+caterpillars,Ecology,5,caterpillars-A,How does dry frass vary with intake?,Instar,2,secondary,0.9658551651974667,2,0,0
+caterpillars,Ecology,5,caterpillars-B,How does intake vary with mass?,ActiveFeeding,2,secondary,0.744394213592335,2,0,1
+caterpillars,Ecology,5,caterpillars-B,How does intake vary with mass?,Intake,5,outcome,0.744394213592335,5,1,0
+caterpillars,Ecology,5,caterpillars-B,How does intake vary with mass?,DryFrass,2,secondary,0.744394213592335,2,0,0
+caterpillars,Ecology,5,caterpillars-B,How does intake vary with mass?,Instar,4,supporting,0.744394213592335,2,0,0
+caterpillars,Ecology,5,caterpillars-B,How does intake vary with mass?,Mass,5,focal variable,0.744394213592335,5,1,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,pcroe,4,supporting,0.08733519292934909,4,0,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,sales,2,secondary,0.08733519292934909,4,0,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,roe,5,focal variable,0.08733519292934909,4,0,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,finance,2,secondary,0.08733519292934909,4,0,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,pcsalary,5,outcome,0.08733519292934909,5,1,0
+ceosal1,Employment,2,ceosal1-A,How does salary change vary with return on equity?,salary,2,secondary,0.08733519292934909,5,1,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,pcroe,2,secondary,0.1198694892826377,4,0,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,salary,5,outcome,0.1198694892826377,5,1,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,sales,5,focal variable,0.1198694892826377,5,1,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,finance,4,supporting,0.1198694892826377,4,0,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,pcsalary,2,secondary,0.1198694892826377,5,1,0
+ceosal1,Employment,2,ceosal1-B,How does CEO salary vary with sales?,roe,2,secondary,0.1198694892826377,4,0,0
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,mailsyear,2,secondary,0.05790459580553714,2,0,0
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,propresp,2,secondary,0.05790459580553714,2,0,1
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,respond,2,secondary,0.05790459580553714,2,0,1
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,weekslast,4,supporting,0.05790459580553714,2,0,1
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,giftlast,5,focal variable,0.05790459580553714,5,1,0
+charity,Philanthropy,1,charity-A,How does donation size vary with the previous gift?,gift,5,outcome,0.05790459580553714,5,1,1
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,propresp,4,supporting,0.11798149784143581,2,0,1
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,mailsyear,5,focal variable,0.11798149784143581,2,0,0
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,weekslast,2,secondary,0.11798149784143581,2,0,1
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,giftlast,2,secondary,0.11798149784143581,2,0,0
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,respond,5,outcome,0.11798149784143581,5,1,1
+charity,Philanthropy,1,charity-B,How does response vary with mailing frequency?,gift,1,restricted,0.11798149784143581,2,0,1
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,dx70_2018,2,secondary,-0.4556754420455403,2,0,1
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,dx90_1948,4,supporting,-0.4556754420455403,2,1,1
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,dx90_2018,5,outcome,-0.4556754420455403,2,1,1
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,latitude,5,focal variable,-0.4556754420455403,2,0,1
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,longitude,4,supporting,-0.4556754420455403,2,0,0
+climate70,Environment,3,climate70-A,How do 90-degree day counts vary geographically?,dx70_1948,2,secondary,-0.4556754420455403,2,0,1
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,dx70_2018,5,outcome,0.91543378013889,2,1,1
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,dx70_1948,5,focal variable,0.91543378013889,2,0,1
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,dx90_1948,2,secondary,0.91543378013889,2,0,1
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,dx90_2018,2,secondary,0.91543378013889,2,0,1
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,longitude,2,secondary,0.91543378013889,2,0,0
+climate70,Environment,3,climate70-B,How do 70-degree day counts compare across years?,latitude,4,supporting,0.91543378013889,2,0,1
+clothing,Retail,5,clothing-A,How do sales vary with store size?,margin,2,secondary,0.5335970681546724,2,0,1
+clothing,Retail,5,clothing-A,How do sales vary with store size?,npart,4,supporting,0.5335970681546724,2,0,1
+clothing,Retail,5,clothing-A,How do sales vary with store size?,ssize,5,focal variable,0.5335970681546724,5,1,0
+clothing,Retail,5,clothing-A,How do sales vary with store size?,tsales,5,outcome,0.5335970681546724,5,1,0
+clothing,Retail,5,clothing-A,How do sales vary with store size?,nfull,4,supporting,0.5335970681546724,2,0,0
+clothing,Retail,5,clothing-A,How do sales vary with store size?,hourspw,2,secondary,0.5335970681546724,2,0,0
+clothing,Retail,5,clothing-A,How do sales vary with store size?,hoursw,2,secondary,0.5335970681546724,2,0,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,ssize,2,secondary,0.2960732585028126,2,0,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,hourspw,4,supporting,0.2960732585028126,5,1,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,nfull,2,secondary,0.2960732585028126,2,0,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,npart,2,secondary,0.2960732585028126,2,0,1
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,tsales,2,secondary,0.2960732585028126,2,0,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,hoursw,5,focal variable,0.2960732585028126,5,1,0
+clothing,Retail,5,clothing-B,How does margin vary with staff hours?,margin,5,outcome,0.2960732585028126,5,1,1
+co2hawaii,Environment,3,co2hawaii-A,How does carbon dioxide concentration vary by year?,Month,4,supporting,0.9894865868048434,2,0,0
+co2hawaii,Environment,3,co2hawaii-A,How does carbon dioxide concentration vary by year?,CO2,5,outcome,0.9894865868048434,2,0,1
+co2hawaii,Environment,3,co2hawaii-A,How does carbon dioxide concentration vary by year?,Year,5,focal variable,0.9894865868048434,5,1,1
+co2hawaii,Environment,3,co2hawaii-B,How does concentration differ across months?,CO2,5,outcome,-0.05267966380088179,2,0,1
+co2hawaii,Environment,3,co2hawaii-B,How does concentration differ across months?,Month,5,focal variable,-0.05267966380088179,5,1,0
+co2hawaii,Environment,3,co2hawaii-B,How does concentration differ across months?,Year,4,supporting,-0.05267966380088179,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Accept,5,outcome,0.9499360106935847,5,1,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,F.Undergrad,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Outstate,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Top10perc,4,supporting,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Room.Board,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Personal,2,secondary,0.9499360106935847,2,0,0
+college,Education,1,college-A,How does acceptance volume vary with applications?,Books,2,secondary,0.9499360106935847,2,0,0
+college,Education,1,college-A,How does acceptance volume vary with applications?,Enroll,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Apps,5,focal variable,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,Top25perc,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-A,How does acceptance volume vary with applications?,P.Undergrad,2,secondary,0.9499360106935847,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Top10perc,2,secondary,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,F.Undergrad,2,secondary,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,P.Undergrad,2,secondary,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Personal,2,secondary,-0.14555783984847107,2,0,0
+college,Education,1,college-B,How does enrollment vary with tuition?,Enroll,5,outcome,-0.14555783984847107,5,1,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Room.Board,4,supporting,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Apps,4,supporting,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Top25perc,2,secondary,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Outstate,5,focal variable,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Accept,2,secondary,-0.14555783984847107,2,0,1
+college,Education,1,college-B,How does enrollment vary with tuition?,Books,2,secondary,-0.14555783984847107,2,0,0
+collegedistance,Education,4,collegedistance-A,How does education vary with distance to college?,income,2,secondary,-0.09318309013338885,2,0,0
+collegedistance,Education,4,collegedistance-A,How does education vary with distance to college?,urban,4,supporting,-0.09318309013338885,2,0,0
+collegedistance,Education,4,collegedistance-A,How does education vary with distance to college?,education,5,outcome,-0.09318309013338885,5,1,0
+collegedistance,Education,4,collegedistance-A,How does education vary with distance to college?,distance,5,focal variable,-0.09318309013338885,5,1,0
+collegedistance,Education,4,collegedistance-A,How does education vary with distance to college?,tuition,4,supporting,-0.09318309013338885,2,0,0
+collegedistance,Education,4,collegedistance-B,How does education vary with household income?,tuition,4,supporting,,2,0,0
+collegedistance,Education,4,collegedistance-B,How does education vary with household income?,urban,2,secondary,,2,0,0
+collegedistance,Education,4,collegedistance-B,How does education vary with household income?,income,5,focal variable,,5,1,0
+collegedistance,Education,4,collegedistance-B,How does education vary with household income?,distance,4,supporting,,2,0,0
+collegedistance,Education,4,collegedistance-B,How does education vary with household income?,education,5,outcome,,5,1,0
+computers,Retail,4,computers-A,How does advertising volume vary over time?,speed,2,secondary,-0.24816336097789188,2,0,0
+computers,Retail,4,computers-A,How does advertising volume vary over time?,screen,2,secondary,-0.24816336097789188,2,0,0
+computers,Retail,4,computers-A,How does advertising volume vary over time?,trend,5,focal variable,-0.24816336097789188,2,0,1
+computers,Retail,4,computers-A,How does advertising volume vary over time?,ads,5,outcome,-0.24816336097789188,2,0,0
+computers,Retail,4,computers-A,How does advertising volume vary over time?,price,4,supporting,-0.24816336097789188,2,0,1
+computers,Retail,4,computers-A,How does advertising volume vary over time?,hd,2,secondary,-0.24816336097789188,2,0,1
+computers,Retail,4,computers-A,How does advertising volume vary over time?,ram,2,secondary,-0.24816336097789188,2,0,1
+computers,Retail,4,computers-B,How does price vary with memory?,trend,2,secondary,0.658268705777506,2,0,1
+computers,Retail,4,computers-B,How does price vary with memory?,hd,4,supporting,0.658268705777506,2,0,1
+computers,Retail,4,computers-B,How does price vary with memory?,screen,2,secondary,0.658268705777506,2,0,0
+computers,Retail,4,computers-B,How does price vary with memory?,price,5,outcome,0.658268705777506,5,1,1
+computers,Retail,4,computers-B,How does price vary with memory?,ads,2,secondary,0.658268705777506,2,0,0
+computers,Retail,4,computers-B,How does price vary with memory?,speed,4,supporting,0.658268705777506,2,0,0
+computers,Retail,4,computers-B,How does price vary with memory?,ram,5,focal variable,0.658268705777506,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Cement,5,focal variable,-0.07924213885581885,5,1,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Blast Furnace Slag,2,secondary,-0.07924213885581885,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Age,2,secondary,-0.07924213885581885,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Superplasticizer,2,secondary,-0.07924213885581885,2,0,0
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Fine Aggregate,4,supporting,-0.07924213885581885,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Coarse Aggregate,4,supporting,-0.07924213885581885,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Fly Ash,2,secondary,-0.07924213885581885,2,0,1
+concrete_strength,Materials,5,concrete_strength-A,How does water content vary with cement quantity?,Water,5,outcome,-0.07924213885581885,5,1,0
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Age,2,secondary,0.40605367099010087,2,0,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Water,4,supporting,0.40605367099010087,2,0,0
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Cement,2,secondary,0.40605367099010087,2,0,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Blast Furnace Slag,2,secondary,0.40605367099010087,2,0,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Coarse Aggregate,2,secondary,0.40605367099010087,2,0,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Fine Aggregate,2,secondary,0.40605367099010087,2,0,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Fly Ash,5,focal variable,0.40605367099010087,5,1,1
+concrete_strength,Materials,5,concrete_strength-B,How does additive use vary with fly ash?,Superplasticizer,5,outcome,0.40605367099010087,2,0,0
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,region,2,secondary,0.38192206980164145,4,0,1
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,union,2,secondary,0.38192206980164145,4,0,1
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,education,5,focal variable,0.38192206980164145,5,1,0
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,sector,2,secondary,0.38192206980164145,4,0,1
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,experience,4,supporting,0.38192206980164145,2,0,0
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,wage,5,outcome,0.38192206980164145,5,1,0
+cps1985,Employment,2,cps1985-A,How do wages vary by education?,occupation,4,supporting,0.38192206980164145,4,0,1
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,education,2,secondary,,4,0,0
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,region,4,supporting,,4,0,1
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,wage,5,outcome,,5,1,0
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,union,5,focal variable,,5,1,1
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,sector,4,supporting,,4,0,1
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,experience,2,secondary,,2,0,0
+cps1985,Employment,2,cps1985-B,How do wages differ by union membership?,occupation,2,secondary,,4,0,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,chmin,2,secondary,-0.3209997897697213,2,1,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,syct,5,focal variable,-0.3209997897697213,5,1,0
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,chmax,2,secondary,-0.3209997897697213,2,1,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,mmax,2,secondary,-0.3209997897697213,2,0,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,perf,2,secondary,-0.3209997897697213,2,0,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,cach,5,outcome,-0.3209997897697213,5,1,1
+cpus,Computing,1,cpus-A,How does cache size vary with cycle time?,mmin,4,supporting,-0.3209997897697213,2,0,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,chmax,2,secondary,0.8629941909108246,5,1,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,cach,4,supporting,0.8629941909108246,2,0,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,perf,5,outcome,0.8629941909108246,5,1,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,chmin,2,secondary,0.8629941909108246,2,1,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,mmin,2,secondary,0.8629941909108246,5,1,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,mmax,5,focal variable,0.8629941909108246,5,1,1
+cpus,Computing,1,cpus-B,How does performance vary with maximum memory?,syct,4,supporting,0.8629941909108246,2,0,0
+crabs,Zoology,3,crabs-A,How does body depth vary with carapace width?,BD,5,outcome,0.9678116544972634,2,0,1
+crabs,Zoology,3,crabs-A,How does body depth vary with carapace width?,CL,4,supporting,0.9678116544972634,2,0,1
+crabs,Zoology,3,crabs-A,How does body depth vary with carapace width?,FL,2,secondary,0.9678116544972634,2,0,1
+crabs,Zoology,3,crabs-A,How does body depth vary with carapace width?,CW,5,focal variable,0.9678116544972634,2,0,1
+crabs,Zoology,3,crabs-A,How does body depth vary with carapace width?,RW,2,secondary,0.9678116544972634,2,0,1
+crabs,Zoology,3,crabs-B,How does rear width vary with frontal lobe size?,CL,2,secondary,0.9069876150993953,2,0,1
+crabs,Zoology,3,crabs-B,How does rear width vary with frontal lobe size?,RW,5,outcome,0.9069876150993953,2,0,1
+crabs,Zoology,3,crabs-B,How does rear width vary with frontal lobe size?,BD,2,secondary,0.9069876150993953,2,0,1
+crabs,Zoology,3,crabs-B,How does rear width vary with frontal lobe size?,FL,5,focal variable,0.9069876150993953,2,0,1
+crabs,Zoology,3,crabs-B,How does rear width vary with frontal lobe size?,CW,4,supporting,0.9069876150993953,2,0,1
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,card,5,outcome,,5,1,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,reports,5,focal variable,,5,1,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,dependents,2,secondary,,2,0,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,age,4,supporting,,2,0,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,owner,4,supporting,,4,0,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,income,2,secondary,,2,0,0
+creditcard,Finance,3,creditcard-A,How does card approval vary with credit reports?,expenditure,1,restricted,,2,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,card,2,secondary,0.2811040182177776,4,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,age,2,secondary,0.2811040182177776,2,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,income,5,focal variable,0.2811040182177776,5,1,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,reports,2,secondary,0.2811040182177776,2,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,dependents,4,supporting,0.2811040182177776,2,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,owner,2,secondary,0.2811040182177776,4,0,0
+creditcard,Finance,3,creditcard-B,How does expenditure vary with income?,expenditure,5,outcome,0.2811040182177776,5,1,0
+cuckoos,Zoology,2,cuckoos-A,How does egg breadth vary with egg length?,breadth,5,outcome,0.5017711443050951,5,1,0
+cuckoos,Zoology,2,cuckoos-A,How does egg breadth vary with egg length?,species,4,supporting,0.5017711443050951,2,0,1
+cuckoos,Zoology,2,cuckoos-A,How does egg breadth vary with egg length?,length,5,focal variable,0.5017711443050951,5,1,0
+cuckoos,Zoology,2,cuckoos-B,How does egg length differ by host species?,breadth,4,supporting,,2,0,0
+cuckoos,Zoology,2,cuckoos-B,How does egg length differ by host species?,species,5,focal variable,,5,1,1
+cuckoos,Zoology,2,cuckoos-B,How does egg length differ by host species?,length,5,outcome,,5,1,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s5,2,secondary,0.3954108987177125,2,0,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s6,2,secondary,0.3954108987177125,2,0,1
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s3,2,secondary,0.3954108987177125,2,0,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,bmi,5,focal variable,0.3954108987177125,2,0,1
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,age,4,supporting,0.3954108987177125,2,0,1
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s2,2,secondary,0.3954108987177125,2,0,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,bp,5,outcome,0.3954108987177125,2,0,1
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s4,2,secondary,0.3954108987177125,2,0,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,s1,2,secondary,0.3954108987177125,2,0,0
+diabetes,Health,5,diabetes-A,How does blood pressure vary with body mass index?,sex,2,secondary,0.3954108987177125,2,0,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,sex,4,supporting,0.2600608201502617,2,0,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s3,2,secondary,0.2600608201502617,2,0,0
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s4,2,secondary,0.2600608201502617,2,0,0
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s2,2,secondary,0.2600608201502617,2,0,0
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,bmi,2,secondary,0.2600608201502617,2,0,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,bp,2,secondary,0.2600608201502617,2,0,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,age,5,focal variable,0.2600608201502617,5,1,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s6,2,secondary,0.2600608201502617,2,0,1
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s5,2,secondary,0.2600608201502617,2,0,0
+diabetes,Health,5,diabetes-B,How does the first serum measure vary with age?,s1,5,outcome,0.2600608201502617,2,0,0
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,price,2,secondary,-0.38559947860363974,2,0,0
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,depth,5,outcome,-0.38559947860363974,5,1,1
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,z,2,secondary,-0.38559947860363974,2,0,0
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,carat,4,supporting,-0.38559947860363974,2,0,0
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,table,5,focal variable,-0.38559947860363974,5,1,1
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,x,2,secondary,-0.38559947860363974,2,0,0
+diamonds,Retail,5,diamonds-A,How does depth vary with table size?,y,2,secondary,-0.38559947860363974,2,0,0
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,x,2,secondary,0.9195952774704758,2,0,0
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,depth,4,supporting,0.9195952774704758,2,0,1
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,carat,5,focal variable,0.9195952774704758,5,1,0
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,price,5,outcome,0.9195952774704758,5,1,0
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,y,2,secondary,0.9195952774704758,2,0,0
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,table,4,supporting,0.9195952774704758,2,0,1
+diamonds,Retail,5,diamonds-B,How does price vary with carat weight?,z,2,secondary,0.9195952774704758,2,0,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_4,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_5,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_1_3,4,supporting,0.6172834390222107,5,1,1
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_7,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_1_1,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_1_2,5,outcome,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_3,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_1,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_1_0,2,secondary,0.6172834390222107,5,1,1
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_6,2,secondary,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-A,How do vertically adjacent pixel intensities vary together?,pixel_0_2,5,focal variable,0.6172834390222107,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_3,5,focal variable,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_1_0,2,secondary,0.035542855030827436,5,1,1
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_1_3,2,secondary,0.035542855030827436,5,1,1
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_1_1,2,secondary,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_5,4,supporting,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_1,2,secondary,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_6,2,secondary,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_4,5,outcome,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_7,2,secondary,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_1_2,2,secondary,0.035542855030827436,5,1,0
+digits,Imaging,5,digits-B,How do adjacent top-row pixel intensities vary together?,pixel_0_2,2,secondary,0.035542855030827436,5,1,0
+dots,Neuroscience,1,dots-A,How does firing rate change over time?,firing_rate,5,outcome,-0.14733000117552947,5,1,0
+dots,Neuroscience,1,dots-A,How does firing rate change over time?,coherence,4,supporting,-0.14733000117552947,2,0,0
+dots,Neuroscience,1,dots-A,How does firing rate change over time?,time,5,focal variable,-0.14733000117552947,5,1,0
+dots,Neuroscience,1,dots-B,How does firing rate vary with coherence?,coherence,5,focal variable,-0.15169118510551585,5,1,0
+dots,Neuroscience,1,dots-B,How does firing rate vary with coherence?,firing_rate,5,outcome,-0.15169118510551585,5,1,0
+dots,Neuroscience,1,dots-B,How does firing rate vary with coherence?,time,4,supporting,-0.15169118510551585,2,0,0
+economics,Economics,2,economics-A,How does consumption vary with population?,unemploy,2,secondary,0.9873610729009632,2,0,1
+economics,Economics,2,economics-A,How does consumption vary with population?,uempmed,2,secondary,0.9873610729009632,2,0,1
+economics,Economics,2,economics-A,How does consumption vary with population?,pce,5,outcome,0.9873610729009632,2,0,1
+economics,Economics,2,economics-A,How does consumption vary with population?,psavert,4,supporting,0.9873610729009632,2,0,1
+economics,Economics,2,economics-A,How does consumption vary with population?,pop,5,focal variable,0.9873610729009632,5,1,1
+economics,Economics,2,economics-B,How does saving vary with unemployment duration?,uempmed,5,focal variable,-0.31756171885007645,2,0,1
+economics,Economics,2,economics-B,How does saving vary with unemployment duration?,pop,2,secondary,-0.31756171885007645,2,0,1
+economics,Economics,2,economics-B,How does saving vary with unemployment duration?,unemploy,4,supporting,-0.31756171885007645,5,1,1
+economics,Economics,2,economics-B,How does saving vary with unemployment duration?,psavert,5,outcome,-0.31756171885007645,2,0,1
+economics,Economics,2,economics-B,How does saving vary with unemployment duration?,pce,2,secondary,-0.31756171885007645,2,0,1
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,capital,2,secondary,0.9592237336769477,2,0,0
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,laborshare,2,secondary,0.9592237336769477,2,0,0
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,labor,4,supporting,0.9592237336769477,2,0,0
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,fuelshare,2,secondary,0.9592237336769477,2,0,1
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,capitalshare,2,secondary,0.9592237336769477,2,0,1
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,cost,5,outcome,0.9592237336769477,5,1,1
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,output,5,focal variable,0.9592237336769477,5,1,1
+electricity1955,Energy,4,electricity1955-A,How does production cost vary with output?,fuel,4,supporting,0.9592237336769477,2,0,0
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,output,4,supporting,0.3467746268139348,2,0,1
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,capital,2,secondary,0.3467746268139348,2,0,0
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,capitalshare,2,secondary,0.3467746268139348,2,0,1
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,cost,2,secondary,0.3467746268139348,2,0,1
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,fuel,5,focal variable,0.3467746268139348,5,1,0
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,labor,2,secondary,0.3467746268139348,4,0,0
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,fuelshare,5,outcome,0.3467746268139348,5,1,1
+electricity1955,Energy,4,electricity1955-B,How does fuel share vary with fuel price?,laborshare,2,secondary,0.3467746268139348,4,0,0
+empluk,Employment,4,empluk-A,How does employment vary with wages?,sector,4,supporting,-0.1087217877516592,2,0,0
+empluk,Employment,4,empluk-A,How does employment vary with wages?,emp,5,outcome,-0.1087217877516592,5,1,1
+empluk,Employment,4,empluk-A,How does employment vary with wages?,firm,3,group key,-0.1087217877516592,2,0,0
+empluk,Employment,4,empluk-A,How does employment vary with wages?,wage,5,focal variable,-0.1087217877516592,5,1,0
+empluk,Employment,4,empluk-A,How does employment vary with wages?,year,2,secondary,-0.1087217877516592,2,0,1
+empluk,Employment,4,empluk-A,How does employment vary with wages?,output,4,supporting,-0.1087217877516592,2,0,1
+empluk,Employment,4,empluk-A,How does employment vary with wages?,capital,2,secondary,-0.1087217877516592,2,0,1
+empluk,Employment,4,empluk-B,How does output vary with capital?,year,4,supporting,-0.02237860496776858,2,0,1
+empluk,Employment,4,empluk-B,How does output vary with capital?,sector,4,supporting,-0.02237860496776858,2,0,0
+empluk,Employment,4,empluk-B,How does output vary with capital?,wage,2,secondary,-0.02237860496776858,2,0,0
+empluk,Employment,4,empluk-B,How does output vary with capital?,output,5,outcome,-0.02237860496776858,5,1,1
+empluk,Employment,4,empluk-B,How does output vary with capital?,firm,3,group key,-0.02237860496776858,2,0,0
+empluk,Employment,4,empluk-B,How does output vary with capital?,capital,5,focal variable,-0.02237860496776858,5,1,1
+empluk,Employment,4,empluk-B,How does output vary with capital?,emp,2,secondary,-0.02237860496776858,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X7,2,secondary,-0.9917798094415262,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X4,4,supporting,-0.9917798094415262,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X5,2,secondary,-0.9917798094415262,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X8,2,secondary,-0.9917798094415262,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X3,4,supporting,-0.9917798094415262,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X1,5,focal variable,-0.9917798094415262,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X6,2,secondary,-0.9917798094415262,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-A,How does surface area vary with relative compactness?,X2,5,outcome,-0.9917798094415262,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X6,5,focal variable,-0.027365287233220525,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X3,2,secondary,-0.027365287233220525,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X4,2,secondary,-0.027365287233220525,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X1,2,secondary,-0.027365287233220525,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X2,2,secondary,-0.027365287233220525,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X7,5,outcome,-0.027365287233220525,2,0,0
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X5,2,secondary,-0.027365287233220525,2,0,1
+energy_efficiency,Buildings,2,energy_efficiency-B,How does glazing area vary by orientation?,X8,4,supporting,-0.027365287233220525,2,0,0
+exam_grades,Education,5,exam_grades-A,How closely do the first and last exams agree?,exam1,5,focal variable,0.29594610067413835,5,1,1
+exam_grades,Education,5,exam_grades-A,How closely do the first and last exams agree?,exam3,5,outcome,0.29594610067413835,5,1,1
+exam_grades,Education,5,exam_grades-A,How closely do the first and last exams agree?,exam2,4,supporting,0.29594610067413835,5,1,1
+exam_grades,Education,5,exam_grades-B,How do scores change between the first two exams?,exam1,5,focal variable,0.2679428372482912,5,1,1
+exam_grades,Education,5,exam_grades-B,How do scores change between the first two exams?,exam2,5,outcome,0.2679428372482912,5,1,1
+exam_grades,Education,5,exam_grades-B,How do scores change between the first two exams?,exam3,2,secondary,0.2679428372482912,5,1,1
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,protein,2,secondary,,2,0,1
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,total_carb,2,secondary,,2,0,0
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,calories,4,supporting,,2,0,0
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,sodium,5,outcome,,5,1,0
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,restaurant,5,focal variable,,5,1,1
+fastfood,Nutrition,5,fastfood-A,How does sodium vary across restaurants?,total_fat,2,secondary,,2,0,0
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,restaurant,2,secondary,0.9004936961298489,2,0,1
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,sodium,2,secondary,0.9004936961298489,2,0,0
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,protein,4,supporting,0.9004936961298489,2,0,1
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,total_fat,5,focal variable,0.9004936961298489,5,1,0
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,calories,5,outcome,0.9004936961298489,5,1,0
+fastfood,Nutrition,5,fastfood-B,How do calories vary with fat content?,total_carb,4,supporting,0.9004936961298489,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Mg,2,secondary,-0.5389997877099707,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Si,5,focal variable,-0.5389997877099707,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Fe,2,secondary,-0.5389997877099707,2,0,1
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Ca,4,supporting,-0.5389997877099707,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Ba,2,secondary,-0.5389997877099707,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,RI,5,outcome,-0.5389997877099707,2,0,0
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,K,2,secondary,-0.5389997877099707,2,0,1
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Al,2,secondary,-0.5389997877099707,2,0,1
+fgl,Materials,5,fgl-A,How does refractive index vary with silica content?,Na,4,supporting,-0.5389997877099707,2,0,1
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Na,2,secondary,0.0854258435805285,2,0,1
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,RI,2,secondary,0.0854258435805285,2,0,0
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Mg,5,focal variable,0.0854258435805285,2,0,0
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Ca,2,secondary,0.0854258435805285,2,0,0
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Si,2,secondary,0.0854258435805285,2,0,0
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Ba,2,secondary,0.0854258435805285,2,0,0
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Fe,5,outcome,0.0854258435805285,2,0,1
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,Al,4,supporting,0.0854258435805285,2,0,1
+fgl,Materials,5,fgl-B,How does iron content vary with magnesium?,K,2,secondary,0.0854258435805285,2,0,1
+film,Film,1,film-A,How do ratings vary by film duration?,Time,5,focal variable,0.318348178687217,4,0,0
+film,Film,1,film-A,How do ratings vary by film duration?,Rating,5,outcome,0.318348178687217,5,1,0
+film,Film,1,film-A,How do ratings vary by film duration?,Year,4,supporting,0.318348178687217,4,0,0
+film,Film,1,film-A,How do ratings vary by film duration?,Cast,2,secondary,0.318348178687217,4,0,0
+film,Film,1,film-A,How do ratings vary by film duration?,Origin,2,secondary,0.318348178687217,4,0,0
+film,Film,1,film-B,How does cast size vary by release year?,Rating,2,secondary,0.12095915392527701,4,0,0
+film,Film,1,film-B,How does cast size vary by release year?,Time,2,secondary,0.12095915392527701,4,0,0
+film,Film,1,film-B,How does cast size vary by release year?,Origin,4,supporting,0.12095915392527701,4,0,0
+film,Film,1,film-B,How does cast size vary by release year?,Year,5,focal variable,0.12095915392527701,5,1,0
+film,Film,1,film-B,How does cast size vary by release year?,Cast,5,outcome,0.12095915392527701,5,1,0
+firstyeargpa,Education,5,firstyeargpa-A,How does GPA vary by first-generation status?,SATV,2,secondary,-0.15657732187890191,2,0,0
+firstyeargpa,Education,5,firstyeargpa-A,How does GPA vary by first-generation status?,FirstGen,5,focal variable,-0.15657732187890191,5,1,1
+firstyeargpa,Education,5,firstyeargpa-A,How does GPA vary by first-generation status?,HSGPA,4,supporting,-0.15657732187890191,5,1,1
+firstyeargpa,Education,5,firstyeargpa-A,How does GPA vary by first-generation status?,GPA,5,outcome,-0.15657732187890191,5,1,1
+firstyeargpa,Education,5,firstyeargpa-A,How does GPA vary by first-generation status?,SATM,2,secondary,-0.15657732187890191,2,0,0
+firstyeargpa,Education,5,firstyeargpa-B,How does GPA vary by verbal score?,HSGPA,2,secondary,0.3043113726654899,5,1,1
+firstyeargpa,Education,5,firstyeargpa-B,How does GPA vary by verbal score?,SATV,5,focal variable,0.3043113726654899,2,0,0
+firstyeargpa,Education,5,firstyeargpa-B,How does GPA vary by verbal score?,FirstGen,2,secondary,0.3043113726654899,2,0,1
+firstyeargpa,Education,5,firstyeargpa-B,How does GPA vary by verbal score?,GPA,5,outcome,0.3043113726654899,5,1,1
+firstyeargpa,Education,5,firstyeargpa-B,How does GPA vary by verbal score?,SATM,4,supporting,0.3043113726654899,2,0,0
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,mode,5,outcome,,5,1,1
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,pcharter,5,focal variable,,5,1,1
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,income,2,secondary,,2,0,0
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,ppier,2,secondary,,2,0,1
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,ccharter,4,supporting,,5,1,0
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,pboat,4,supporting,,2,0,1
+fishing,Economics,2,fishing-A,How does mode differ with charter cost?,pbeach,2,secondary,,2,0,1
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,pbeach,4,supporting,,2,0,1
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,pboat,2,secondary,,2,0,1
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,mode,5,outcome,,5,1,1
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,income,5,focal variable,,5,1,0
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,pcharter,2,secondary,,2,0,1
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,ccharter,2,secondary,,2,0,0
+fishing,Economics,2,fishing-B,How does fishing mode differ by income?,ppier,4,supporting,,2,0,1
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,profits,5,focal variable,0.5472201815659313,5,1,0
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,marketvalue,5,outcome,0.5472201815659313,5,1,1
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,category,4,supporting,0.5472201815659313,2,0,0
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,assets,2,secondary,0.5472201815659313,2,0,0
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,country,2,secondary,0.5472201815659313,2,0,0
+forbes2000,Finance,4,forbes2000-A,How does market value vary with profits?,sales,4,supporting,0.5472201815659313,5,1,1
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,category,4,supporting,,2,0,0
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,assets,5,outcome,,5,1,0
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,country,5,focal variable,,4,0,0
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,sales,2,secondary,,2,1,1
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,profits,2,secondary,,2,0,0
+forbes2000,Finance,4,forbes2000-B,How do assets differ across countries?,marketvalue,2,secondary,,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,distance,2,secondary,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,meanmax,2,secondary,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,easting,2,secondary,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,NoOfPools,5,outcome,0.2437791919711941,5,1,0
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,pres.abs,2,secondary,0.2437791919711941,2,0,0
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,meanmin,2,secondary,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,altitude,4,supporting,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,avrain,5,focal variable,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,northing,2,secondary,0.2437791919711941,2,0,1
+frogs,Ecology,4,frogs-A,How does pool count vary with rainfall?,NoOfSites,2,secondary,0.2437791919711941,2,0,0
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,meanmin,2,secondary,-0.2384100247295554,2,0,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,distance,2,secondary,-0.2384100247295554,2,0,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,easting,2,secondary,-0.2384100247295554,2,0,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,NoOfPools,4,supporting,-0.2384100247295554,2,0,0
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,NoOfSites,2,secondary,-0.2384100247295554,2,0,0
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,avrain,4,supporting,-0.2384100247295554,2,0,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,pres.abs,5,outcome,-0.2384100247295554,2,0,0
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,northing,2,secondary,-0.2384100247295554,2,0,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,altitude,5,focal variable,-0.2384100247295554,5,1,1
+frogs,Ecology,4,frogs-B,How does frog presence vary with altitude?,meanmax,2,secondary,-0.2384100247295554,2,0,1
+frozenjuice,Agriculture,4,frozenjuice-A,How does juice price vary with freezing conditions?,fdd,5,focal variable,0.03112648855663306,2,0,0
+frozenjuice,Agriculture,4,frozenjuice-A,How does juice price vary with freezing conditions?,ppi,4,supporting,0.03112648855663306,2,0,1
+frozenjuice,Agriculture,4,frozenjuice-A,How does juice price vary with freezing conditions?,price,5,outcome,0.03112648855663306,5,1,1
+frozenjuice,Agriculture,4,frozenjuice-B,How does juice price vary with producer prices?,fdd,4,supporting,0.9163945211095569,2,0,0
+frozenjuice,Agriculture,4,frozenjuice-B,How does juice price vary with producer prices?,price,5,outcome,0.9163945211095569,5,1,1
+frozenjuice,Agriculture,4,frozenjuice-B,How does juice price vary with producer prices?,ppi,5,focal variable,0.9163945211095569,2,0,1
+geyser,Geology,5,geyser-A,How do eruption durations differ across waiting intervals?,duration,5,outcome,0.8969679468642933,5,1,0
+geyser,Geology,5,geyser-A,How do eruption durations differ across waiting intervals?,waiting,5,focal variable,0.8969679468642933,5,1,0
+geyser,Geology,5,geyser-B,How does waiting time vary with eruption duration?,duration,5,focal variable,0.8969679468642933,5,1,0
+geyser,Geology,5,geyser-B,How does waiting time vary with eruption duration?,waiting,5,outcome,0.8969679468642933,5,1,0
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,pH80,5,outcome,-0.2356850734418359,5,1,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,pH30,4,supporting,-0.2356850734418359,5,1,0
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,c00,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,c30,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,e80,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,c80,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,e30,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,e00,2,secondary,-0.2356850734418359,2,0,1
+gilgais,Soil science,4,gilgais-A,How does deep soil pH compare with surface pH?,pH00,5,focal variable,-0.2356850734418359,5,1,0
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,e00,2,secondary,-0.8509621340777992,2,0,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,pH00,2,secondary,-0.8509621340777992,5,1,0
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,pH30,2,secondary,-0.8509621340777992,5,1,0
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,c00,2,secondary,-0.8509621340777992,2,0,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,e80,5,outcome,-0.8509621340777992,2,0,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,e30,4,supporting,-0.8509621340777992,2,0,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,c80,2,secondary,-0.8509621340777992,2,0,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,pH80,5,focal variable,-0.8509621340777992,5,1,1
+gilgais,Soil science,4,gilgais-B,How does deep conductivity vary with deep pH?,c30,2,secondary,-0.8509621340777992,2,0,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Gdiam04,4,supporting,,2,0,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Wall03,2,secondary,,5,1,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Fate03,2,secondary,,5,1,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Fate04,5,outcome,,5,1,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Wall04,5,focal variable,,5,1,1
+goldenrod,Ecology,2,goldenrod-A,How does gall fate vary with wall thickness in 2004?,Gdiam03,2,secondary,,2,0,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Gdiam04,2,secondary,,2,0,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Wall04,2,secondary,,2,0,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Wall03,4,supporting,,2,1,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Fate04,2,secondary,,5,1,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Gdiam03,5,focal variable,,2,0,1
+goldenrod,Ecology,2,goldenrod-B,How does gall fate vary with diameter in 2003?,Fate03,5,outcome,,5,1,1
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,literacy60,4,supporting,0.19799515157116712,2,0,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,popgrowth,2,secondary,0.19799515157116712,5,1,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,gdp60,2,secondary,0.19799515157116712,2,0,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,oecd,4,supporting,0.19799515157116712,4,0,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,invest,2,secondary,0.19799515157116712,2,0,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,gdpgrowth,5,outcome,0.19799515157116712,5,1,0
+growthdj,Economics,1,growthdj-A,How does growth vary with schooling?,school,5,focal variable,0.19799515157116712,5,1,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,gdpgrowth,5,outcome,0.3505099132272961,5,1,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,popgrowth,4,supporting,0.3505099132272961,5,1,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,school,2,secondary,0.3505099132272961,2,0,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,gdp60,4,supporting,0.3505099132272961,2,0,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,literacy60,2,secondary,0.3505099132272961,2,0,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,invest,5,focal variable,0.3505099132272961,5,1,0
+growthdj,Economics,1,growthdj-B,How does growth vary with investment?,oecd,2,secondary,0.3505099132272961,4,0,0
+grunfeld,Finance,4,grunfeld-A,How does capital stock vary over time?,capital,5,outcome,0.4803138680347036,5,1,1
+grunfeld,Finance,4,grunfeld-A,How does capital stock vary over time?,year,5,focal variable,0.4803138680347036,2,0,0
+grunfeld,Finance,4,grunfeld-A,How does capital stock vary over time?,value,2,secondary,0.4803138680347036,2,0,1
+grunfeld,Finance,4,grunfeld-A,How does capital stock vary over time?,firm,3,group key,0.4803138680347036,2,0,0
+grunfeld,Finance,4,grunfeld-A,How does capital stock vary over time?,invest,2,secondary,0.4803138680347036,2,0,1
+grunfeld,Finance,4,grunfeld-B,How does investment vary with firm value?,year,4,supporting,0.862486682431032,2,0,0
+grunfeld,Finance,4,grunfeld-B,How does investment vary with firm value?,firm,3,group key,0.862486682431032,5,1,0
+grunfeld,Finance,4,grunfeld-B,How does investment vary with firm value?,invest,5,outcome,0.862486682431032,5,1,1
+grunfeld,Finance,4,grunfeld-B,How does investment vary with firm value?,value,5,focal variable,0.862486682431032,5,1,1
+grunfeld,Finance,4,grunfeld-B,How does investment vary with firm value?,capital,4,supporting,0.862486682431032,2,0,1
+heatingoil,Energy,3,heatingoil-A,How does heating oil vary by month?,Year,4,supporting,-0.22468951293998476,2,0,1
+heatingoil,Energy,3,heatingoil-A,How does heating oil vary by month?,Month,5,focal variable,-0.22468951293998476,5,1,0
+heatingoil,Energy,3,heatingoil-A,How does heating oil vary by month?,FuelOil,5,outcome,-0.22468951293998476,5,1,1
+heatingoil,Energy,3,heatingoil-B,How does heating oil vary by year?,FuelOil,5,outcome,-0.6239585227826759,5,1,1
+heatingoil,Energy,3,heatingoil-B,How does heating oil vary by year?,Month,4,supporting,-0.6239585227826759,2,0,0
+heatingoil,Energy,3,heatingoil-B,How does heating oil vary by year?,Year,5,focal variable,-0.6239585227826759,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,CRuns,2,secondary,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,AtBat,2,secondary,0.6509881855734352,2,0,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,Years,2,secondary,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,Hits,2,secondary,0.6509881855734352,2,0,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,Runs,5,outcome,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,Walks,4,supporting,0.6509881855734352,2,0,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,CHits,2,secondary,0.6509881855734352,2,0,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,RBI,2,secondary,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,CAtBat,2,secondary,0.6509881855734352,2,0,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,HmRun,5,focal variable,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-A,How do runs vary with home runs?,CHmRun,2,secondary,0.6509881855734352,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,CHmRun,2,secondary,0.9679388224132528,2,0,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,RBI,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,CRuns,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,Runs,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,Hits,5,outcome,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,CAtBat,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,CHits,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,AtBat,5,focal variable,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,Walks,2,secondary,0.9679388224132528,2,0,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,HmRun,2,secondary,0.9679388224132528,5,1,1
+hitters,Sports,4,hitters-B,How do hits vary with batting opportunities?,Years,4,supporting,0.9679388224132528,2,0,1
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,garage,5,outcome,0.1480362115331272,5,1,0
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,price,2,secondary,0.1480362115331272,2,0,1
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,bedrooms,5,focal variable,0.1480362115331272,5,1,0
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,lotsize,2,secondary,0.1480362115331272,2,0,1
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,bathrooms,2,secondary,0.1480362115331272,2,0,1
+houseprices,Housing,1,houseprices-A,How does garage capacity vary with bedroom count?,stories,4,supporting,0.1480362115331272,2,0,0
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,bathrooms,4,supporting,0.5359560348140028,2,0,1
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,price,5,outcome,0.5359560348140028,5,1,1
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,bedrooms,4,supporting,0.5359560348140028,2,0,0
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,garage,2,secondary,0.5359560348140028,2,0,0
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,lotsize,5,focal variable,0.5359560348140028,5,1,1
+houseprices,Housing,1,houseprices-B,How does property price vary with lot size?,stories,2,secondary,0.5359560348140028,2,0,0
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,prog,5,focal variable,,5,1,0
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,read,4,supporting,,2,0,1
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,schtyp,2,secondary,,4,0,0
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,ses,2,secondary,,4,0,0
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,write,5,outcome,,5,1,1
+hsb2,Education,3,hsb2-A,How does writing performance vary across programs?,math,2,secondary,,2,0,1
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,schtyp,4,supporting,,4,0,0
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,math,5,outcome,,5,1,1
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,ses,5,focal variable,,4,0,0
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,prog,2,secondary,,4,0,0
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,read,2,secondary,,2,0,1
+hsb2,Education,3,hsb2-B,How does math performance vary by socioeconomic status?,write,2,secondary,,2,0,1
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,deaths,2,secondary,0.49154514944142824,2,0,0
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,Year,4,supporting,0.49154514944142824,2,0,1
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,LF.PressureMB,2,secondary,0.49154514944142824,2,0,0
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,LF.times,2,secondary,0.49154514944142824,2,0,1
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,NDAM2014,5,outcome,0.49154514944142824,2,0,0
+hurricnamed,Environment,5,hurricnamed-A,How does damage vary with landfall wind speed?,LF.WindsMPH,5,focal variable,0.49154514944142824,5,1,0
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,LF.PressureMB,5,focal variable,-0.32466237698019457,5,1,0
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,Year,2,secondary,-0.32466237698019457,2,0,1
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,LF.WindsMPH,2,secondary,-0.32466237698019457,2,0,0
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,NDAM2014,2,secondary,-0.32466237698019457,2,0,0
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,LF.times,4,supporting,-0.32466237698019457,2,0,1
+hurricnamed,Environment,5,hurricnamed-B,How do fatalities vary with pressure at landfall?,deaths,5,outcome,-0.32466237698019457,2,0,0
+iris,Botany,4,iris-A,How does petal width vary with petal length?,sepal length (cm),4,supporting,0.9627722945997865,2,0,1
+iris,Botany,4,iris-A,How does petal width vary with petal length?,sepal width (cm),2,secondary,0.9627722945997865,2,0,0
+iris,Botany,4,iris-A,How does petal width vary with petal length?,petal width (cm),5,outcome,0.9627722945997865,5,1,1
+iris,Botany,4,iris-A,How does petal width vary with petal length?,petal length (cm),5,focal variable,0.9627722945997865,5,1,1
+iris,Botany,4,iris-B,How does sepal width vary with sepal length?,sepal length (cm),5,focal variable,-0.11812926214116411,5,1,1
+iris,Botany,4,iris-B,How does sepal width vary with sepal length?,sepal width (cm),5,outcome,-0.11812926214116411,5,1,0
+iris,Botany,4,iris-B,How does sepal width vary with sepal length?,petal width (cm),2,secondary,-0.11812926214116411,2,1,1
+iris,Botany,4,iris-B,How does sepal width vary with sepal length?,petal length (cm),2,secondary,-0.11812926214116411,2,0,1
+journals,Publishing,4,journals-A,How do citations vary with founding year?,subs,2,secondary,-0.3830368175763161,2,0,1
+journals,Publishing,4,journals-A,How do citations vary with founding year?,price,2,secondary,-0.3830368175763161,2,0,0
+journals,Publishing,4,journals-A,How do citations vary with founding year?,pages,4,supporting,-0.3830368175763161,2,0,1
+journals,Publishing,4,journals-A,How do citations vary with founding year?,citations,5,outcome,-0.3830368175763161,5,1,1
+journals,Publishing,4,journals-A,How do citations vary with founding year?,foundingyear,5,focal variable,-0.3830368175763161,5,1,0
+journals,Publishing,4,journals-A,How do citations vary with founding year?,charpp,2,secondary,-0.3830368175763161,2,0,0
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,foundingyear,2,secondary,-0.3119676870246803,2,0,0
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,pages,4,supporting,-0.3119676870246803,2,0,1
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,citations,4,supporting,-0.3119676870246803,2,0,1
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,subs,5,outcome,-0.3119676870246803,5,1,1
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,charpp,2,secondary,-0.3119676870246803,2,0,0
+journals,Publishing,4,journals-B,How do subscriptions vary with journal price?,price,5,focal variable,-0.3119676870246803,5,1,0
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,age,2,secondary,0.8321701118865634,2,0,0
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,sole,4,supporting,0.8321701118865634,2,0,0
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,totelg,5,outcome,0.8321701118865634,2,0,1
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,totemp,5,focal variable,0.8321701118865634,2,0,1
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,prate,2,secondary,0.8321701118865634,2,0,0
+k401k,Finance,2,k401k-A,How does eligible headcount vary with employer size?,mrate,2,secondary,0.8321701118865634,2,0,0
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,totelg,2,secondary,0.27331867554727746,2,0,1
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,sole,2,secondary,0.27331867554727746,2,0,0
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,age,4,supporting,0.27331867554727746,2,0,0
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,mrate,5,focal variable,0.27331867554727746,5,1,0
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,prate,5,outcome,0.27331867554727746,5,1,0
+k401k,Finance,2,k401k-B,How does participation vary with matching rate?,totemp,2,secondary,0.27331867554727746,2,0,1
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,petiole,2,secondary,-0.2094777952208646,2,0,1
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,arch,2,secondary,-0.2094777952208646,2,0,0
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,location,4,supporting,-0.2094777952208646,4,0,0
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,bladewid,5,outcome,-0.2094777952208646,5,1,1
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,latitude,5,focal variable,-0.2094777952208646,5,1,0
+leafshape,Botany,1,leafshape-A,How does blade width vary with latitude?,bladelen,2,secondary,-0.2094777952208646,5,1,1
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,latitude,2,secondary,0.45082366858648887,4,0,0
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,arch,4,supporting,0.45082366858648887,2,0,0
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,petiole,5,outcome,0.45082366858648887,5,1,1
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,bladewid,2,secondary,0.45082366858648887,5,1,1
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,location,2,secondary,0.45082366858648887,4,0,0
+leafshape,Botany,1,leafshape-B,How does petiole length vary with blade length?,bladelen,5,focal variable,0.45082366858648887,5,1,1
+marathon,Sports,3,marathon-A,How does training distance differ by shoe brand?,ShoeBrand,5,focal variable,,5,1,0
+marathon,Sports,3,marathon-A,How does training distance differ by shoe brand?,After2004,4,supporting,,2,0,0
+marathon,Sports,3,marathon-A,How does training distance differ by shoe brand?,PaceMin,2,secondary,,2,0,0
+marathon,Sports,3,marathon-A,How does training distance differ by shoe brand?,Miles,5,outcome,,2,0,0
+marathon,Sports,3,marathon-B,How does pace vary with distance?,ShoeBrand,4,supporting,0.3194313538810176,2,0,0
+marathon,Sports,3,marathon-B,How does pace vary with distance?,After2004,2,secondary,0.3194313538810176,2,0,0
+marathon,Sports,3,marathon-B,How does pace vary with distance?,Miles,5,focal variable,0.3194313538810176,2,0,0
+marathon,Sports,3,marathon-B,How does pace vary with distance?,PaceMin,5,outcome,0.3194313538810176,5,1,0
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,ship_pr,2,secondary,-0.121023965326303,2,0,1
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,stock_photo,4,supporting,-0.121023965326303,2,0,0
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,n_bids,5,outcome,-0.121023965326303,5,1,1
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,seller_rate,4,supporting,-0.121023965326303,2,0,0
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,start_pr,2,secondary,-0.121023965326303,2,0,1
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,duration,5,focal variable,-0.121023965326303,5,1,0
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,total_pr,2,secondary,-0.121023965326303,2,0,1
+mariokart,Retail,1,mariokart-A,How does bid count vary by auction duration?,cond,2,secondary,-0.121023965326303,4,0,0
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,seller_rate,2,secondary,0.07340602991374505,2,0,0
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,n_bids,2,secondary,0.07340602991374505,2,0,1
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,duration,2,secondary,0.07340602991374505,2,0,0
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,start_pr,5,focal variable,0.07340602991374505,5,1,1
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,ship_pr,4,supporting,0.07340602991374505,2,0,1
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,total_pr,5,outcome,0.07340602991374505,2,0,1
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,cond,4,supporting,0.07340602991374505,2,0,0
+mariokart,Retail,1,mariokart-B,How does sale price vary with starting price?,stock_photo,2,secondary,0.07340602991374505,2,0,0
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,model_year,2,secondary,-0.6891955103342365,2,0,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,acceleration,5,outcome,-0.6891955103342365,5,1,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,weight,4,supporting,-0.6891955103342365,2,0,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,horsepower,5,focal variable,-0.6891955103342365,5,1,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,mpg,2,secondary,-0.6891955103342365,2,0,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,cylinders,2,secondary,-0.6891955103342365,2,0,1
+mpg,Automotive,3,mpg-A,How does acceleration vary with horsepower?,displacement,2,secondary,-0.6891955103342365,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,displacement,2,secondary,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,mpg,5,outcome,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,cylinders,2,secondary,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,horsepower,4,supporting,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,acceleration,2,secondary,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,model_year,4,supporting,-0.8322442148315754,2,0,1
+mpg,Automotive,3,mpg-B,How does fuel economy vary with vehicle weight?,weight,5,focal variable,-0.8322442148315754,5,1,1
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,income,5,focal variable,0.558558951233098,5,1,1
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,heating,4,supporting,0.558558951233098,2,0,0
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,year,2,secondary,0.558558951233098,2,0,1
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,consumption,5,outcome,0.558558951233098,5,1,1
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,price,4,supporting,0.558558951233098,2,0,1
+naturalgas,Energy,3,naturalgas-A,How does gas consumption vary with income?,state,3,group key,0.558558951233098,2,0,0
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,state,3,group key,0.11443019328517585,2,0,0
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,heating,5,focal variable,0.11443019328517585,5,1,0
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,year,4,supporting,0.11443019328517585,2,0,1
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,income,2,secondary,0.11443019328517585,2,0,1
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,consumption,5,outcome,0.11443019328517585,5,1,1
+naturalgas,Energy,3,naturalgas-B,How does consumption vary with heating demand?,price,2,secondary,0.11443019328517585,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,prerpi,2,secondary,0.15659110764256964,2,0,0
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,postrpi,1,restricted,0.15659110764256964,2,0,0
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,year,4,supporting,0.15659110764256964,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,wins,5,outcome,0.15659110764256964,5,1,0
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,conference,2,secondary,0.15659110764256964,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-A,How do wins vary with coaching experience?,coachexper,5,focal variable,0.15659110764256964,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,prerpi,5,focal variable,0.5676695233018147,2,0,0
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,postrpi,5,outcome,0.5676695233018147,2,0,0
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,year,2,secondary,0.5676695233018147,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,coachexper,2,secondary,0.5676695233018147,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,conference,4,supporting,0.5676695233018147,2,0,1
+ncaa_rpi,Sports,5,ncaa_rpi-B,How does postseason rank vary with preseason rank?,wins,1,restricted,0.5676695233018147,2,0,0
+openness,Economics,3,openness-A,How does inflation vary with trade openness?,inf,5,outcome,-0.21276784131575738,5,1,0
+openness,Economics,3,openness-A,How does inflation vary with trade openness?,pcinc,4,supporting,-0.21276784131575738,2,0,0
+openness,Economics,3,openness-A,How does inflation vary with trade openness?,land,2,secondary,-0.21276784131575738,2,0,0
+openness,Economics,3,openness-A,How does inflation vary with trade openness?,open,5,focal variable,-0.21276784131575738,5,1,0
+openness,Economics,3,openness-A,How does inflation vary with trade openness?,oil,2,secondary,-0.21276784131575738,2,0,0
+openness,Economics,3,openness-B,How does openness vary with land area?,land,5,focal variable,-0.3082560523289466,5,1,0
+openness,Economics,3,openness-B,How does openness vary with land area?,inf,2,secondary,-0.3082560523289466,2,0,0
+openness,Economics,3,openness-B,How does openness vary with land area?,oil,4,supporting,-0.3082560523289466,2,0,0
+openness,Economics,3,openness-B,How does openness vary with land area?,open,5,outcome,-0.3082560523289466,5,1,0
+openness,Economics,3,openness-B,How does openness vary with land area?,pcinc,2,secondary,-0.3082560523289466,2,0,0
+oscars,Film,2,oscars-A,How does recipient age differ by award?,award,5,focal variable,,5,1,1
+oscars,Film,2,oscars-A,How does recipient age differ by award?,oscar_yr,4,supporting,,2,0,0
+oscars,Film,2,oscars-A,How does recipient age differ by award?,age,5,outcome,,5,1,0
+oscars,Film,2,oscars-B,How does recipient age vary by award year?,oscar_yr,5,focal variable,0.16035013146130841,2,0,0
+oscars,Film,2,oscars-B,How does recipient age vary by award year?,award,4,supporting,0.16035013146130841,5,1,1
+oscars,Film,2,oscars-B,How does recipient age vary by award year?,age,5,outcome,0.16035013146130841,5,1,0
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,year,4,supporting,0.5473230979129265,2,0,1
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,rdexp,5,focal variable,0.5473230979129265,2,0,0
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,fi,3,group key,0.5473230979129265,2,0,1
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,sector,4,supporting,0.5473230979129265,2,0,1
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,patent,5,outcome,0.5473230979129265,5,1,0
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,spil,2,secondary,0.5473230979129265,2,0,1
+patentsrd,Innovation,5,patentsrd-A,How do patent counts vary with research spending?,geo,2,secondary,0.5473230979129265,2,0,1
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,rdexp,2,secondary,0.1687682416370213,2,0,0
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,sector,4,supporting,0.1687682416370213,2,0,1
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,geo,4,supporting,0.1687682416370213,2,0,1
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,patent,5,outcome,0.1687682416370213,5,1,0
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,fi,3,group key,0.1687682416370213,2,0,1
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,year,2,secondary,0.1687682416370213,2,0,1
+patentsrd,Innovation,5,patentsrd-B,How do patent counts vary with spillovers?,spil,5,focal variable,0.1687682416370213,5,1,1
+penguins,Zoology,2,penguins-A,How does body mass vary with flipper length?,flipper_length_mm,5,focal variable,0.8712017673060117,5,1,1
+penguins,Zoology,2,penguins-A,How does body mass vary with flipper length?,bill_length_mm,4,supporting,0.8712017673060117,5,1,1
+penguins,Zoology,2,penguins-A,How does body mass vary with flipper length?,body_mass_g,5,outcome,0.8712017673060117,5,1,1
+penguins,Zoology,2,penguins-A,How does body mass vary with flipper length?,bill_depth_mm,2,secondary,0.8712017673060117,2,0,0
+penguins,Zoology,2,penguins-B,How does bill depth vary with bill length?,body_mass_g,2,secondary,-0.23505287035553268,2,0,1
+penguins,Zoology,2,penguins-B,How does bill depth vary with bill length?,bill_depth_mm,5,outcome,-0.23505287035553268,5,1,0
+penguins,Zoology,2,penguins-B,How does bill depth vary with bill length?,bill_length_mm,5,focal variable,-0.23505287035553268,5,1,1
+penguins,Zoology,2,penguins-B,How does bill depth vary with bill length?,flipper_length_mm,2,secondary,-0.23505287035553268,2,1,1
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Diam97,5,outcome,-0.10073936111526254,2,0,0
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Deer95,4,supporting,-0.10073936111526254,2,0,0
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Fert,2,secondary,-0.10073936111526254,2,0,0
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Spacing,5,focal variable,-0.10073936111526254,5,1,0
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Hgt90,2,secondary,-0.10073936111526254,2,0,0
+pines,Botany,4,pines-A,How does trunk diameter vary with spacing?,Hgt97,2,secondary,-0.10073936111526254,2,0,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Fert,5,focal variable,-0.2369973972134368,5,1,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Diam97,2,secondary,-0.2369973972134368,2,0,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Hgt97,5,outcome,-0.2369973972134368,2,0,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Hgt90,4,supporting,-0.2369973972134368,2,0,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Deer95,2,secondary,-0.2369973972134368,2,0,0
+pines,Botany,4,pines-B,How does pine height vary by fertilizer treatment?,Spacing,4,supporting,-0.2369973972134368,2,0,0
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,seats,2,secondary,0.07606808539598763,4,0,0
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,type,2,secondary,0.07606808539598763,4,0,1
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,engines,5,outcome,0.07606808539598763,5,1,0
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,engine,4,supporting,0.07606808539598763,5,1,1
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,year,5,focal variable,0.07606808539598763,5,1,1
+planes,Transport,2,planes-A,How does engine count vary by aircraft year?,manufacturer,2,secondary,0.07606808539598763,4,0,1
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,year,2,secondary,,2,0,1
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,engines,2,secondary,,4,0,0
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,engine,2,secondary,,4,0,1
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,manufacturer,5,focal variable,,5,1,1
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,seats,5,outcome,,4,0,0
+planes,Transport,2,planes-B,How does seating capacity vary by manufacturer?,type,4,supporting,,4,0,1
+planets,Astronomy,2,planets-A,How does orbital period vary with planet mass?,orbital_period,5,outcome,0.17572617216566125,5,1,0
+planets,Astronomy,2,planets-A,How does orbital period vary with planet mass?,year,2,secondary,0.17572617216566125,2,0,0
+planets,Astronomy,2,planets-A,How does orbital period vary with planet mass?,number,2,secondary,0.17572617216566125,2,0,0
+planets,Astronomy,2,planets-A,How does orbital period vary with planet mass?,distance,4,supporting,0.17572617216566125,2,0,0
+planets,Astronomy,2,planets-A,How does orbital period vary with planet mass?,mass,5,focal variable,0.17572617216566125,5,1,0
+planets,Astronomy,2,planets-B,How does discovery distance vary by year?,number,4,supporting,0.19385333798531,2,0,0
+planets,Astronomy,2,planets-B,How does discovery distance vary by year?,distance,5,outcome,0.19385333798531,5,1,0
+planets,Astronomy,2,planets-B,How does discovery distance vary by year?,year,5,focal variable,0.19385333798531,5,1,0
+planets,Astronomy,2,planets-B,How does discovery distance vary by year?,orbital_period,2,secondary,0.19385333798531,2,0,0
+planets,Astronomy,2,planets-B,How does discovery distance vary by year?,mass,2,secondary,0.19385333798531,2,0,0
+possum,Zoology,3,possum-A,How does tail length vary across sites?,totlngth,4,supporting,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,hdlngth,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,taill,5,outcome,0.3720650567394285,5,1,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,age,2,secondary,0.3720650567394285,2,0,0
+possum,Zoology,3,possum-A,How does tail length vary across sites?,chest,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,earconch,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,belly,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,eye,2,secondary,0.3720650567394285,2,0,0
+possum,Zoology,3,possum-A,How does tail length vary across sites?,site,5,focal variable,0.3720650567394285,5,1,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,skullw,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-A,How does tail length vary across sites?,footlgth,2,secondary,0.3720650567394285,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,taill,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,totlngth,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,footlgth,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,eye,2,secondary,0.28556311194432343,2,0,0
+possum,Zoology,3,possum-B,How does skull width vary with age?,hdlngth,4,supporting,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,belly,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,site,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,earconch,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,chest,2,secondary,0.28556311194432343,2,0,1
+possum,Zoology,3,possum-B,How does skull width vary with age?,age,5,focal variable,0.28556311194432343,5,1,0
+possum,Zoology,3,possum-B,How does skull width vary with age?,skullw,5,outcome,0.28556311194432343,5,1,1
+prestige,Employment,1,prestige-A,How does occupational prestige vary with income?,income,5,focal variable,0.714905660369107,5,1,1
+prestige,Employment,1,prestige-A,How does occupational prestige vary with income?,education,4,supporting,0.714905660369107,2,0,1
+prestige,Employment,1,prestige-A,How does occupational prestige vary with income?,women,2,secondary,0.714905660369107,2,0,0
+prestige,Employment,1,prestige-A,How does occupational prestige vary with income?,prestige,5,outcome,0.714905660369107,5,1,1
+prestige,Employment,1,prestige-B,How does educational attainment vary with the share of women?,income,2,secondary,0.06185286126076926,2,0,1
+prestige,Employment,1,prestige-B,How does educational attainment vary with the share of women?,women,5,focal variable,0.06185286126076926,5,1,0
+prestige,Employment,1,prestige-B,How does educational attainment vary with the share of women?,prestige,2,secondary,0.06185286126076926,2,0,1
+prestige,Employment,1,prestige-B,How does educational attainment vary with the share of women?,education,5,outcome,0.06185286126076926,5,1,1
+produc,Economics,4,produc-A,How does output vary with highway capital?,state,3,group key,0.9696782286034386,4,0,0
+produc,Economics,4,produc-A,How does output vary with highway capital?,year,4,supporting,0.9696782286034386,2,0,0
+produc,Economics,4,produc-A,How does output vary with highway capital?,unemp,2,secondary,0.9696782286034386,2,0,0
+produc,Economics,4,produc-A,How does output vary with highway capital?,hwy,5,focal variable,0.9696782286034386,5,1,1
+produc,Economics,4,produc-A,How does output vary with highway capital?,emp,4,supporting,0.9696782286034386,2,0,1
+produc,Economics,4,produc-A,How does output vary with highway capital?,gsp,5,outcome,0.9696782286034386,2,0,1
+produc,Economics,4,produc-A,How does output vary with highway capital?,region,2,secondary,0.9696782286034386,2,0,0
+produc,Economics,4,produc-B,How does unemployment vary by region?,region,5,focal variable,0.08339847115978039,5,1,0
+produc,Economics,4,produc-B,How does unemployment vary by region?,state,3,group key,0.08339847115978039,4,0,0
+produc,Economics,4,produc-B,How does unemployment vary by region?,gsp,2,secondary,0.08339847115978039,2,0,1
+produc,Economics,4,produc-B,How does unemployment vary by region?,year,4,supporting,0.08339847115978039,2,0,0
+produc,Economics,4,produc-B,How does unemployment vary by region?,hwy,2,secondary,0.08339847115978039,2,0,1
+produc,Economics,4,produc-B,How does unemployment vary by region?,unemp,5,outcome,0.08339847115978039,5,1,0
+produc,Economics,4,produc-B,How does unemployment vary by region?,emp,2,secondary,0.08339847115978039,2,0,1
+quakes,Geology,1,quakes-A,How does magnitude vary with depth?,mag,5,outcome,-0.25197084750773296,5,1,1
+quakes,Geology,1,quakes-A,How does magnitude vary with depth?,long,4,supporting,-0.25197084750773296,4,0,0
+quakes,Geology,1,quakes-A,How does magnitude vary with depth?,depth,5,focal variable,-0.25197084750773296,5,1,0
+quakes,Geology,1,quakes-A,How does magnitude vary with depth?,stations,2,secondary,-0.25197084750773296,2,0,1
+quakes,Geology,1,quakes-A,How does magnitude vary with depth?,lat,4,supporting,-0.25197084750773296,4,0,0
+quakes,Geology,1,quakes-B,How does station count vary with magnitude?,lat,2,secondary,0.8551230746070595,4,0,0
+quakes,Geology,1,quakes-B,How does station count vary with magnitude?,stations,5,outcome,0.8551230746070595,5,1,1
+quakes,Geology,1,quakes-B,How does station count vary with magnitude?,long,2,secondary,0.8551230746070595,4,0,0
+quakes,Geology,1,quakes-B,How does station count vary with magnitude?,mag,5,focal variable,0.8551230746070595,5,1,1
+quakes,Geology,1,quakes-B,How does station count vary with magnitude?,depth,4,supporting,0.8551230746070595,4,0,0
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,income,2,secondary,0.47380135836996096,2,0,0
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,costH,2,secondary,0.47380135836996096,2,0,1
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,costC,4,supporting,0.47380135836996096,2,0,1
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,quality,5,focal variable,0.47380135836996096,5,1,0
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,trips,5,outcome,0.47380135836996096,5,1,0
+recreationdemand,Economics,1,recreationdemand-A,How does trip frequency vary with site quality?,costS,4,supporting,0.47380135836996096,2,0,1
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,income,5,focal variable,-0.03752771838385431,5,1,0
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,quality,4,supporting,-0.03752771838385431,2,0,0
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,costC,4,supporting,-0.03752771838385431,2,0,1
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,costH,2,secondary,-0.03752771838385431,2,0,1
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,trips,5,outcome,-0.03752771838385431,5,1,0
+recreationdemand,Economics,1,recreationdemand-B,How does trip frequency vary with income?,costS,2,secondary,-0.03752771838385431,2,0,1
+salaries,Employment,1,salaries-A,How does service length vary with time since PhD?,yrs.since.phd,5,focal variable,0.908133662599007,5,1,1
+salaries,Employment,1,salaries-A,How does service length vary with time since PhD?,salary,2,secondary,0.908133662599007,2,0,0
+salaries,Employment,1,salaries-A,How does service length vary with time since PhD?,yrs.service,5,outcome,0.908133662599007,5,1,1
+salaries,Employment,1,salaries-B,How does salary vary with years of service?,yrs.since.phd,4,supporting,0.32425013980829065,2,0,1
+salaries,Employment,1,salaries-B,How does salary vary with years of service?,yrs.service,5,focal variable,0.32425013980829065,5,1,1
+salaries,Employment,1,salaries-B,How does salary vary with years of service?,salary,5,outcome,0.32425013980829065,5,1,0
+satgpa,Education,5,satgpa-A,How does first-year GPA vary with math scores?,sat_m,5,focal variable,0.3871177620673287,2,0,1
+satgpa,Education,5,satgpa-A,How does first-year GPA vary with math scores?,fy_gpa,5,outcome,0.3871177620673287,5,1,0
+satgpa,Education,5,satgpa-A,How does first-year GPA vary with math scores?,hs_gpa,2,secondary,0.3871177620673287,5,1,0
+satgpa,Education,5,satgpa-A,How does first-year GPA vary with math scores?,sat_v,4,supporting,0.3871177620673287,2,0,1
+satgpa,Education,5,satgpa-B,How does first-year GPA vary with high school GPA?,sat_v,4,supporting,0.543353479350312,2,0,1
+satgpa,Education,5,satgpa-B,How does first-year GPA vary with high school GPA?,hs_gpa,5,focal variable,0.543353479350312,5,1,0
+satgpa,Education,5,satgpa-B,How does first-year GPA vary with high school GPA?,sat_m,2,secondary,0.543353479350312,2,0,1
+satgpa,Education,5,satgpa-B,How does first-year GPA vary with high school GPA?,fy_gpa,5,outcome,0.543353479350312,5,1,0
+saving,Economics,3,saving-A,How does saving vary with income?,inc,5,focal variable,0.24925321409080137,5,1,1
+saving,Economics,3,saving-A,How does saving vary with income?,age,4,supporting,0.24925321409080137,2,0,0
+saving,Economics,3,saving-A,How does saving vary with income?,size,4,supporting,0.24925321409080137,2,0,0
+saving,Economics,3,saving-A,How does saving vary with income?,cons,1,restricted,0.24925321409080137,2,0,1
+saving,Economics,3,saving-A,How does saving vary with income?,sav,5,outcome,0.24925321409080137,5,1,0
+saving,Economics,3,saving-A,How does saving vary with income?,educ,2,secondary,0.24925321409080137,2,0,0
+saving,Economics,3,saving-B,How does consumption vary by household size?,age,4,supporting,-0.10648021144151366,2,0,0
+saving,Economics,3,saving-B,How does consumption vary by household size?,sav,1,restricted,-0.10648021144151366,2,0,0
+saving,Economics,3,saving-B,How does consumption vary by household size?,educ,4,supporting,-0.10648021144151366,2,0,0
+saving,Economics,3,saving-B,How does consumption vary by household size?,size,5,focal variable,-0.10648021144151366,5,1,0
+saving,Economics,3,saving-B,How does consumption vary by household size?,cons,5,outcome,-0.10648021144151366,5,1,1
+saving,Economics,3,saving-B,How does consumption vary by household size?,inc,1,restricted,-0.10648021144151366,2,0,1
+seals,Geography,4,seals-A,How does latitudinal movement vary with longitude?,long,5,focal variable,0.3860232799432932,5,1,0
+seals,Geography,4,seals-A,How does latitudinal movement vary with longitude?,lat,4,supporting,0.3860232799432932,5,1,1
+seals,Geography,4,seals-A,How does latitudinal movement vary with longitude?,delta_lat,5,outcome,0.3860232799432932,5,1,1
+seals,Geography,4,seals-A,How does latitudinal movement vary with longitude?,delta_long,2,secondary,0.3860232799432932,5,1,1
+seals,Geography,4,seals-B,How does longitudinal movement vary with latitude?,delta_lat,2,secondary,0.8949615476188706,5,1,1
+seals,Geography,4,seals-B,How does longitudinal movement vary with latitude?,delta_long,5,outcome,0.8949615476188706,5,1,1
+seals,Geography,4,seals-B,How does longitudinal movement vary with latitude?,lat,5,focal variable,0.8949615476188706,5,1,1
+seals,Geography,4,seals-B,How does longitudinal movement vary with latitude?,long,4,supporting,0.8949615476188706,5,1,0
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,DriversKilled,2,secondary,0.38390037537848803,2,0,1
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,front,2,secondary,0.38390037537848803,2,0,1
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,drivers,2,secondary,0.38390037537848803,2,0,1
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,VanKilled,2,secondary,0.38390037537848803,2,0,0
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,rear,2,secondary,0.38390037537848803,2,0,1
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,kms,5,outcome,0.38390037537848803,2,0,0
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,PetrolPrice,5,focal variable,0.38390037537848803,5,1,0
+seatbelts,Transport,2,seatbelts-A,How does travel volume vary with petrol prices?,law,4,supporting,0.38390037537848803,2,0,0
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,VanKilled,2,secondary,-0.32850510275265904,2,0,0
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,DriversKilled,5,outcome,-0.32850510275265904,5,1,1
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,law,5,focal variable,-0.32850510275265904,5,1,0
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,rear,2,secondary,-0.32850510275265904,4,0,1
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,kms,4,supporting,-0.32850510275265904,2,0,0
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,PetrolPrice,2,secondary,-0.32850510275265904,2,0,0
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,drivers,2,secondary,-0.32850510275265904,5,1,1
+seatbelts,Transport,2,seatbelts-B,How do driver fatalities differ by law period?,front,2,secondary,-0.32850510275265904,2,0,1
+sitka,Botany,3,sitka-A,How does tree size vary across treatments?,size,5,outcome,,5,1,1
+sitka,Botany,3,sitka-A,How does tree size vary across treatments?,tree,3,group key,,5,1,0
+sitka,Botany,3,sitka-A,How does tree size vary across treatments?,Time,4,supporting,,2,0,1
+sitka,Botany,3,sitka-A,How does tree size vary across treatments?,treat,5,focal variable,,5,1,0
+sitka,Botany,3,sitka-B,How does tree size vary over time?,tree,3,group key,0.5973138527219999,5,1,0
+sitka,Botany,3,sitka-B,How does tree size vary over time?,Time,5,focal variable,0.5973138527219999,5,1,1
+sitka,Botany,3,sitka-B,How does tree size vary over time?,treat,4,supporting,0.5973138527219999,4,0,0
+sitka,Botany,3,sitka-B,How does tree size vary over time?,size,5,outcome,0.5973138527219999,5,1,1
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Lag3,4,supporting,-0.0261550454324453,2,0,1
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Lag2,4,supporting,-0.0261550454324453,2,0,1
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Year,2,secondary,-0.0261550454324453,2,0,0
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Today,5,outcome,-0.0261550454324453,2,0,1
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Volume,2,secondary,-0.0261550454324453,2,0,0
+smarket,Finance,5,smarket-A,How do daily returns vary with previous returns?,Lag1,5,focal variable,-0.0261550454324453,2,0,1
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Lag3,2,secondary,0.5390064661397258,2,0,1
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Year,5,focal variable,0.5390064661397258,5,1,0
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Volume,5,outcome,0.5390064661397258,5,1,0
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Lag2,2,secondary,0.5390064661397258,2,0,1
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Today,2,secondary,0.5390064661397258,2,0,1
+smarket,Finance,5,smarket-B,How does trading volume vary by year?,Lag1,4,supporting,0.5390064661397258,2,0,1
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,Exposure,5,focal variable,0.7255178754772076,5,1,1
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,N,3,reference,0.7255178754772076,2,0,0
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,Species,4,supporting,0.7255178754772076,2,0,0
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,Temp,2,secondary,0.7255178754772076,2,0,0
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,Deaths,5,outcome,0.7255178754772076,5,1,1
+snails,Zoology,4,snails-A,How do death counts vary with exposure duration?,Rel.Hum,2,secondary,0.7255178754772076,2,0,0
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,Temp,4,supporting,-0.29551815172517054,2,0,0
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,Deaths,5,outcome,-0.29551815172517054,5,1,1
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,Exposure,2,secondary,-0.29551815172517054,2,0,1
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,Rel.Hum,5,focal variable,-0.29551815172517054,5,1,0
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,N,3,reference,-0.29551815172517054,2,0,0
+snails,Zoology,4,snails-B,How do death counts vary with humidity?,Species,2,secondary,-0.29551815172517054,2,0,0
+snowfall,Environment,4,snowfall-A,How does annual snowfall vary by starting year?,year_start,5,focal variable,0.28668925705318565,5,1,0
+snowfall,Environment,4,snowfall-A,How does annual snowfall vary by starting year?,total_snow,5,outcome,0.28668925705318565,5,1,0
+snowfall,Environment,4,snowfall-B,Which starting years correspond to high snowfall totals?,year_start,5,outcome,0.28668925705318565,5,1,0
+snowfall,Environment,4,snowfall-B,Which starting years correspond to high snowfall totals?,total_snow,5,focal variable,0.28668925705318565,5,1,0
+spam7,Computing,5,spam7-A,How does spam status vary with dollar signs?,yesno,5,outcome,,2,0,1
+spam7,Computing,5,spam7-A,How does spam status vary with dollar signs?,dollar,5,focal variable,,5,1,1
+spam7,Computing,5,spam7-A,How does spam status vary with dollar signs?,crl.tot,2,secondary,,2,0,1
+spam7,Computing,5,spam7-A,How does spam status vary with dollar signs?,money,4,supporting,,2,0,1
+spam7,Computing,5,spam7-A,How does spam status vary with dollar signs?,bang,2,secondary,,2,0,1
+spam7,Computing,5,spam7-B,How does spam status vary with capital runs?,bang,4,supporting,,2,0,1
+spam7,Computing,5,spam7-B,How does spam status vary with capital runs?,money,2,secondary,,2,0,1
+spam7,Computing,5,spam7-B,How does spam status vary with capital runs?,dollar,2,secondary,,2,0,1
+spam7,Computing,5,spam7-B,How does spam status vary with capital runs?,yesno,5,outcome,,2,0,1
+spam7,Computing,5,spam7-B,How does spam status vary with capital runs?,crl.tot,5,focal variable,,2,0,1
+taxis,Transport,2,taxis-A,How do fares vary with distance?,tolls,4,supporting,0.9696343100869764,2,0,0
+taxis,Transport,2,taxis-A,How do fares vary with distance?,total,2,secondary,0.9696343100869764,2,0,1
+taxis,Transport,2,taxis-A,How do fares vary with distance?,tip,2,secondary,0.9696343100869764,2,0,1
+taxis,Transport,2,taxis-A,How do fares vary with distance?,distance,5,focal variable,0.9696343100869764,5,1,1
+taxis,Transport,2,taxis-A,How do fares vary with distance?,passengers,4,supporting,0.9696343100869764,2,0,0
+taxis,Transport,2,taxis-A,How do fares vary with distance?,fare,5,outcome,0.9696343100869764,5,1,1
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,passengers,5,focal variable,-0.027189801332924642,5,1,0
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,distance,2,secondary,-0.027189801332924642,2,0,1
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,tip,5,outcome,-0.027189801332924642,5,1,1
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,fare,4,supporting,-0.027189801332924642,2,0,1
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,total,2,secondary,-0.027189801332924642,2,0,1
+taxis,Transport,2,taxis-B,How do tips vary with passenger count?,tolls,2,secondary,-0.027189801332924642,2,0,0
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,students,5,outcome,0.9720561265824577,2,0,1
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,allstudents,5,focal variable,0.9720561265824577,2,0,1
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,division,4,supporting,0.9720561265824577,4,0,1
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,tenure,4,supporting,0.9720561265824577,2,0,1
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,eval,2,secondary,0.9720561265824577,2,0,0
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,credits,2,secondary,0.9720561265824577,2,0,1
+teachingratings,Education,2,teachingratings-A,How does participation vary with class size?,prof,3,group key,0.9720561265824577,2,0,0
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,eval,5,outcome,,5,1,0
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,credits,4,supporting,,4,0,1
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,tenure,2,secondary,,4,0,1
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,division,5,focal variable,,5,1,1
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,students,4,supporting,,2,0,1
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,prof,3,group key,,2,0,0
+teachingratings,Education,2,teachingratings-B,How do evaluations differ by course division?,allstudents,2,secondary,,2,0,1
+tips,Hospitality,2,tips-A,How do tips vary with the bill amount?,total_bill,5,focal variable,0.6743423699787559,5,1,1
+tips,Hospitality,2,tips-A,How do tips vary with the bill amount?,tip,5,outcome,0.6743423699787559,5,1,1
+tips,Hospitality,2,tips-A,How do tips vary with the bill amount?,size,4,supporting,0.6743423699787559,2,0,1
+tips,Hospitality,2,tips-B,How does bill size vary with party size?,tip,2,secondary,0.596918672862193,2,0,1
+tips,Hospitality,2,tips-B,How does bill size vary with party size?,total_bill,5,outcome,0.596918672862193,5,1,1
+tips,Hospitality,2,tips-B,How does bill size vary with party size?,size,5,focal variable,0.596918672862193,5,1,1
+traffic,Transport,3,traffic-A,How do accident counts differ by speed limit status?,year,4,supporting,,2,0,0
+traffic,Transport,3,traffic-A,How do accident counts differ by speed limit status?,y,5,outcome,,2,0,0
+traffic,Transport,3,traffic-A,How do accident counts differ by speed limit status?,day,4,supporting,,2,0,0
+traffic,Transport,3,traffic-A,How do accident counts differ by speed limit status?,limit,5,focal variable,,5,1,0
+traffic,Transport,3,traffic-B,How do accident counts vary across days?,year,4,supporting,0.16985162027953615,2,0,0
+traffic,Transport,3,traffic-B,How do accident counts vary across days?,day,5,focal variable,0.16985162027953615,5,1,0
+traffic,Transport,3,traffic-B,How do accident counts vary across days?,y,5,outcome,0.16985162027953615,2,0,0
+traffic,Transport,3,traffic-B,How do accident counts vary across days?,limit,2,secondary,0.16985162027953615,4,0,0
+train,Transport,3,train-A,How does train choice vary with service changes?,comfort2,4,supporting,,2,0,0
+train,Transport,3,train-A,How does train choice vary with service changes?,id,3,group key,,2,0,0
+train,Transport,3,train-A,How does train choice vary with service changes?,change1,5,focal variable,,5,1,1
+train,Transport,3,train-A,How does train choice vary with service changes?,time1,2,secondary,,2,0,1
+train,Transport,3,train-A,How does train choice vary with service changes?,time2,2,secondary,,2,0,1
+train,Transport,3,train-A,How does train choice vary with service changes?,price2,2,secondary,,2,0,1
+train,Transport,3,train-A,How does train choice vary with service changes?,price1,2,secondary,,2,0,1
+train,Transport,3,train-A,How does train choice vary with service changes?,comfort1,4,supporting,,2,0,0
+train,Transport,3,train-A,How does train choice vary with service changes?,change2,4,supporting,,5,1,1
+train,Transport,3,train-A,How does train choice vary with service changes?,choice,5,outcome,,5,1,0
+train,Transport,3,train-B,How does train choice vary with ticket prices?,choice,5,outcome,,5,1,0
+train,Transport,3,train-B,How does train choice vary with ticket prices?,price1,5,focal variable,,5,1,1
+train,Transport,3,train-B,How does train choice vary with ticket prices?,change2,2,secondary,,2,0,1
+train,Transport,3,train-B,How does train choice vary with ticket prices?,comfort1,2,secondary,,2,0,0
+train,Transport,3,train-B,How does train choice vary with ticket prices?,time1,4,supporting,,2,0,1
+train,Transport,3,train-B,How does train choice vary with ticket prices?,id,3,group key,,2,0,0
+train,Transport,3,train-B,How does train choice vary with ticket prices?,price2,4,supporting,,5,1,1
+train,Transport,3,train-B,How does train choice vary with ticket prices?,comfort2,2,secondary,,2,0,0
+train,Transport,3,train-B,How does train choice vary with ticket prices?,time2,4,supporting,,2,0,1
+train,Transport,3,train-B,How does train choice vary with ticket prices?,change1,2,secondary,,2,0,1
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,mode,4,supporting,,5,1,0
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,choice,5,outcome,,5,1,0
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,wait,2,secondary,,2,0,1
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,income,5,focal variable,,5,1,0
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,travel,2,secondary,,5,1,0
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,size,4,supporting,,2,0,0
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,vcost,2,secondary,,2,0,1
+travelmode,Transport,1,travelmode-A,How does travel mode choice vary with income?,individual,3,group key,,2,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,individual,3,group key,,2,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,travel,4,supporting,,2,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,wait,5,focal variable,,5,1,1
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,income,2,secondary,,2,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,vcost,4,supporting,,2,0,1
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,mode,4,supporting,,4,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,choice,5,outcome,,4,0,0
+travelmode,Transport,1,travelmode-B,How does selection vary with waiting time?,size,2,secondary,,2,0,0
+un,Demography,4,un-A,How does infant mortality vary with GDP per person?,fertility,2,secondary,-0.5153846953199008,2,0,0
+un,Demography,4,un-A,How does infant mortality vary with GDP per person?,ppgdp,5,focal variable,-0.5153846953199008,5,1,0
+un,Demography,4,un-A,How does infant mortality vary with GDP per person?,infantMortality,5,outcome,-0.5153846953199008,5,1,0
+un,Demography,4,un-A,How does infant mortality vary with GDP per person?,pctUrban,2,secondary,-0.5153846953199008,2,0,0
+un,Demography,4,un-A,How does infant mortality vary with GDP per person?,region,4,supporting,-0.5153846953199008,4,0,0
+un,Demography,4,un-B,How does fertility vary with urbanization?,ppgdp,2,secondary,-0.5429846542246953,2,0,0
+un,Demography,4,un-B,How does fertility vary with urbanization?,infantMortality,2,secondary,-0.5429846542246953,2,0,0
+un,Demography,4,un-B,How does fertility vary with urbanization?,region,4,supporting,-0.5429846542246953,2,0,0
+un,Demography,4,un-B,How does fertility vary with urbanization?,pctUrban,5,focal variable,-0.5429846542246953,5,1,0
+un,Demography,4,un-B,How does fertility vary with urbanization?,fertility,5,outcome,-0.5429846542246953,5,1,0
+unempl,Employment,1,unempl-A,How does unemployment differ by data series flag?,year,4,supporting,-0.32293963444891793,2,0,1
+unempl,Employment,1,unempl-A,How does unemployment differ by data series flag?,us_data,5,focal variable,-0.32293963444891793,5,1,1
+unempl,Employment,1,unempl-A,How does unemployment differ by data series flag?,unemp,5,outcome,-0.32293963444891793,5,1,0
+unempl,Employment,1,unempl-B,How does unemployment vary over time?,unemp,5,outcome,-0.12960664871977198,5,1,0
+unempl,Employment,1,unempl-B,How does unemployment vary over time?,us_data,4,supporting,-0.12960664871977198,2,0,1
+unempl,Employment,1,unempl-B,How does unemployment vary over time?,year,5,focal variable,-0.12960664871977198,2,0,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,price,4,supporting,0.9263268810434463,2,0,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,firm,3,group key,0.9263268810434463,2,0,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,cost,5,outcome,0.9263268810434463,5,1,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,output,5,focal variable,0.9263268810434463,5,1,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,year,2,secondary,0.9263268810434463,2,0,1
+usairlines,Transport,1,usairlines-A,How do costs vary with airline output?,load,4,supporting,0.9263268810434463,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,price,2,secondary,0.6001490901317992,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,year,5,focal variable,0.6001490901317992,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,output,2,secondary,0.6001490901317992,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,firm,3,group key,0.6001490901317992,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,cost,2,secondary,0.6001490901317992,2,0,1
+usairlines,Transport,1,usairlines-B,How does load vary over time?,load,5,outcome,0.6001490901317992,5,1,1
+vote1,Politics,3,vote1-A,How does vote share vary with candidate spending?,democA,2,secondary,0.39514519822190625,2,0,0
+vote1,Politics,3,vote1-A,How does vote share vary with candidate spending?,expendB,4,supporting,0.39514519822190625,2,0,0
+vote1,Politics,3,vote1-A,How does vote share vary with candidate spending?,prtystrA,2,secondary,0.39514519822190625,2,0,0
+vote1,Politics,3,vote1-A,How does vote share vary with candidate spending?,voteA,5,outcome,0.39514519822190625,5,1,0
+vote1,Politics,3,vote1-A,How does vote share vary with candidate spending?,expendA,5,focal variable,0.39514519822190625,2,0,0
+vote1,Politics,3,vote1-B,How does vote share vary with party strength?,expendA,2,secondary,0.34580939041077563,2,0,0
+vote1,Politics,3,vote1-B,How does vote share vary with party strength?,prtystrA,5,focal variable,0.34580939041077563,2,0,0
+vote1,Politics,3,vote1-B,How does vote share vary with party strength?,voteA,5,outcome,0.34580939041077563,5,1,0
+vote1,Politics,3,vote1-B,How does vote share vary with party strength?,democA,4,supporting,0.34580939041077563,2,0,0
+vote1,Politics,3,vote1-B,How does vote share vary with party strength?,expendB,2,secondary,0.34580939041077563,2,0,0
+walkthedogs,Activity,5,walkthedogs-A,How does step count vary with weather?,Weather,5,focal variable,,5,1,1
+walkthedogs,Activity,5,walkthedogs-A,How does step count vary with weather?,Walk,2,secondary,,2,0,1
+walkthedogs,Activity,5,walkthedogs-A,How does step count vary with weather?,StepCount,5,outcome,,5,1,0
+walkthedogs,Activity,5,walkthedogs-A,How does step count vary with weather?,Miles,2,secondary,,2,0,0
+walkthedogs,Activity,5,walkthedogs-A,How does step count vary with weather?,Day,4,supporting,,4,0,1
+walkthedogs,Activity,5,walkthedogs-B,How does distance differ on dog walking days?,Weather,2,secondary,0.23323185104694463,2,0,1
+walkthedogs,Activity,5,walkthedogs-B,How does distance differ on dog walking days?,Day,4,supporting,0.23323185104694463,5,1,1
+walkthedogs,Activity,5,walkthedogs-B,How does distance differ on dog walking days?,Walk,5,focal variable,0.23323185104694463,5,1,1
+walkthedogs,Activity,5,walkthedogs-B,How does distance differ on dog walking days?,Miles,5,outcome,0.23323185104694463,2,0,0
+walkthedogs,Activity,5,walkthedogs-B,How does distance differ on dog walking days?,StepCount,2,secondary,0.23323185104694463,2,0,0
+wells,Public health,4,wells-A,How does switching vary with arsenic concentration?,association,2,secondary,,2,0,0
+wells,Public health,4,wells-A,How does switching vary with arsenic concentration?,switch,5,outcome,,5,1,0
+wells,Public health,4,wells-A,How does switching vary with arsenic concentration?,arsenic,5,focal variable,,5,1,0
+wells,Public health,4,wells-A,How does switching vary with arsenic concentration?,education,2,secondary,,2,0,0
+wells,Public health,4,wells-A,How does switching vary with arsenic concentration?,distance,4,supporting,,2,0,0
+wells,Public health,4,wells-B,How does switching vary with education?,association,4,supporting,,2,0,0
+wells,Public health,4,wells-B,How does switching vary with education?,distance,2,secondary,,2,0,0
+wells,Public health,4,wells-B,How does switching vary with education?,arsenic,2,secondary,,2,0,0
+wells,Public health,4,wells-B,How does switching vary with education?,education,5,focal variable,,5,1,0
+wells,Public health,4,wells-B,How does switching vary with education?,switch,5,outcome,,5,1,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,malic_acid,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,alcalinity_of_ash,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,total_phenols,5,focal variable,-0.055136417742366,5,1,1
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,magnesium,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,alcohol,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,proanthocyanins,2,secondary,-0.055136417742366,2,0,1
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,nonflavanoid_phenols,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,flavanoids,4,supporting,-0.055136417742366,2,0,1
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,hue,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,color_intensity,5,outcome,-0.055136417742366,5,1,0
+wine,Food science,2,wine-A,How does color intensity vary with phenol levels?,ash,2,secondary,-0.055136417742366,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,alcalinity_of_ash,2,secondary,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,malic_acid,5,focal variable,0.09439694091041398,5,1,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,ash,4,supporting,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,magnesium,2,secondary,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,color_intensity,2,secondary,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,nonflavanoid_phenols,2,secondary,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,total_phenols,2,secondary,0.09439694091041398,2,0,1
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,proanthocyanins,2,secondary,0.09439694091041398,2,0,1
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,alcohol,5,outcome,0.09439694091041398,5,1,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,hue,2,secondary,0.09439694091041398,2,0,0
+wine,Food science,2,wine-B,How does alcohol content vary with acidity?,flavanoids,2,secondary,0.09439694091041398,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,residual_sugar,5,focal variable,-0.33701453410498833,5,1,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,sulphates,2,secondary,-0.33701453410498833,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,citric_acid,2,secondary,-0.33701453410498833,2,0,0
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,chlorides,2,secondary,-0.33701453410498833,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,total_sulfur_dioxide,2,secondary,-0.33701453410498833,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,density,4,supporting,-0.33701453410498833,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,alcohol,5,outcome,-0.33701453410498833,5,1,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,free_sulfur_dioxide,2,secondary,-0.33701453410498833,2,0,1
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,pH,2,secondary,-0.33701453410498833,2,0,0
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,fixed_acidity,2,secondary,-0.33701453410498833,2,0,0
+wine_quality,Food science,1,wine_quality-A,How does alcohol content vary with residual sugar?,volatile_acidity,2,secondary,-0.33701453410498833,2,0,0
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,volatile_acidity,2,secondary,-0.2790282229899054,5,1,0
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,free_sulfur_dioxide,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,total_sulfur_dioxide,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,sulphates,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,pH,5,outcome,-0.2790282229899054,5,1,0
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,chlorides,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,density,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,fixed_acidity,5,focal variable,-0.2790282229899054,5,1,0
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,citric_acid,4,supporting,-0.2790282229899054,5,1,0
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,alcohol,2,secondary,-0.2790282229899054,2,0,1
+wine_quality,Food science,1,wine_quality-B,How does pH vary with fixed acidity?,residual_sugar,2,secondary,-0.2790282229899054,2,0,1
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,feat.weight,4,supporting,,2,0,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,choice,5,outcome,,5,1,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,feat.yoplait,5,focal variable,,5,1,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,price.dannon,2,secondary,,2,0,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,price.yoplait,4,supporting,,5,1,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,feat.dannon,2,secondary,,2,0,0
+yogurt,Retail,1,yogurt-A,How does brand choice vary with Yoplait promotion?,id,3,group key,,2,0,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,choice,5,outcome,,5,1,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,price.yoplait,4,supporting,,5,1,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,feat.dannon,4,supporting,,5,1,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,price.dannon,5,focal variable,,5,1,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,id,3,group key,,2,0,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,feat.yoplait,2,secondary,,2,0,0
+yogurt,Retail,1,yogurt-B,How does brand choice vary with Dannon price?,feat.weight,2,secondary,,2,0,0

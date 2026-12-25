@@ -10,9 +10,18 @@ const examples=['What should I clean first?', 'Prepare this dataset', 'Explain t
 async function preferences(change=''){
   memory.value=await props.api(props.base+'/preferences/me'+change,change?'PUT':'GET')
 }
+const learning=ref({enabled:false,metrics:{}}), syncing=ref(false)
+async function science(query=''){
+  if(!props.editable || syncing.value)return
+  syncing.value=true
+  try{
+    learning.value=await props.api(props.base+'/learning/me'+query,query?'PUT':'GET')
+  }catch(e){error.value=e.message}
+  finally{syncing.value=false}
+}
 async function load(){
   try {
-    const [history]=await Promise.all([props.api(props.path+'/thread'),preferences()])
+    const [history]=await Promise.all([props.api(props.path+'/thread'),preferences(),science()])
     messages.value=history
     loaded.value=true
   }catch(e){error.value=e.message}
@@ -64,6 +73,17 @@ function onEnter(event){
     </div>
     <small>Changes affect new plans. Existing plans and project audit records are separate.</small>
   </details>
+  <details v-if="editable" class="memory">
+    <summary>Experiment learning &middot; {{learning.enabled?'On':'Off'}} &middot; {{learning.active}}</summary>
+    <p>Use your last 500 cleaning experiments in this project to rank methods. This saves statistical features and normalized validation errors separately from your preferences.</p>
+    <p>{{learning.metrics.trials || 0}} trials across {{learning.metrics.sources || 0}} original datasets. After three originals, each is held out in turn. A private ranking is activated only if it reduces average selection error. All four methods still run.</p>
+    <p v-if="learning.metrics.sources>=3">Average excess error in standard deviations &middot; public {{learning.metrics.public_regret.toFixed(4)}} / private {{learning.metrics.candidate_regret.toFixed(4)}}</p>
+    <div class="conversation-actions">
+      <button :disabled="busy || syncing || !loaded" @click="science('?enabled='+!learning.enabled)">{{learning.enabled?'Pause experiment learning':'Enable experiment learning'}}</button>
+      <button :disabled="busy || syncing || !learning.revision" @click="science('?enabled=false&reset=true')">Forget experiment learning</button>
+    </div>
+    <small>Reset deletes your private ranking and training examples. Project results stay available.</small>
+  </details>
   <div v-if="loaded && !messages.length" class="conversation-welcome">
     <span class="studio-mark">IF</span>
     <h2>What would you like to find out?</h2>
@@ -78,7 +98,7 @@ function onEnter(event){
       <article class="conversation-message"><strong>InsightFlow</strong><p>{{turn.answer || 'Working on your request…'}}</p><small>{{turn.notice}}</small></article>
     </template>
   </div>
-  <AgentPlan v-if="editable" ref="plan" :api="api" :path="path" @changed="preferences()" @saved="(id,train)=>emit('saved',id,train)"/>
+  <AgentPlan v-if="editable" ref="plan" :api="api" :path="path" @changed="preferences();science()" @saved="(id,train)=>emit('saved',id,train)"/>
   <p v-if="error" role="alert" class="notice error">{{error}} <button v-if="!loaded" @click="load">Retry</button></p>
   <form class="conversation-composer" @submit.prevent="ask">
     <textarea aria-label="Question" v-model="prompt" @keydown.enter="onEnter" rows="3" maxlength="2000" placeholder="Ask about this CSV or type “Prepare this dataset and predict …”"></textarea>

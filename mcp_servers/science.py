@@ -11,7 +11,7 @@ def identifier(name):
                           re.sub(r'([a-z])([A-Z])',r'\1_\2',name).lower()))
 
 
-def science(text):
+def science(text, model=None):
     server = FastMCP('Data science')
     frame = parse(text)
 
@@ -33,8 +33,8 @@ def science(text):
         """Rank and validate four methods on this session's CSV."""
         if identifier(target) or any(identifier(p) for p in predictors):
             raise ValueError('Identifier excluded')
-        order = rank(frame[[target,*predictors]],target)
+        order = rank(frame[[target,*predictors]],target,model)
         result = cleaning_experiment(text,dict(target=target,predictors=predictors,order=order))
-        return dict(result,ranking=order,predictors=predictors)
+        return dict(result,ranking=order,predictors=predictors,ranker=(model or {}).get('version','public-v1'))
 
     return server
