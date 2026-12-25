@@ -1,12 +1,22 @@
 <script setup>
+import Icon from './Icon.vue'
 import {ref,onMounted} from 'vue'
 import AgentPlan from './AgentPlan.vue'
 
-const props=defineProps({api:Function,path:String,base:String,editable:Boolean,name:String})
-const emit=defineEmits(['saved','attach'])
+const props=defineProps({api:Function,path:String,base:String,editable:Boolean,name:String,profile:Object})
+const emit=defineEmits(['saved','attach','panel'])
 const messages=ref([]), prompt=ref(''), busy=ref(false), error=ref(''), plan=ref(null)
 const memory=ref({enabled:false,counts:{}}), loaded=ref(false)
-const examples=['What should I clean first?', 'Prepare this dataset', 'Explain the strongest correlations']
+function resultFor(question){
+  const q=question.toLowerCase().trim().replace(/[?.!]+$/,'')
+  if(/^(?:please )?(?:show(?: me)? |open |view |list |get )?(?:(?:my|the|this|project|dataset|version|review|audit|cleaning) )*(?:history|versions|audit log|decisions and versions for this dataset)$/.test(q))return 'History'
+  if(/^(show |open )?(version )?reviews?$/.test(q))return 'Review'
+  if(/^(show |open )?(manual cleaning|cleaning tools)$/.test(q))return 'Clean'
+  if(/^(compare|show|open) (the )?(classification )?(models|model results|model comparison)$/.test(q))return 'Models'
+  if(/^(export|generate|download) (a |the )?(pdf|report|pdf report)$/.test(q))return 'PDF'
+  if(/distribution|histogram|correlations?|strongest relationships|^explore$/.test(q) && !/predict|train|clean|prepare/.test(q))return 'Explore'
+  if(/^(overview|(?:give me |show me )?(?:an )?overview of (?:this |the )?(?:dataset|table)|summarize this dataset)$/.test(q))return 'Overview'
+}
 async function preferences(change=''){
   memory.value=await props.api(props.base+'/preferences/me'+change,change?'PUT':'GET')
 }
@@ -46,6 +56,16 @@ async function ask(){
   messages.value.push(turn)
   prompt.value=''
   try{
+    const panel=resultFor(question)
+    const column=props.profile?.columns.find(c=>[c.name.toLowerCase(),c.name.toLowerCase().replaceAll('_',' ')].includes(question.toLowerCase().replace(/[?.!]+$/,'').replace(/^(?:explain (?:the )?|show (?:the )?(?:distribution|histogram) of )/,'').replace(/ column$/,'').replaceAll('`','')))
+    if(panel || column){
+      const view=panel || 'Explore'
+      emit('panel',view,column?.name)
+      messages.value[messages.value.length-1]={question,answer:column
+        ?column.name+' · '+column.type+' · '+column.unique+' distinct values · '+column.missing+' missing'+(column.mean!=null?' · Mean '+Number(column.mean.toFixed(3))+' · Median '+column.median:'')
+        :view==='PDF'?'Requested a PDF export.':'Opened '+view.toLowerCase()+' for this workspace.'}
+      return
+    }
     const response=await props.api(props.path+'/assistant','POST',{question})
     messages.value[messages.value.length-1]={question,answer:response.answer,notice:response.notice}
     if(response.run)plan.value?.show(response.run)
@@ -62,6 +82,7 @@ function onEnter(event){
 
 <template>
 <section class="conversation-workspace">
+  <details class="preferences"><summary><Icon name="settings"/> Chat preferences</summary>
   <details class="memory">
     <summary>Personalization · {{memory.enabled?'On':'Off'}} · {{Object.keys(memory.counts).length}} learned contexts</summary>
     <p>Only your decisions in this project count. After repeated choices, I can suggest the same option for a matching column. You still approve every change.</p>
@@ -84,12 +105,15 @@ function onEnter(event){
     </div>
     <small>Reset deletes your private ranking and training examples. Project results stay available.</small>
   </details>
+  </details>
   <div v-if="loaded && !messages.length" class="conversation-welcome">
-    <span class="studio-mark">IF</span>
+    <Icon name="chart"/>
     <h2>What would you like to find out?</h2>
-    <p>{{name}} · Ask a question or describe the changes you want to review.</p>
-    <div class="conversation-starters">
-      <button v-for="item in examples" :key="item" :disabled="busy" @click="prompt=item;ask()">{{item}} ↗</button>
+    <div v-if="profile" class="conversation-stats" aria-label="Dataset summary">
+      <div><strong>{{profile.rows?.toLocaleString?.() || profile.rows}}</strong><span>Rows</span></div>
+      <div><strong>{{profile.columns?.length || 0}}</strong><span>Columns</span></div>
+      <div><strong>{{profile.columns?.reduce((sum,column)=>sum+column.missing,0) || 0}}</strong><span>Empty cells</span></div>
+      <div><strong>{{profile.duplicate_rows || 0}}</strong><span>Repeated rows</span></div>
     </div>
   </div>
   <div class="conversation-thread" aria-live="polite">
@@ -100,9 +124,10 @@ function onEnter(event){
   </div>
   <AgentPlan v-if="editable" ref="plan" :api="api" :path="path" @changed="preferences();science()" @saved="(id,train)=>emit('saved',id,train)"/>
   <p v-if="error" role="alert" class="notice error">{{error}} <button v-if="!loaded" @click="load">Retry</button></p>
+  <slot/>
   <form class="conversation-composer" @submit.prevent="ask">
-    <textarea aria-label="Question" v-model="prompt" @keydown.enter="onEnter" rows="3" maxlength="2000" placeholder="Ask about this CSV or type “Prepare this dataset and predict …”"></textarea>
-    <div><button type="button" v-if="editable" @click="emit('attach')">＋ Attach CSV</button><button :disabled="!loaded || busy || !prompt.trim()">Send</button></div>
+    <textarea aria-label="Question" v-model="prompt" @keydown.enter="onEnter" rows="2" maxlength="2000" placeholder="Ask about your data…"></textarea>
+    <div><button type="button" v-if="editable" @click="emit('attach')"><Icon name="plus"/> Attach CSV</button><button class="send" aria-label="Send" title="Send" :disabled="!loaded || busy || !prompt.trim()"><Icon name="send"/></button></div>
   </form>
   <p class="conversation-footnote">Your chat is private to this dataset version. The configured model can receive your request, recent messages and summaries.</p>
 </section>

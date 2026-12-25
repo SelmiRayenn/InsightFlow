@@ -1,0 +1,79 @@
+name: insightflow
+x-runtime: &runtime
+  image: insightflow-local:app
+  restart: unless-stopped
+  environment: &local
+    INSIGHTFLOW_CONTAINER: "1"
+    INSIGHTFLOW_LOCAL_DB: "1"
+    INSIGHTFLOW_LOCAL_TOKEN: ${IF_MODEL_KEY:?Run docker-setup.ps1 first}
+    DATABASE_URL: postgresql://insightflow:${IF_DB_PASSWORD:?Run docker-setup.ps1 first}@db:5432/insightflow
+  depends_on:
+    init:
+      condition: service_completed_successfully
+    model:
+      condition: service_started
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: insightflow
+      POSTGRES_USER: insightflow
+      POSTGRES_PASSWORD: ${IF_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U insightflow -d insightflow"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+  init:
+    image: postgres:16
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${IF_DB_PASSWORD}
+    volumes:
+      - ./database:/schema:ro
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        psql -X -h db -U insightflow -d insightflow -v ON_ERROR_STOP=1 -1 \
+          -c 'CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.users(id uuid PRIMARY KEY, secret text NOT NULL)' \
+          -f /schema/supabase_auth.sql -f /schema/projects.sql -f /schema/workbench.sql
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ./.private/llm/model.gguf
+        target: /models/model.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      LLAMA_API_KEY: ${IF_MODEL_KEY}
+    command: ["-m","/models/model.gguf","--host","0.0.0.0","--port","8080","--alias","insightflow","-c","4096","-np","1","--threads","3","--no-webui"]
+  api:
+    <<: *runtime
+    build: .
+    environment:
+      <<: *local
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    ports:
+      - "127.0.0.1:8019:8018"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8018/api/runtime', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+  worker:
+    <<: *runtime
+    command: ["python","-m","backend.worker"]
+volumes:
+  pgdata:

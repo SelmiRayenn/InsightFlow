@@ -1,4 +1,5 @@
 <script setup>
+import Icon from './Icon.vue'
 import { computed, onMounted, onUnmounted, onActivated, onDeactivated, ref } from 'vue'
 import './workbench.css'
 import Conversation from './Conversation.vue'
@@ -18,7 +19,6 @@ async function agentSaved(id,train) {
 const props = defineProps({ project: Object, api: Function })
 const datasets = ref([]), current = ref(null), selectedId = ref(''), tab = ref('Conversation')
 const busy = ref(false), error = ref(''), notice = ref(''), loading = ref(false)
-const tabs = ['Conversation', 'Overview', 'Clean', 'Explore', 'Models', 'Review', 'History']
 const editable = computed(() => ['owner', 'moderator', 'data_scientist'].includes(props.project.role))
 const canReview = computed(() => ['owner', 'moderator', 'reviewer'].includes(props.project.role))
 const columns = computed(() => current.value?.profile.columns || [])
@@ -59,6 +59,8 @@ async function run(action) {
 async function refreshList() { datasets.value = await props.api(base.value) }
 async function select(id) {
   const token = ++generation
+  tab.value='Conversation'
+  events.value=[]
   selectedId.value = id; loading.value = true; current.value = null; activeRun.value = null
   target.value = ''; predictors.value = []; preview.value = null; filteredRows.value = null
   error.value = ''; offset.value = 0; filterText.value = ''; filterColumn.value = ''
@@ -101,7 +103,9 @@ async function report() {
     saveFile(Uint8Array.from(atob(result.base64), char => char.charCodeAt(0)), result.name, 'application/pdf')
   })
 }
-function setTab(value) {
+function setTab(value,column) {
+  if(value==='PDF')return report()
+  if(column)chartColumn.value=column
   tab.value = value; preview.value = null; error.value = ''
   if (value === 'History') run(async () => { events.value = await props.api(`${base.value}/audit`) })
 }
@@ -165,14 +169,15 @@ onUnmounted(() => { generation++; clearInterval(interval) })
 
 <template>
   <section class="data-studio">
-    <header class="data-heading"><div><span class="eyebrow">INSIGHTFLOW</span><h1>{{project.name}}</h1></div><button v-if="editable" :disabled="busy" @click="picker.click()">＋ Upload CSV</button><input v-if="!busy" ref="picker" type="file" accept=".csv" hidden @change="upload($event.target.files[0]); $event.target.value=''" /></header>
+    <input ref="picker" type="file" accept=".csv" hidden @change="upload($event.target.files[0]); $event.target.value=''" />
     <p v-if="error" class="notice error" role="alert">{{ error }}</p><p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <div v-if="editable && !current && !loading" class="dataset-toolbar"><label>Public datasets<select v-model="source"><option value="iris">Iris (bundled)</option><option value="wine">Wine (bundled)</option><option value="uci-wine-red">Red wine quality (UCI online)</option></select></label><button :disabled="busy" @click="importPublic">Import dataset</button></div>
-    <div class="dataset-toolbar"><label>Dataset version<select :value="selectedId" :disabled="busy || loading" @change="select($event.target.value)"><option value="">Select a dataset</option><option v-for="(item,index) in datasets" :key="item.id" :value="item.id">{{ item.name }} · {{ item.parent_id ? 'Version' : 'Original' }} {{ item.id.slice(0,8) }} {{ item.review_status ? '· '+item.review_status : '' }}</option></select></label><button v-if="current" :disabled="busy" @click="download">Download CSV</button><button v-if="current" :disabled="busy" @click="report">Export PDF</button></div>
+    <div v-if="datasets.length" class="dataset-toolbar file-row"><Icon name="file"/><label><span class="sr-only">Dataset version</span><select :value="selectedId" :disabled="busy || loading" @change="select($event.target.value)"><option disabled value="">Select a dataset</option><option v-for="(item,index) in datasets" :key="item.id" :value="item.id">{{ item.name }} · {{ item.parent_id ? 'Version' : 'Original' }} {{ item.id.slice(0,8) }} {{ item.review_status ? '· '+item.review_status : '' }}</option></select></label><button v-if="current" :disabled="busy" @click="download"><Icon name="download"/>CSV</button><button v-if="current" :disabled="busy" @click="report"><Icon name="file"/>PDF</button></div>
     <p v-if="loading" role="status">Loading dataset…</p>
-    <div v-if="!current && !loading" class="data-empty"><span class="studio-mark">IF</span><h2>Start with a dataset</h2><p>Upload a CSV to inspect, clean, explore and review it with your project team.</p><p>UTF-8 CSV · up to 1 MB · 5,000 rows · 50 columns</p></div>
+    <div v-if="!current && !loading" class="data-empty"><Icon name="chart"/><h2>Start with a dataset</h2><button v-if="editable" @click="picker.click()" :disabled="busy">Upload CSV</button><p>Upload a CSV to inspect, clean, explore and review it with your project team.</p><p>UTF-8 CSV · up to 1 MB · 5,000 rows · 50 columns</p></div>
     <template v-if="current">
-      <nav class="data-tabs" aria-label="Dataset tools"><button v-for="item in tabs" :key="item" :class="{selected:tab===item}" @click="setTab(item)">{{ item }}</button></nav>
+      <Conversation :key="path" :path="path" :base="base" :api="api" :editable="editable" :name="current.name" :profile="current.profile" @attach="picker?.click()" @saved="agentSaved" @panel="setTab">
+      <div v-if="tab!=='Conversation'" class="result-title"><strong>{{tab}}</strong><button @click="setTab('Conversation')">Close result</button></div>
       <div v-if="tab!=='Conversation'" class="data-metrics"><div><strong>{{ current.profile.rows }}</strong><span>Rows</span></div><div><strong>{{ columns.length }}</strong><span>Columns</span></div><div><strong>{{ columns.reduce((sum,column)=>sum+column.missing,0) }}</strong><span>Empty cells</span></div><div><strong>{{ current.profile.duplicate_rows }}</strong><span>Repeated rows</span></div></div>
 
       <section v-if="tab==='Overview'" class="data-panel"><h2>Data quality</h2><div class="table-scroll"><table><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Distinct values</th><th>Mean</th><th>Median</th><th>Skewness</th><th>Potential outliers</th></tr></thead><tbody><tr v-for="column in columns" :key="column.name"><td>{{ column.name }}</td><td>{{ column.type }}</td><td>{{ column.missing }}</td><td>{{ column.unique }}</td><td>{{ number(column.mean) }}</td><td>{{ number(column.median) }}</td><td>{{ number(column.skewness) }}</td><td>{{ column.potential_outliers ?? '—' }}</td></tr></tbody></table></div><h3>First 20 rows</h3></section>
@@ -195,9 +200,8 @@ onUnmounted(() => { generation++; clearInterval(interval) })
 
       <section v-if="tab==='History'" class="data-panel"><h2>Dataset versions</h2><p>Open an earlier version to undo a transformation. Further changes create a new branch from that version.</p><article v-for="item in datasets" :key="item.id" class="version-row"><div><strong>{{ item.name }} · {{ item.id.slice(0,8) }}</strong><small>{{ item.recipe.operation }} · {{ new Date(item.created_at).toLocaleString() }}<template v-if="item.parent_id"> · parent {{ item.parent_id.slice(0,8) }}</template></small></div><button :disabled="busy" @click="select(item.id)">Open</button></article><h2>Project audit log</h2><article v-for="event in events" :key="event.id" class="review-item"><strong>{{ event.action.replaceAll('_',' ') }}</strong><small>{{ event.email }} · {{ new Date(event.created_at).toLocaleString() }}</small><p>{{ JSON.stringify(event.details) }}</p></article></section>
 
-      <Conversation v-if="tab==='Conversation'" :key="path" :path="path" :base="base" :api="api" :editable="editable" :name="current.name" @attach="picker.click()" @saved="agentSaved"/>
-
       <div v-if="['Overview','Explore'].includes(tab)" class="data-panel table-scroll"><table><thead><tr><th v-for="column in columns" :key="column.name">{{ column.name }}</th></tr></thead><tbody><tr v-for="(row,index) in currentRows" :key="index"><td v-for="(cell,i) in row" :key="i">{{ cell || '—' }}</td></tr></tbody></table></div>
+      </Conversation>
     </template>
   </section>
 </template>

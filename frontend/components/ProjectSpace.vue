@@ -1,4 +1,6 @@
 <script setup>
+import './collaboration.css'
+import Icon from './Icon.vue'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Workspace from './Workspace.vue'
 import InviteCollaborators from './InviteCollaborators.vue'
@@ -12,6 +14,14 @@ const busy=ref(false), error=ref(''), notice=ref(''), ready=ref(false)
 const roleNames={owner:'Owner',moderator:'Moderator',data_scientist:'Data Scientist',reviewer:'Reviewer'}
 const canManage=computed(()=>['owner','moderator'].includes(selected.value?.role))
 const owner=computed(()=>selected.value?.role==='owner')
+const codes=ref({}), outgoing=ref(false), memberQuery=ref('')
+const filteredMembers=computed(()=>members.value.filter(m=>m.email.toLowerCase().includes(memberQuery.value.trim().toLowerCase())))
+watch(()=>selected.value?.id,()=>{
+ memberQuery.value='';email.value='';inviteRole.value='data_scientist'
+ targetOwner.value='';transferConfirmed.value=false;deletion.value=''
+})
+watch(canManage,allowed=>{if(!allowed)outgoing.value=false})
+function showSent(){openView('invitations');outgoing.value=true}
 const projectPath=()=>'/projects/'+selected.value.id
 let generation=0,lastRefresh=0,overviewRequest=null,inboxRequest=null,detailsVersion=0
 const accessSignature=list=>list.map(p=>p.id+':'+p.role).sort().join('|')
@@ -57,7 +67,7 @@ async function refresh(id=null){
 }
 function openView(next){
  if(busy.value)return
- view.value=next;error.value='';notice.value=''
+ outgoing.value=false;view.value=next;error.value='';notice.value=''
  if(next==='members')loadDetails()
  if(next==='invitations'){loadInbox();if(canManage.value)loadDetails()}
 }
@@ -74,10 +84,10 @@ function switchProject(event){
 async function create(){await run(async()=>{const project=await props.api('/projects','POST',{name:name.value});name.value='';await refresh(project.id);view.value='studio';creating.value=false;window.location.hash='/workspace';notice.value='Private project created. You are its Owner.'})}
 async function invite(){await run(async()=>{
  const result=await props.api(projectPath()+'/invitations','POST',{email:email.value.trim(),role:inviteRole.value})
- email.value='';sent.value=[...sent.value,result]
+ email.value='';sent.value=[result,...sent.value.filter(i=>i.id!==result.id)]
  notice.value=result.email_status==='sent'?'Invitation created and email accepted by the mail server.':result.email_status==='failed'?'Invitation created, but its email could not be sent. The recipient can still accept it in InsightFlow.':'Invitation created in InsightFlow. Email delivery is not configured yet.'
 })}
-async function respond(invitation,action){await run(async()=>{await props.api('/invitations/'+invitation.id+'/'+action,'POST');await refresh(action==='accept'?invitation.project_id:undefined);notice.value='Invitation '+(action==='accept'?'accepted.':'declined.');if(action==='accept')view.value='studio'})}
+async function respond(invitation,action){await run(async()=>{await props.api('/invitations/'+invitation.id+'/'+action,'POST',action==='accept' && props.user.local ? {code:codes.value[invitation.id]?.trim() || ''} : undefined);delete codes.value[invitation.id];await refresh(action==='accept'?invitation.project_id:undefined);notice.value='Invitation '+(action==='accept'?'accepted.':'declined.');if(action==='accept')view.value='studio'})}
 async function memberRole(member,event){const role=event.target.value;event.target.value=member.role;await run(async()=>{await props.api(projectPath()+'/members/'+member.id,'PATCH',{role});await refresh();notice.value='Project role updated.'})}
 async function remove(member){if(!window.confirm(member.id===props.user.id?'Leave this project?':'Remove '+member.email+' from this project?'))return;await run(async()=>{await props.api(projectPath()+'/members/'+member.id,'DELETE');await refresh();notice.value='Membership removed.'})}
 async function revoke(invitation){await run(async()=>{await props.api(projectPath()+'/invitations/'+invitation.id,'DELETE');await refresh();notice.value='Invitation revoked.'})}
@@ -93,13 +103,13 @@ onUnmounted(()=>{generation++;detailsVersion++;window.removeEventListener('focus
   <div class="project-space">
     <Teleport v-if="mounted" to="#project-navigation-slot">
       <div class="if-project-nav">
-        <button class="if-new-project" :aria-expanded="creating" @click="creating=!creating">+ <span>New project</span></button>
+        <button class="if-new-project" :aria-expanded="creating" @click="creating=!creating"><Icon name="plus"/><span>New project</span></button>
         <form v-if="creating" class="if-create-form" @submit.prevent="create"><label>Project name<input v-model="name" required maxlength="80" placeholder="e.g. Customer insights"></label><button :disabled="busy || !name.trim()">Create project</button><p v-if="error" role="alert" class="if-nav-status">{{ error }}</p></form>
         <label class="if-search"><span class="sr-only">Search projects</span><input v-model="search" type="search" placeholder="Search projects..."></label>
         <span class="if-nav-heading">Your projects</span>
         <p v-if="!ready && !error" class="if-nav-status" role="status">Loading projects...</p>
         <div v-if="error && !ready" class="if-nav-status" role="alert">{{ error }} <button :disabled="busy" @click="run(()=>refresh())">Retry</button></div>
-        <button v-for="project in filteredProjects" :key="project.id" class="if-project-link" :class="{active:selected?.id===project.id}" :disabled="busy" :title="project.name" :aria-current="selected?.id===project.id ? 'true' : undefined" @click="switchProject({target:{value:project.id}})"><span class="if-folder" aria-hidden="true">&#9633;</span><span>{{ project.name }}</span><small v-if="project.role==='owner'" aria-label="Owner">&#8226;</small></button>
+        <button v-for="project in filteredProjects" :key="project.id" class="if-project-link" :class="{active:selected?.id===project.id}" :disabled="busy" :title="project.name" :aria-current="selected?.id===project.id ? 'true' : undefined" @click="switchProject({target:{value:project.id}})"><Icon name="folder"/><span>{{ project.name }}</span><small v-if="project.role==='owner'" aria-label="Owner">&#8226;</small></button>
         <p v-if="ready && !filteredProjects.length" class="if-nav-status">{{ search ? 'No matching projects.' : 'Create your first project to begin.' }}</p>
       </div>
     </Teleport>
@@ -108,16 +118,68 @@ onUnmounted(()=>{generation++;detailsVersion++;window.removeEventListener('focus
     <p v-if="!ready && !error" class="project-message">Loading your private projects…</p>
     <KeepAlive :key="workspaceEpoch" :max="5"><Workspace v-if="selected" v-show="ready && view==='studio'" :key="selected.id" :project="selected" :api="api"/></KeepAlive>
     <template v-if="ready">
-      <section v-if="view==='invitations'" class="settings-content"><div class="if-invitation-actions"><h1>Invitations</h1><button :disabled="inboxLoading" @click="loadInbox">{{ inboxLoading ? 'Refreshing...' : 'Refresh inbox' }}</button></div><p class="page-intro">Invitations for your verified email address. Accept to join a shared project.</p><p v-if="inboxLoading && !inbox.length" class="empty-users" role="status">Checking for invitations...</p><p v-else-if="!inbox.length" class="empty-users">No invitations received. To invite someone to your selected project, use the form below.</p><article v-for="item in inbox" :key="item.id" class="settings-panel"><h2>{{ item.name }}</h2><p class="panel-intro">Invited as {{ roleNames[item.role] }} · Expires {{ new Date(item.expires_at).toLocaleDateString() }}</p><div class="project-actions"><button :disabled="busy" @click="respond(item,'accept')">Accept invitation</button><button class="settings-action" :disabled="busy" @click="respond(item,'decline')">Decline</button></div></article><InviteCollaborators v-if="canManage" v-model:email="email" v-model:role="inviteRole" :project="selected" :owner="owner" :busy="busy" :sent="sent" :email-delivery="emailDelivery" @invite="invite" @revoke="revoke"/></section>
-      <template v-else-if="selected">
-        <section v-if="view==='members'" class="settings-content"><span class="eyebrow">PRIVATE PROJECT</span><h1>{{ selected.name }}</h1><p class="page-intro">Your role: {{ roleNames[selected.role] }}. Only accepted project members have access.</p>
-          <p v-if="detailsLoading" class="if-detail-loading" role="status">Updating members...</p><section class="settings-panel"><h2>Members</h2><p class="panel-intro">Owners control the project. Moderators manage Data Scientists and Reviewers.</p><div class="table-scroll role-table"><table><thead><tr><th>Member</th><th>Project role</th><th>Access</th></tr></thead><tbody><tr v-for="person in members" :key="person.id"><td>{{ person.email }} <span v-if="person.id===user.id" class="primary-badge">You</span></td><td><select v-if="canManage && person.role!=='owner' && (owner || person.role!=='moderator')" :aria-label="'Project role for '+person.email" :value="person.role" :disabled="busy" @change="memberRole(person,$event)"><option v-if="owner" value="moderator">Moderator</option><option value="data_scientist">Data Scientist</option><option value="reviewer">Reviewer</option></select><span v-else>{{ roleNames[person.role] }}</span></td><td><button v-if="person.role!=='owner' && (person.id===user.id || (canManage && (owner || person.role!=='moderator')))" class="settings-action delete-action" :disabled="busy" @click="remove(person)">{{ person.id===user.id?'Leave project':'Remove' }}</button><span v-else>—</span></td></tr></tbody></table></div></section>
-          <InviteCollaborators v-if="canManage" v-model:email="email" v-model:role="inviteRole" :project="selected" :owner="owner" :busy="busy" :sent="sent" :email-delivery="emailDelivery" @invite="invite" @revoke="revoke"/>
-          <section v-if="owner" class="settings-panel"><h2>Transfer ownership</h2><p class="panel-intro">Give full control to an existing member. You will remain a Moderator.</p><form @submit.prevent="transfer"><label>New Owner<select v-model="targetOwner" required><option value="" disabled>Select a project member</option><option v-for="person in members.filter(m=>m.id!==user.id)" :key="person.id" :value="person.id">{{ person.email }}</option></select></label><label class="confirm-check"><input v-model="transferConfirmed" type="checkbox" required>I understand this member will control the project.</label><button :disabled="busy || !targetOwner || !transferConfirmed">Transfer ownership</button></form></section>
-          <section v-if="owner" class="settings-section danger-zone"><h2>Danger zone</h2><div class="settings-section-body"><p class="panel-intro">Delete this project, its memberships and invitations permanently. This cannot be undone.</p><form @submit.prevent="deleteProject"><label>Type {{ selected.name }} to confirm<input v-model="deletion" autocomplete="off" required></label><button class="danger" :disabled="busy || deletion!==selected.name">Delete project</button></form></div></section>
-        </section>
-      </template>
-      <section v-else-if="view!=='invitations'" class="settings-content"><h1>A space of your own</h1><p class="page-intro">Create a private project from the sidebar, or accept an invitation to join someone else's.</p></section>
+
+      <section v-if="view==='invitations'" class="collab">
+        <header><h1>Invitations</h1>
+          <button :disabled="busy || inboxLoading || detailsLoading" @click="outgoing ? loadDetails() : loadInbox()">
+            <Icon name="refresh"/>{{ inboxLoading || detailsLoading ? 'Refreshing...' : 'Refresh' }}
+          </button>
+        </header>
+        <nav aria-label="Invitation folders">
+          <button :aria-pressed="!outgoing" @click="outgoing=false">Received <small>{{ inbox.length }}</small></button>
+          <button v-if="canManage" :aria-pressed="outgoing" @click="outgoing=true">Sent <small>{{ sent.length }}</small></button>
+        </nav>
+        <template v-if="!outgoing">
+          <p v-if="inboxLoading && !inbox.length" role="status">Checking for invitations...</p>
+          <div v-else-if="!inbox.length && !error" class="empty-inbox">
+            <Icon name="mail"/>
+            <h2>No pending invitations</h2>
+            <p>Projects you’re invited to will appear here.</p>
+            <button v-if="canManage" class="primary" @click="outgoing=true"><Icon name="plus"/>Invite a collaborator</button>
+          </div>
+          <article v-for="item in inbox" :key="item.id">
+            <div class="identity"><strong>{{ item.name }}</strong><small>{{ roleNames[item.role] }} · Expires {{ new Date(item.expires_at).toLocaleDateString() }}</small></div>
+            <button :disabled="busy" @click="respond(item,'decline')">Decline</button>
+            <label v-if="user.local">Code from email<input v-model="codes[item.id]" autocomplete="one-time-code" maxlength="64" placeholder="Paste invitation code"></label>
+            <button class="primary" :disabled="busy || (user.local && !codes[item.id]?.trim())" @click="respond(item,'accept')">Accept invitation</button>
+          </article>
+        </template>
+        <InviteCollaborators v-else-if="canManage" v-model:email="email" v-model:role="inviteRole" :project="selected" :owner="owner" :busy="busy || detailsLoading" :sent="sent" :local="user.local" :email-delivery="emailDelivery" @invite="invite" @revoke="revoke"/>
+      </section>
+      <section v-else-if="selected && view==='members'" :key="selected.id" class="collab">
+        <header><h1>Project settings</h1>
+          <button v-if="canManage" class="primary" :disabled="busy" @click="showSent"><Icon name="plus"/>Invite people</button>
+        </header>
+        <p>Only members of <strong>{{ selected.name }}</strong> can access this project.</p>
+        <header><h2>Members <small>{{ members.length }}</small></h2>
+          <input v-if="members.length>1" type="search" aria-label="Search members" placeholder="Search by email" v-model="memberQuery">
+        </header>
+        <p v-if="detailsLoading && !members.length" role="status">Loading members...</p>
+        <p v-else-if="!filteredMembers.length && memberQuery">No matching members.</p>
+        <article v-for="person in filteredMembers" :key="person.id">
+          <b aria-hidden="true">{{ person.email[0].toUpperCase() }}</b>
+          <div class="identity">{{ person.email }}<small v-if="person.id===user.id">You</small></div>
+          <select v-if="canManage && person.role!=='owner' && (owner || person.role!=='moderator')" :aria-label="'Project role for '+person.email" :value="person.role" :disabled="busy" @change="memberRole(person,$event)"><option v-if="owner" value="moderator">Moderator</option><option value="data_scientist">Data Scientist</option><option value="reviewer">Reviewer</option></select><span v-else>{{ roleNames[person.role] }}</span><button v-if="person.role!=='owner' && (person.id===user.id || (canManage && (owner || person.role!=='moderator')))" class="remove" :disabled="busy" @click="remove(person)">{{ person.id===user.id?'Leave project':'Remove' }}</button>
+        </article>
+        <button v-if="canManage && sent.length" @click="showSent">Pending invitations ({{ sent.length }})</button>
+        <details><summary>Project roles</summary>
+          <p><strong>Owner</strong> · Manages all roles, transfers ownership and can delete the project.</p>
+          <p><strong>Moderator</strong> · Manages data scientists and reviewers.</p>
+          <p><strong>Data Scientist</strong> · Prepares and analyzes datasets.</p>
+          <p><strong>Reviewer</strong> · Reviews dataset versions and provides feedback.</p>
+        </details>
+        <details v-if="owner"><summary>Transfer ownership</summary>
+          <p v-if="members.length<2">Another member must join before you can transfer ownership.</p>
+          <template v-else><p>Give full control to a member. You’ll stay on as a Moderator.</p>
+          <form @submit.prevent="transfer"><label>New Owner<select v-model="targetOwner" @change="transferConfirmed=false" required><option value="" disabled>Select a project member</option><option v-for="person in members.filter(m=>m.id!==user.id)" :key="person.id" :value="person.id">{{ person.email }}</option></select></label><label class="confirm-check"><input v-model="transferConfirmed" type="checkbox" required>I understand this member will control the project.</label><button :disabled="busy || !targetOwner || !transferConfirmed">Transfer ownership</button></form>
+          </template>
+        </details>
+        <details v-if="owner" class="destructive"><summary>Delete project</summary>
+          <p>This permanently deletes the project, memberships and invitations.</p>
+          <form @submit.prevent="deleteProject"><label>Type {{ selected.name }} to confirm<input v-model="deletion" autocomplete="off" required></label><button class="danger" :disabled="busy || deletion!==selected.name">Delete project</button></form>
+        </details>
+      </section>
+      <section v-else-if="!selected && view!=='invitations'" class="settings-content"><h1>A space of your own</h1><p class="page-intro">Create a private project from the sidebar, or accept an invitation to join someone else's.</p></section>
 
     </template>
   </div>

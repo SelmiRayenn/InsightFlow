@@ -138,3 +138,35 @@ def test_invitation_remains_usable_when_email_fails(env,monkeypatch):
     assert result.json()['email_status']=='failed'
     as_user('other')
     assert c.post('/api/invitations/'+result.json()['id']+'/accept').status_code==200
+
+def test_local_invitation_requires_email_code(env,monkeypatch):
+    c,u,as_user=env
+    for account in u.values():
+        account['local']=True
+    pid=owned(c)
+    sent=[]
+    monkeypatch.setattr('backend.projects.email_delivery_available',lambda: True)
+    monkeypatch.setattr('backend.projects.send_invitation_email',lambda row,name: sent.append(row) or 'sent')
+    response=c.post(f'/api/projects/{pid}/invitations',json={'email':u['other']['email'],'role':'reviewer'})
+    assert response.status_code==201
+    code=sent[0]['verification_code']
+    assert code and code not in response.text
+    path='/api/invitations/'+response.json()['id']+'/accept'
+    as_user('third')
+    assert c.post(path,json={'code':code}).status_code==404
+    as_user('other')
+    assert code not in c.get('/api/invitations').text
+    assert c.post(path).status_code==403
+    assert c.post(path,json={'code':'wrong'}).status_code==403
+    assert c.post(path,json={'code':code}).status_code==200
+    assert c.post(path,json={'code':code}).status_code==409
+
+def test_local_mail_failure_allows_retry(env,monkeypatch):
+    c,u,_=env
+    u['owner']['local']=True
+    pid=owned(c)
+    monkeypatch.setattr('backend.projects.email_delivery_available',lambda: True)
+    monkeypatch.setattr('backend.projects.send_invitation_email',lambda *args:'failed')
+    for attempt in range(2):
+        assert c.post(f'/api/projects/{pid}/invitations',json={'email':u['other']['email'],'role':'reviewer'}).status_code==502
+    assert not c.get(f'/api/projects/{pid}/invitations').json()

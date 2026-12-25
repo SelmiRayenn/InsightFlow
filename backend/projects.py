@@ -1,5 +1,7 @@
 """Private project membership; platform privileges never imply project access."""
 from uuid import UUID
+import hashlib
+import secrets
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -23,6 +25,9 @@ class MemberRole(BaseModel):
 
 class Invite(MemberRole):
     email: EmailStr
+
+class InvitationProof(BaseModel):
+    code: str = Field(max_length=64)
 
 class Transfer(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -145,15 +150,25 @@ def project_router(signed_in):
     def invite(pid:UUID,data:Invite,user=Depends(signed_in),db=Depends(database)):
         project=membership(db,pid,user['id'],True); manager(project,data.role)
         email=str(data.email).lower()
+        if user.get('local') and not email_delivery_available():
+            raise HTTPException(503,'Configure SMTP before inviting people to a local project.')
         if db.execute('SELECT 1 FROM insightflow.project_members m JOIN insightflow.auth_profiles a ON a.id=m.profile_id WHERE m.project_id=%s AND lower(a.email)=%s',(pid,email)).fetchone():
             raise HTTPException(409,'This person is already a project member')
         db.execute("UPDATE insightflow.project_invitations SET status='revoked' WHERE project_id=%s AND email=%s AND status='pending' AND expires_at<=now()",(pid,email))
         if db.execute("SELECT 1 FROM insightflow.project_invitations WHERE project_id=%s AND email=%s AND status='pending'",(pid,email)).fetchone():
             raise HTTPException(409,'A pending invitation already exists for this email')
         invitation=db.execute('INSERT INTO insightflow.project_invitations(project_id,email,role,invited_by) VALUES (%s,%s,%s,%s) RETURNING id,email,role,expires_at',(pid,email,data.role,user['id'])).fetchone()
-        # Persist the invite before attempting email; a mail outage must not lose it.
+        code = secrets.token_hex(16) if user.get('local') else None
+        if code:
+            db.execute('UPDATE insightflow.project_invitations SET verification_digest=%s WHERE id=%s',
+                       (hashlib.sha256(code.encode()).hexdigest(),invitation['id']))
         db.commit()
-        return {**invitation,'email_status':send_invitation_email(invitation,project['name'])}
+        status=send_invitation_email({**invitation,'verification_code':code},project['name'])
+        if code and status!='sent':
+            db.execute("UPDATE insightflow.project_invitations SET status='revoked' WHERE id=%s AND status='pending'",(invitation['id'],))
+            db.commit()
+            raise HTTPException(502,'Email delivery failed. Check the SMTP sender and key, then invite again.')
+        return {**invitation,'email_status':status}
 
     @router.get('/projects/{pid}/invitations')
     def sent(pid:UUID,user=Depends(signed_in),db=Depends(database)):
@@ -175,13 +190,19 @@ def project_router(signed_in):
             ORDER BY i.created_at""",(user['email'].lower(),)).fetchall()
 
     @router.post('/invitations/{iid}/{action}')
-    def respond(iid:UUID,action:Literal['accept','decline'],user=Depends(signed_in),db=Depends(database)):
+    def respond(iid:UUID,action:Literal['accept','decline'],proof:InvitationProof | None=None,user=Depends(signed_in),db=Depends(database)):
         row=db.execute('SELECT project_id FROM insightflow.project_invitations WHERE id=%s AND email=%s',(iid,user['email'].lower())).fetchone()
         if not row: raise HTTPException(404,'Invitation not found')
         db.execute('SELECT id FROM insightflow.projects WHERE id=%s FOR UPDATE',(row['project_id'],))
         invite=db.execute("SELECT * FROM insightflow.project_invitations WHERE id=%s AND email=%s AND status='pending' AND expires_at>now() FOR UPDATE",(iid,user['email'].lower())).fetchone()
         if not invite: raise HTTPException(409,'Invitation expired or already handled')
         if action=='accept':
+            if user.get('local') or invite.get('verification_digest'):
+                expected=invite.get('verification_digest')
+                if not expected:
+                    raise HTTPException(409,'Ask the owner to revoke and reissue this invitation by email.')
+                if not proof or not secrets.compare_digest(expected,hashlib.sha256(proof.code.strip().encode()).hexdigest()):
+                    raise HTTPException(403,'Enter the correct invitation code from your email.')
             db.execute('INSERT INTO insightflow.project_members(project_id,profile_id,role) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING',(invite['project_id'],user['id'],invite['role']))
         db.execute('UPDATE insightflow.project_invitations SET status=%s WHERE id=%s',('accepted' if action=='accept' else 'declined',iid))
         return {'project_id':invite['project_id'],'message':'Invitation '+('accepted' if action=='accept' else 'declined')}

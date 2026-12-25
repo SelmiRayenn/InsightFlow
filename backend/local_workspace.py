@@ -23,6 +23,7 @@ app.middleware('http')(protect_writes)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1'])
 app.add_exception_handler(RequestValidationError, invalid_input)
 hasher = PasswordHasher()
+SESSION_COOKIE = 'if_docker' if os.getenv('INSIGHTFLOW_CONTAINER') == '1' else 'if_local'
 
 
 def prepare():
@@ -46,7 +47,7 @@ def prepare():
             db.execute((ROOT/'database'/sql).read_text(encoding='utf8'))
 
 
-def local_user(if_local: str = Cookie(default=''), db=Depends(database)):
+def local_user(if_local: str = Cookie(default='', alias=SESSION_COOKIE), db=Depends(database)):
     row = db.execute("""SELECT p.id,p.email,p.role FROM insightflow.auth_sessions s
         JOIN insightflow.auth_profiles p ON p.id=s.profile_id
         WHERE token_hash=%s AND expires_at>now()""",(digest(if_local),)).fetchone()
@@ -87,14 +88,14 @@ def login(data: Credentials,response: Response,db=Depends(database)):
         raise HTTPException(401,'Incorrect email or password.') from None
     token = secrets.token_urlsafe(32)
     db.execute("INSERT INTO insightflow.auth_sessions VALUES (%s,%s,now()+interval '8 hours')",(digest(token),row['id']))
-    response.set_cookie('if_local',token,httponly=True,samesite='strict',max_age=28800)
+    response.set_cookie(SESSION_COOKIE,token,httponly=True,samesite='strict',max_age=28800)
     return {'local':True}
 
 
 @app.delete('/api/session')
-def logout(response: Response,if_local: str = Cookie(default=''),db=Depends(database)):
+def logout(response: Response,if_local: str = Cookie(default='', alias=SESSION_COOKIE),db=Depends(database)):
     db.execute('DELETE FROM insightflow.auth_sessions WHERE token_hash=%s',(digest(if_local),))
-    response.delete_cookie('if_local')
+    response.delete_cookie(SESSION_COOKIE)
     return {'signed_out':True}
 
 

@@ -1,0 +1,55 @@
+.if-shell .collab {
+  --warning:#b42332;
+  width:min(100%,840px);margin:0 auto;padding:32px clamp(18px,4vw,48px) 96px;
+  color:var(--text);font-size:14px;line-height:1.5;overflow-wrap:anywhere;
+}
+[data-theme=dark] .if-shell .collab{--warning:#ff9090}
+.collab :is(header,article,nav,.invite-fields){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.collab header{justify-content:space-between;margin-bottom:10px}
+.collab header+header,.collab p+header,.collab form+h2{margin-top:36px}
+.collab h1,.collab h2{margin:0;font:800 26px/1.35 Manrope,sans-serif;letter-spacing:-.7px}
+.collab h2{font-size:18px;letter-spacing:-.3px;color:var(--text)}
+.collab p,.collab small{margin:7px 0 12px;color:var(--secondary)}
+.collab p strong{color:var(--text)}
+.collab small{font-size:13px;font-weight:400;margin:0}
+.collab :is(h2,nav) small{background:var(--hover);border-radius:12px;padding:2px 8px;margin-left:4px}
+.if-shell .collab :is(button,select,input:not([type=checkbox])){
+  background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;
+  padding:9px 13px;font:inherit;min-height:40px;width:auto;max-width:100%;margin:0;box-shadow:none
+}
+.if-shell .collab button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;cursor:pointer}
+.if-shell .collab button.primary{background:var(--accent);color:var(--surface);border-color:transparent}
+.if-shell .collab button:disabled{opacity:.55;cursor:not-allowed}
+.if-shell .collab button:not(:disabled):hover{background:var(--hover);border-color:var(--accent);color:var(--accent)}
+.if-shell .collab button.primary:not(:disabled):hover{background:var(--accent);color:var(--surface);filter:brightness(1.09)}
+.collab :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.collab nav{margin:20px 0 28px;border-bottom:1px solid var(--border)}
+.if-shell .collab nav button{background:none;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--secondary)}
+.if-shell .collab nav button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.collab .empty-inbox{text-align:center;padding:clamp(28px,8vh,90px) 0}
+.collab .empty-inbox svg:not(button svg){width:35px;height:35px;color:var(--accent);margin-bottom:14px}
+.collab .empty-inbox button{margin-top:12px}
+.collab article,.collab details{border-top:1px solid var(--border);padding:18px 0}
+.collab article b{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;background:var(--hover);color:var(--accent)}
+.collab .identity{flex:1 1 170px;min-width:0}
+.collab .identity small{display:block}
+.collab article+details,.collab button+details{margin-top:24px}
+.collab summary{cursor:pointer;font-size:16px;font-weight:600}
+.collab summary:hover,.collab details[open] summary{color:var(--accent)}
+.collab details[open] summary{margin-bottom:16px}
+.collab form,.collab label{display:grid;gap:10px;min-width:0}
+.collab form{margin:18px 0;justify-items:start}
+.collab .invite-fields,.collab form>label{width:100%}
+.collab .invite-fields label{flex:1 1 180px}
+.collab .invite-fields label:first-child{flex-grow:2;flex-basis:240px}
+.collab form .confirm-check{display:flex;align-items:center}
+.collab .confirm-check input{width:17px;accent-color:var(--accent)}
+.if-shell .collab :is(.remove,.danger,.destructive summary){color:var(--warning)}
+.if-shell .collab :is(.remove,.danger):enabled:hover{color:var(--warning);border-color:currentColor}
+@media(max-width:600px){
+ .if-shell .collab{padding-top:16px}
+ .collab article .identity{flex-basis:calc(100% - 56px)}
+ .if-shell .collab nav button{padding:8px}
+ .if-shell .collab h1{font-size:21px}
+ .collab header{gap:8px}
+}

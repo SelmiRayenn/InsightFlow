@@ -14,14 +14,11 @@ except ImportError:  # SMTP remains available when the optional API client is no
 def email_delivery_available():
     if _mailtrap_configured():
         return True
-    required = ('SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM', 'APP_PUBLIC_URL')
+    required = ('SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM')
     if not all(os.environ.get(key, '').strip() for key in required):
         return False
     try:
-        url = urlsplit(os.environ['APP_PUBLIC_URL'])
-        return (url.scheme == 'https' and bool(url.hostname)
-                and url.hostname not in ('localhost', '127.0.0.1', '::1')
-                and not url.username and not url.password and not url.query and not url.fragment
+        return ((_public_url_available() or os.getenv('INSIGHTFLOW_LOCAL_DB')=='1')
                 and int(os.environ.get('SMTP_PORT', '587')) in (465, 587))
     except ValueError:
         return False
@@ -44,11 +41,18 @@ def _mailtrap_configured():
 
 
 def _invitation_body(invitation, project_name):
-    url = os.environ['APP_PUBLIC_URL'].rstrip('/') + '/#/invitations'
+    if invitation.get('verification_code'):
+        instructions = ('This project runs on a local computer. Open InsightFlow on that computer, '
+                        'sign in with this email address and go to Invitations > Received.\n'
+                        f'Enter this one-time invitation code: {invitation["verification_code"]}\n'
+                        'Do not share this code.\n\n')
+    else:
+        url = os.environ['APP_PUBLIC_URL'].rstrip('/') + '/#/invitations'
+        instructions = f'Open {url}\n\n'
     role = {'moderator': 'Moderator', 'data_scientist': 'Data Scientist', 'reviewer': 'Reviewer'}[invitation['role']]
     return (
         f'You have been invited to join "{project_name}" in InsightFlow as a {role}.\n\n'
-        f'Open {url}\n\n'
+        f'{instructions}'
         'Sign in or register using this email address, then accept the invitation. '
         'Opening this link does not grant access automatically.\n\n'
         f'The invitation expires on {invitation["expires_at"].isoformat()}.\n'
@@ -91,7 +95,10 @@ def send_invitation_email(invitation, project_name):
         with client:
             if port == 587:
                 client.starttls(context=context)
-            client.login(os.environ['SMTP_USER'], os.environ['SMTP_PASSWORD'])
+            password = os.environ['SMTP_PASSWORD']
+            if os.environ['SMTP_HOST'].lower() == 'smtp.gmail.com':
+                password = password.replace(' ', '')
+            client.login(os.environ['SMTP_USER'], password)
             refused = client.send_message(message)
         return 'failed' if refused else 'sent'
     except (OSError, smtplib.SMTPException, ValueError, KeyError):

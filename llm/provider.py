@@ -4,7 +4,7 @@ async def interpret(goal, columns):
     token = os.getenv('INSIGHTFLOW_LOCAL_TOKEN')
     url, key, model = (os.getenv(k) for k in ('LLM_API_URL','LLM_API_KEY','LLM_MODEL'))
     if token:
-        url,key,model='http://127.0.0.1:18084/v1/chat/completions',token,'insightflow'
+        url,key,model=('http://model:8080/v1/chat/completions' if os.getenv('INSIGHTFLOW_CONTAINER') == '1' else 'http://127.0.0.1:18084/v1/chat/completions'),token,'insightflow'
     if not (url and key and model):
         return {}
     messages = [

@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS insightflow.project_invitations (
  created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL DEFAULT now()+interval '7 days'
 );
 CREATE UNIQUE INDEX IF NOT EXISTS project_pending_invite ON insightflow.project_invitations(project_id,email) WHERE status='pending';
+ALTER TABLE insightflow.project_invitations ADD COLUMN IF NOT EXISTS verification_digest text;
 CREATE INDEX IF NOT EXISTS project_invitation_email ON insightflow.project_invitations(email);
 ALTER TABLE insightflow.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE insightflow.project_members ENABLE ROW LEVEL SECURITY;

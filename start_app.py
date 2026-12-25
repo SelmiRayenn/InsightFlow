@@ -7,14 +7,16 @@ import threading
 from pathlib import Path
 import uvicorn
 
-def load_settings():
+def load_settings(mail_only=False):
     settings = Path(__file__).with_name(".env")
     if settings.exists():
         for line in settings.read_text(encoding="utf-8-sig").splitlines():
             key, separator, value = line.partition("=")
+            if mail_only and key.strip() not in {"SMTP_HOST","SMTP_PORT","SMTP_USER","SMTP_PASSWORD","SMTP_FROM"}:
+                continue
             if separator and key.strip() in {"DATABASE_URL", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM", "MAILTRAP_TOKEN", "MAILTRAP_FROM_EMAIL", "MAILTRAP_FROM_NAME", "APP_PUBLIC_URL", "LLM_API_URL", "LLM_API_KEY", "LLM_MODEL"}:
                 os.environ[key.strip()] = value.strip().strip("\"").strip("'")
-    if not os.environ.get("DATABASE_URL"):
+    if not mail_only and not os.environ.get("DATABASE_URL"):
         raise SystemExit("Set DATABASE_URL in .env before starting the app.")
 
 if __name__ == "__main__":
@@ -51,6 +53,8 @@ if __name__ == "__main__":
     watcher.start()
     try:
         children.append(subprocess.Popen([sys.executable, '-m', 'backend.worker']))
+        if local:
+            load_settings(mail_only=True)
         uvicorn.run("backend.local_workspace:app" if local else "accounts:app", host="127.0.0.1", port=8018)
     finally:
         shutdown.set()

@@ -228,7 +228,7 @@ def workbench_router(signed_in):
         local = os.getenv('INSIGHTFLOW_LOCAL_TOKEN')
         url, key, model = (os.getenv(name) for name in ('LLM_API_URL', 'LLM_API_KEY', 'LLM_MODEL'))
         if local:
-            url, key, model = 'http://127.0.0.1:18084/v1/chat/completions', local, 'insightflow'
+            url, key, model = ('http://model:8080/v1/chat/completions' if os.getenv('INSIGHTFLOW_CONTAINER') == '1' else 'http://127.0.0.1:18084/v1/chat/completions'), local, 'insightflow'
         pairs = [(a,b,r) for a,values in summary['correlations'].items()
                  for b,r in values.items() if a < b and r is not None]
         context['correlations'] = sorted(pairs, key=lambda item: -abs(item[2]))[:8]

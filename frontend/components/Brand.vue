@@ -1,1 +1,9 @@
-<template><span class="brand"><img src="/insightflow-logo.svg" alt="IF" width="40" height="40"><span>InsightFlow<span class="brand-dot">.</span></span></span></template>
+<template>
+  <span class="brand"><span class="wordmark"><span>I</span>nsight<span>F</span>low<span>.</span></span></span>
+</template>
+
+<style scoped>
+.wordmark { color: #000; }
+[data-theme="dark"] .wordmark { color: #fff; }
+.wordmark > span { color: #2dd4bf; }
+</style>
